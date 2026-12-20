@@ -1,0 +1,5 @@
+.DS_Store
+.taste-skill/
+shots/
+# Nguồn dựng video: chứa tên lệnh nội bộ của app (repo private)
+tools/demo-video/
