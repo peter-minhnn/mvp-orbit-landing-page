@@ -1,860 +1,293 @@
 <!doctype html>
-<html lang="vi" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="arrow" data-motion>
+<html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MVP Orbit: Ứng dụng desktop quản lý nhiều kho Git cho coding agent</title>
-<meta name="description" content="Một tác vụ, nhiều repo Git, một nơi để xem thay đổi. Chạy Codex, Claude Code, Gemini và Grok trên hai kho độc lập mà không gộp monorepo.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="MVP Orbit: Ứng dụng desktop quản lý nhiều kho Git cho coding agent">
-<meta property="og:description" content="Một tác vụ, nhiều repo Git, một nơi để xem thay đổi. Duyệt diff từng kho và giữ nguyên thư mục trên ổ đĩa.">
-<meta property="og:url" content="https://mvporbit.dev/">
-<meta property="og:image" content="https://mvporbit.dev/share.jpg">
-<meta property="og:image:width" content="1440">
-<meta property="og:image:height" content="900">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0f1f10">
-<link rel="canonical" href="https://mvporbit.dev/">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #0f1f10; --p-surface: #162a17; --p-ink: #ffffff; --p-muted: #9aa39a;
-  --p-accent: #c6f19d; --p-accent-ink: #0f1f10; --p-action: #c6f19d; --p-action-ink: #0f1f10;
-  --p-inv-bg: #ffffff; --p-inv-surface: #ecedec; --p-inv-ink: #0f1f10; --p-inv-muted: #606c60;
-  --p-inv-accent: #0f1f10; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f1f10; --p-inv-action-ink: #ffffff;
-  --font-display: "Epilogue", system-ui, sans-serif;
-  --font-text: "Epilogue", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.045em;
-  --ly-scale: 0.97;
-}
-</style>
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/diff-review/fragment.css">
-<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
-<link rel="stylesheet" href="assets/ui/notify/fragment.css">
-<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
-<link rel="stylesheet" href="assets/ui/chat/fragment.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
-<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
-<style>
-  /* Body reading copy stays at 7:1+ contrast on dark grounds; --muted is reserved for labels and meta */
-  .hero__proof { font-size: var(--t-small); color: #dce6dc; }
-  .section-head p, #statement .mo-la__sub, #statement .st-facts dd, .support-block p, .form__note { color: #e2ebe2; }
-  .form__note { font-size: var(--t-small); line-height: 1.5; margin: 0; }
-  /* Narrow phones (<=360px): move primary button into the menu sheet so the 320px bar never overflows */
-  @media (max-width: 360px) {
-    .nav:not(.is-open) .nav__actions { display: none; }
-    .nav:not(.is-open) .nav__toggle { margin-left: auto; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MVP Orbit – Ứng dụng desktop cho nhiều kho Git</title>
+  <meta name="description" content="Mở nhiều repo Git trong một workspace, giao việc cho coding agent và duyệt diff theo từng repo. Xem demo MVP Orbit trong 60 giây và đăng ký thử beta.">
+  <meta name="theme-color" content="#141517">
+  <link rel="canonical" href="https://mvporbit.dev/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MVP Orbit">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="MVP Orbit – Ứng dụng desktop cho nhiều kho Git">
+  <meta property="og:description" content="Mở nhiều repo Git trong một workspace, giao việc cho coding agent và duyệt diff theo từng repo. Xem demo MVP Orbit trong 60 giây và đăng ký thử beta.">
+  <meta property="og:url" content="https://mvporbit.dev/">
+  <meta property="og:image" content="https://mvporbit.dev/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MVP Orbit hiển thị thay đổi ở orbit-api và orbit-web">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MVP Orbit – Ứng dụng desktop cho nhiều kho Git">
+  <meta name="twitter:description" content="Mở nhiều repo Git trong một workspace, giao việc cho coding agent và duyệt diff theo từng repo. Xem demo MVP Orbit trong 60 giây và đăng ký thử beta.">
+  <meta name="twitter:image" content="https://mvporbit.dev/share.jpg">
+  <meta name="twitter:image:alt" content="MVP Orbit hiển thị thay đổi ở orbit-api và orbit-web">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://mvporbit.dev/",
+  "name": "MVP Orbit – Ứng dụng desktop cho nhiều kho Git",
+  "description": "Mở nhiều repo Git trong một workspace, giao việc cho coding agent và duyệt diff theo từng repo. Xem demo MVP Orbit trong 60 giây và đăng ký thử beta.",
+  "inLanguage": "vi",
+  "primaryImageOfPage": "https://mvporbit.dev/share.jpg",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://mvporbit.dev/",
+    "name": "MVP Orbit"
+  },
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "name": "MVP Orbit",
+    "url": "https://mvporbit.dev/",
+    "operatingSystem": [
+      "macOS",
+      "Windows"
+    ],
+    "applicationCategory": "DeveloperApplication",
+    "description": "Mở nhiều repo Git trong một workspace, giao việc cho coding agent và duyệt diff theo từng repo. Xem demo MVP Orbit trong 60 giây và đăng ký thử beta.",
+    "screenshot": "https://mvporbit.dev/assets/screens/review.png"
   }
-
-  /* Hero collage visual pieces inside .hero__art (layout-v4 collage recipe) */
-  .hero__art { --action: #0f1f10; }
-  .hero__art .loop-pause:focus-visible { outline: 2px solid #0f1f10; outline-offset: 2px; }
-  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 304px; z-index: 2; }
-  .orbit-win {
-    background: #141c15; color: #eef3ee; border: 1px solid rgb(255 255 255 / .12);
-    border-radius: var(--r-md); box-shadow: 0 24px 52px -20px rgb(0 0 0 / .48);
-    overflow: hidden; font-size: 13px; line-height: 1.4;
-  }
-  .orbit-win__bar {
-    display: flex; align-items: center; gap: 10px; padding: 11px 16px;
-    background: #1a241b; border-bottom: 1px solid rgb(255 255 255 / .08);
-    color: #c2cfc3; font-family: var(--font-mono); font-size: 12px;
-  }
-  .orbit-win__dots { display: inline-flex; gap: 6px; }
-  .orbit-win__dots i { width: 8px; height: 8px; border-radius: 50%; background: rgb(255 255 255 / .24); }
-  .orbit-win__body { display: grid; grid-template-columns: 132px minmax(0, 1fr); }
-  .orbit-win__side {
-    background: #101711; border-right: 1px solid rgb(255 255 255 / .07);
-    padding: 14px 10px; display: grid; gap: 6px; align-content: start;
-    font-size: 12px; color: #a7b6a8;
-  }
-  .orbit-win__side span { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 4px; }
-  .orbit-win__side .is-on { background: rgb(198 241 157 / .16); color: #ffffff; font-weight: 500; }
-  .orbit-win__side .lbl { margin-top: 8px; font-size: 11px; color: #8c9e8d; padding: 4px 8px 0; }
-  .orbit-win__main { padding: 16px calc(var(--ly-cut-room) + 20px) 20px 16px; display: grid; gap: 10px; }
-  .orbit-win__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .orbit-win__head b { font-size: 14px; font-weight: 500; color: #ffffff; }
-  .orbit-win__tag { font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border-radius: 4px; background: rgb(198 241 157 / .18); color: #c6f19d; white-space: nowrap; }
-  .orbit-win__rows { display: grid; }
-  .orbit-win__row {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px;
-    padding: 9px 0; border-top: 1px solid rgb(255 255 255 / .08);
-  }
-  .orbit-win__row b { display: block; font-size: 13px; font-weight: 500; color: #f4f8f4; }
-  .orbit-win__row small { display: block; font-family: var(--font-mono); font-size: 11px; color: #9eb09f; margin-top: 2px; }
-  .orbit-chip { font-family: var(--font-mono); font-size: 11px; padding: 3px 7px; border-radius: 4px; background: rgb(255 255 255 / .08); color: #dde8de; white-space: nowrap; }
-  .orbit-chip--ok { background: rgb(198 241 157 / .18); color: #c6f19d; }
-  .orbit-chip--wait { background: rgb(250 204 21 / .18); color: #fde68a; }
-  .orbit-note {
-    background: #ffffff; color: #141c15; border: 1px solid rgb(0 0 0 / .08);
-    border-radius: var(--r-md); padding: 14px 16px;
-    box-shadow: 0 18px 40px -16px rgb(0 0 0 / .42);
-    font-size: 13px; line-height: 1.4;
-  }
-  .orbit-note__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .orbit-note__head b { font-size: 13px; font-weight: 600; color: #0f1f10; }
-  .orbit-note__badge { font-family: var(--font-mono); font-size: 11px; padding: 2px 7px; border-radius: 4px; background: #e7f4dc; color: #164b1c; }
-  .orbit-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid rgb(0 0 0 / .07); color: #243025; }
-  .orbit-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; background: #e7f4dc; color: #164b1c; }
-  .orbit-note__line i.warn { background: #fef3c7; color: #92400e; }
-  .orbit-note__line b { font-weight: 500; color: #0f1f10; }
-  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 276px; } }
-  @media (max-width: 639px) {
-    .orbit-win__body { grid-template-columns: minmax(0, 1fr); }
-    .orbit-win__side { display: none; }
-    .orbit-win__row:nth-of-type(n+3) { display: none; }
-  }
-
-  /* App-frame recipe (sections-library.md app-frame) with high-contrast dark tokens */
-  .app.ui {
-    --u-bg: #152416; --u-surface: #1b2e1d; --u-ink: #f3f7f3; --u-muted: #b4c2b5;
-    --u-accent: #c6f19d; --u-accent-ink: #0f1f10;
-    --fx-bg: #152416; --fx-surface: #1b2e1d; --fx-ink: #f3f7f3; --fx-muted: #b4c2b5;
-    --fx-accent: #c6f19d; --fx-accent-ink: #0f1f10;
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    margin-top: var(--s-7); min-height: 460px;
-    background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow);
-  }
-  .app .ui-diff__apply { background: #c6f19d; color: #0f1f10; border-color: #c6f19d; }
-  .app .ui-avatar { background: #263d28; color: #eef6ee; }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-  @media (max-width: 1023px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-height: 520px; }
-    .app > .app__pane--list { max-height: 236px; }
-    .app > .app__pane--list::after { display: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-  }
-  @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); min-height: 440px; }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
-  }
-
-  /* Workflow 2x2 card panels: tuned so both desktop and laptop/phone stay inside exact 2 screens */
-  #workflow .panel { --p-h: 276px; }
-  #workflow .ui-avatar { background: #203322; color: #f3f7f3; }
-  #workflow .ui-note__ico { background: #203322; color: #c6f19d; }
-  @media (max-width: 1279px) { #workflow .panel { --p-h: 224px; } }
-  @media (max-width: 639px) {
-    #workflow .panel { --p-h: 136px; }
-    #workflow .card { padding: var(--s-5); }
-    #workflow .ui-chat__day { display: none; }
-    #workflow .stage { --fade-h: 32px; }
-  }
-
-  /* Vietnamese marks (ụ over ề) need more room between lines than the Latin default */
-  #hero-h { line-height: 1.16; }
-  .section h2, .closing h2 { line-height: 1.2; }
-
-  /* Demo video: 16:9 beside its four moments */
-  #demo .demo-grid { margin-top: var(--s-6); align-items: stretch; }
-  #demo .demo-video { margin: 0; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: #0b170c; }
-  #demo .demo-video video { display: block; width: 100%; height: 100%; }
-  #demo .demo-beats { margin: 0; display: grid; align-content: space-between; gap: var(--s-4); }
-  #demo .demo-beats > div { border-top: 1px solid var(--line); padding-top: var(--s-3); }
-  #demo .demo-beats dt { font-family: var(--font-mono); font-size: var(--t-label); color: var(--accent); margin-bottom: var(--s-1); }
-  #demo .demo-beats dd { margin: 0; font-size: var(--t-body); color: var(--ink); line-height: 1.45; }
-  @media (min-width: 640px) and (max-width: 1023px) { #demo .demo-beats { grid-template-columns: 1fr 1fr; } }
-
-  /* Statement facts strip */
-  #statement .st-facts { margin-top: var(--s-7); }
-  #statement .st-facts > div { border-top: 1px solid var(--line); padding-top: var(--s-4); }
-  #statement .st-facts dt { font-size: var(--t-h3); font-weight: 500; letter-spacing: var(--display-tracking); color: var(--ink); }
-  #statement .st-facts dd { margin: var(--s-2) 0 0; font-size: var(--t-body); line-height: 1.5; }
-
-  /* Providers diagram frame */
-  #providers .frame--split { --ratio: 0px; min-height: 468px; background: var(--p-surface); border: 1px solid var(--line); }
-  #providers .dg { width: 100%; height: 100%; }
-
-  /* Privacy live visual panel */
-  #privacy .section-head { margin-bottom: var(--s-4); }
-  #privacy .rows li { padding-block: 10px; }
-  #privacy .frame--split { --ratio: 0px; min-height: 392px; background: var(--p-surface); border: 1px solid var(--line); padding: var(--s-5); display: grid; align-content: center; justify-items: stretch; }
-  .priv-ui { width: 100%; background: #101911; border: 1px solid rgb(255 255 255 / .11); border-radius: var(--r-md); overflow: hidden; font-size: 13px; color: #eef4ee; }
-  .priv-ui__bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #162317; border-bottom: 1px solid rgb(255 255 255 / .08); font-family: var(--font-mono); font-size: 12px; }
-  .priv-ui__pill { padding: 3px 8px; border-radius: 4px; background: rgb(198 241 157 / .18); color: #c6f19d; }
-  .priv-ui__body { padding: 14px; display: grid; gap: 10px; }
-  .priv-code { background: #0b130c; border: 1px solid rgb(255 255 255 / .08); border-radius: 4px; padding: 10px 12px; font-family: var(--font-mono); font-size: 12px; line-height: 1.65; color: #d6e4d7; }
-  .priv-code span { color: #c6f19d; }
-  .priv-row { display: flex; justify-content: space-between; align-items: center; padding-top: 9px; border-top: 1px solid rgb(255 255 255 / .08); font-size: 13px; }
-  .priv-row strong { font-weight: 500; color: #ffffff; }
-  .priv-row em { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: #c6f19d; }
-
-  /* Beta platform tiles, verify visual frame and form */
-  .os-tile { width: 36px; height: 36px; border-radius: var(--r-sm); background: #ffffff; display: grid; place-items: center; flex: none; }
-  .os-tile img { width: 24px; height: 24px; }
-  #beta .verify-frame {
-    --ratio: 0px; min-height: 424px; padding: var(--s-5);
-    background: #121e13; border: 1px solid var(--line); border-radius: var(--r-md);
-    display: grid; gap: var(--s-4); align-content: space-between;
-  }
-  @media (min-width: 1024px) { #beta .form { gap: var(--s-5); } }
-  .verify-list { display: grid; gap: var(--s-3); }
-  .verify-item {
-    display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: var(--s-3);
-    padding-top: var(--s-3); border-top: 1px solid rgb(255 255 255 / .08);
-  }
-  .verify-item:first-child { padding-top: 0; border-top: 0; }
-  .verify-item b { display: block; font-size: 15px; font-weight: 500; color: #ffffff; }
-  .verify-item small { display: block; font-size: 13px; color: #dce7dd; margin-top: 2px; }
-  .verify-badge { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-radius: 4px; background: rgb(198 241 157 / .16); color: #c6f19d; white-space: nowrap; }
-  .verify-badge--dim { background: rgb(255 255 255 / .08); color: #dce7dd; }
-  .verify-cmd {
-    background: #0b130c; border: 1px solid rgb(255 255 255 / .08); border-radius: 4px;
-    padding: 10px 12px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: #dce7dd;
-  }
-  .verify-cmd b { color: #c6f19d; font-weight: 500; }
-  .form-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-7); }
-  @media (max-width: 639px) { .form-box { padding: var(--s-5); } #beta .verify-frame { min-height: 240px; } }
-
-  /* FAQ public repo + voluntary donate block */
-  .support-block { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-4); }
-  .support-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
-  .support-block h3 { font-size: var(--t-card); font-weight: 500; margin: 0; }
-  .support-block p { margin: 0; font-size: var(--t-body); line-height: 1.5; }
-  .support-links { display: grid; gap: var(--s-3); justify-items: start; }
-
-  /* Responsive tablet heights so every 1-screen section stays exact at 768x1024 & 820x1180 */
-  @media (min-width: 640px) and (max-width: 1023px) {
-    #providers .frame--split { min-height: 280px; }
-    #privacy .frame--split { min-height: 240px; padding: var(--s-4); }
-    #privacy .rows li, #providers .rows li { padding-block: var(--s-3); }
-    #beta .verify-frame { min-height: 240px; }
-    #beta .form-box { padding: var(--s-5); }
-    #faq .faq__item { padding-block: var(--s-3); }
-    #faq .support-block { margin-top: var(--s-4); padding-top: var(--s-4); gap: var(--s-3); }
-  }
-  /* Phone 2-screen split sections: place first column in screen 1, second column in screen 2 for even rhythm */
-  @media (max-width: 639px) {
-    :is(#providers, #privacy, #beta, #faq) > .wrap > .grid { flex: 1 1 auto; align-content: space-between; }
-  }
-</style>
+}</script>
+  <script>
+    try {
+      if (localStorage.getItem('orbit.theme') === 'light') document.documentElement.dataset.theme = 'light'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
 </head>
-<body>
-<!-- type: software
-     deal: hero collage, nav nav-mega, close close-type, footer footer-dark, rhythm space, buttons arrow, mark orbit (app icon), ground sage, palette forest-pale-lime, type epilogue, radius sharp, effect gradient-mesh (hero), card ground painterly-landscape (still)
-     moments: iris-opens (#demo), letters-assemble (#statement) -->
-
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Đi tới nội dung</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="orbit" aria-hidden="true"></span>MVP Orbit</a>
-    <nav class="nav__links" aria-label="Điều hướng chính">
-      <div class="nav__item">
-        <a class="nav__link" href="#workspace">Workspace <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Workspace</p>
-              <a href="#workspace">Workspace 2 kho Git<span>Giữ nguyên đường dẫn độc lập</span></a>
-              <a href="#workflow">Phê duyệt và diff<span>Duyệt từng tệp, ghi transcript</span></a>
-              <a href="#demo">Video demo 60 giây<span>Chạy thử với orbit-api và orbit-web</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Vận hành</p>
-              <a href="#providers">Các CLI hỗ trợ<span>Codex, Claude Code, Gemini, Grok</span></a>
-              <a href="#privacy">Chế độ Privacy<span>Giới hạn chia sẻ màn hình, tắt context</span></a>
-              <a href="#faq">Câu hỏi và GitHub<span>Kho công khai và ủng hộ tự nguyện</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#demo">
-              <div class="panel"><img class="frame__img" src="assets/demo-thumb.png" width="560" height="315" loading="lazy" alt="Giao diện MVP Orbit mở hai kho orbit-api và orbit-web"></div>
-              <span class="t-card">Demo 60 giây</span>
-              <span class="t-small muted">Sửa API và web trong một tác vụ</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#demo">Demo</a></div>
-      <div class="nav__item"><a class="nav__link" href="#providers">CLI</a></div>
-      <div class="nav__item"><a class="nav__link" href="#privacy">Privacy</a></div>
-      <div class="nav__item"><a class="nav__link" href="#faq">Hỏi đáp</a></div>
+<body id="top">
+<a class="skip" href="#main">Tới nội dung</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
+    <nav id="menu" aria-label="Điều hướng chính">
+      <a href="#workspace">Workspace</a>
+      <a href="#workflow">Quy trình</a>
+      <a href="#demo">Demo</a>
+      <a href="#providers">CLI</a>
+      <a href="#privacy">Quyền riêng tư</a>
+      <a href="#faq">Hỏi đáp</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#beta">Đăng ký thử beta<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Mở menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <a class="github" href="https://github.com/peter-minhnn/mvp-orbit-landing-page" aria-label="GitHub của trang giới thiệu MVP Orbit" title="GitHub · mvp-orbit-landing-page">
+      <img src="assets/icons/github.svg" width="18" height="18" alt="">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m12 2 3 6.3 7 1-5 5 1.2 7L12 18l-6.2 3.3 1.2-7-5-5 7-1Z" stroke-linejoin="round"/></svg>
+      <span>–</span>
+    </a>
+    <button id="theme" aria-label="Dùng giao diện sáng" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 0 0 17Z"/></svg>
+    </button>
+    <a class="btn primary" href="#beta" aria-label="Đăng ký beta"><span>Đăng ký </span>beta</a>
+    <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
     </button>
   </div>
 </header>
-
-<main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <h1 id="hero-h">Ứng dụng desktop cho nhiều repo Git</h1>
-        <p class="hero__lead">Một tác vụ, 2 kho Git độc lập, một nơi để xem thay đổi. Sửa API và cập nhật ứng dụng web tại hai thư mục riêng mà không gộp monorepo.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="#beta">Đăng ký thử beta<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#demo">Xem demo 60 giây</a>
-        </div>
-        <p class="hero__proof">macOS Apple Silicon đã kiểm tra cục bộ · Windows x64 thử nghiệm · Linux chưa kiểm thử.</p>
-      </div>
-      <div class="hero__art span-6 start-7" data-fx="gradient-mesh" data-fx-seed="17" data-fx-params='{"speed":0.22}' role="img" aria-label="Cửa sổ MVP Orbit hiển thị hai kho Git độc lập orbit-api và orbit-web cùng thẻ phê duyệt từng bước">
-        <div class="ly-piece ly-piece--main orbit-win" aria-hidden="true">
-          <div class="orbit-win__bar"><span class="orbit-win__dots"><i></i><i></i><i></i></span><span>MVP Orbit · Workspace: demo-shop</span></div>
-          <div class="orbit-win__body">
-            <div class="orbit-win__side">
-              <span class="is-on">Tác vụ<em>1</em></span>
-              <span>Diff<em>4</em></span>
-              <span>Terminal<em>2</em></span>
-              <span>Context</span>
-              <span class="lbl">Kho Git (2)</span>
-              <span>orbit-api</span>
-              <span>orbit-web</span>
-            </div>
-            <div class="orbit-win__main">
-              <div class="orbit-win__head"><b>Tác vụ: /api/profile</b><span class="orbit-win__tag">2 kho Git</span></div>
-              <div class="orbit-win__rows">
-                <div class="orbit-win__row"><div><b>orbit-api · routes/profile.ts</b><small>/work/orbit-api · feat/profile</small></div><span class="orbit-chip orbit-chip--ok">Đã duyệt</span></div>
-                <div class="orbit-win__row"><div><b>orbit-api · profile.test.ts</b><small>6 bài test vượt qua</small></div><span class="orbit-chip orbit-chip--ok">+22 −0</span></div>
-                <div class="orbit-win__row"><div><b>orbit-web · api/profile.ts</b><small>/work/orbit-web · feat/profile</small></div><span class="orbit-chip orbit-chip--wait">Chờ duyệt</span></div>
-                <div class="orbit-win__row"><div><b>orbit-web · Profile.tsx</b><small>Hiển thị trường locale mới</small></div><span class="orbit-chip">Sắp sửa</span></div>
-                <div class="orbit-win__row"><div><b>Shared context</b><small>Xem trước · tắt được</small></div><span class="orbit-chip">Cục bộ</span></div>
-                <div class="orbit-win__row"><div><b>Chat phiên #14</b><small>Giữ mạch khi mở lại</small></div><span class="orbit-chip">Đã lưu</span></div>
-              </div>
-            </div>
+<main id="main">
+  <section class="hero">
+    <h1>Một tác vụ, nhiều kho Git.</h1>
+    <p>Mở API và web trong cùng một workspace trên MVP Orbit. Giao việc cho AI và xem thay đổi ở từng repo ngay trên desktop.</p>
+    <div class="actions">
+      <a class="btn primary" href="#beta">Đăng ký dùng thử beta<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke-linejoin="round"/></svg></a>
+      <a class="btn" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4l13 8-13 8z"/></svg>Xem demo 60 giây</a>
+    </div>
+    <div id="workspace">
+      <div class="flow" data-stage="workspace">
+        <div class="repo api">
+          <div class="repo-info">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 1 0 0 4h1m8 0h3v-4M10 7h5m-5 4h3" stroke-linejoin="round"/></svg>
+            <strong>orbit-api</strong>
+            <span>Kho API</span>
+          </div>
+          <div class="wire" aria-hidden="true">
+            <svg viewBox="0 0 220 36" preserveAspectRatio="none">
+              <path pathLength="1" d="M0 2H64C104 2 110 34 150 34H220"/>
+              <path class="beam" pathLength="1" d="M0 2H64C104 2 110 34 150 34H220"/>
+            </svg>
           </div>
         </div>
-        <div class="ly-piece ly-piece--note orbit-note" aria-hidden="true" data-ly-steps="700">
-          <div class="orbit-note__head"><b>Phê duyệt · orbit-web</b><span class="orbit-note__badge" data-step data-step-at="4">Đã ghi</span></div>
-          <div class="orbit-note__line" data-step><i class="warn">!</i><span>Yêu cầu ghi <b>api/profile.ts</b></span></div>
-          <div class="orbit-note__line" data-step><i>✓</i><span>Đúng phạm vi <b>2 kho Git</b></span></div>
-          <div class="orbit-note__line" data-step><i>✓</i><span>Lưu diff riêng và <b>transcript</b></span></div>
+        <div class="switch" aria-label="Màn hình MVP Orbit" role="group">
+          <button aria-pressed="true" data-view="workspace">Workspace</button>
+          <button aria-pressed="false" data-view="chat">Chat</button>
+          <button aria-pressed="false" data-view="review">Git diff</button>
+          <button id="motion" aria-label="Tạm dừng chuyển động" title="Tạm dừng chuyển động">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10" stroke-width="2.5"/></svg>
+          </button>
+        </div>
+        <div class="repo web">
+          <div class="repo-info">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 1 0 0 4h1m8 0h3v-4M10 7h5m-5 4h3" stroke-linejoin="round"/></svg>
+            <strong>orbit-web</strong>
+            <span>Kho web</span>
+          </div>
+          <div class="wire" aria-hidden="true">
+            <svg viewBox="0 0 220 36" preserveAspectRatio="none">
+              <path pathLength="1" d="M0 2H64C104 2 110 34 150 34H220"/>
+              <path class="beam" pathLength="1" d="M0 2H64C104 2 110 34 150 34H220"/>
+            </svg>
+          </div>
         </div>
       </div>
-    </div></div>
+      <p id="statement" aria-live="polite">Hai kho trong một workspace, mỗi kho giữ nguyên lịch sử Git.</p>
+      <div class="display">
+        <a class="shot" href="assets/screens/workspace.png" aria-label="Phóng to ảnh. Hai repo trong workspace demo-shop"><img src="assets/screens/workspace.png" width="2720" height="1616" fetchpriority="high" alt="Hai repo trong workspace demo-shop"></a>
+      </div>
+
+    </div>
   </section>
 
-  <section class="section" id="workspace" aria-labelledby="workspace-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
-          <h2 id="workspace-h">Workspace MVP Orbit cho 2 kho Git</h2>
-        </div>
-        <div class="span-6 start-7 stack-4">
-          <p class="t-lead">Chọn kho API và kho web cho cùng một tác vụ. Mỗi kho giữ đường dẫn gốc, nhánh và diff riêng trong một cửa sổ.</p>
-          <a class="link" href="#workflow">Xem quy trình phê duyệt<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-        </div>
-      </div>
-      <div class="ui app fill" role="img" aria-label="Danh sách tệp thay đổi của hai kho orbit-api và orbit-web cạnh khung diff có nút chấp nhận sửa" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Đang chạy" data-work="Kiểm tra" data-done="Đã duyệt">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">Workspace <i>/</i> <b>demo-shop</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Tìm tệp</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Diff<em>4</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Phê duyệt<em>1</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Transcript</span>
-                <span class="ui-win__label">Kho gốc</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">/</span>orbit-api</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">/</span>orbit-web</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Kho Git</span><span>Thay đổi</span><span>Trạng thái</span><span>Lúc</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">AP</span><span class="ui-win__who">orbit-api</span><span class="ui-win__sub">src/routes/profile.ts · +14 −2</span><span class="ui-win__st is-you" data-st>Chờ duyệt</span><span class="ui-win__age">1m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">AP</span><span class="ui-win__who">orbit-api</span><span class="ui-win__sub">src/schema/profile.ts · +9 −0</span><span class="ui-win__st is-done" data-st>Đã duyệt</span><span class="ui-win__age">3m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">WB</span><span class="ui-win__who">orbit-web</span><span class="ui-win__sub">src/api/profile.ts · +11 −1</span><span class="ui-win__st" data-st>Đang chạy</span><span class="ui-win__age">4m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">WB</span><span class="ui-win__who">orbit-web</span><span class="ui-win__sub">src/pages/Profile.tsx · +19 −4</span><span class="ui-win__st" data-st>Đang chạy</span><span class="ui-win__age">5m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">AP</span><span class="ui-win__who">orbit-api</span><span class="ui-win__sub">tests/profile.test.ts · +22 −0</span><span class="ui-win__st is-done" data-st>Đã duyệt</span><span class="ui-win__age">7m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">WB</span><span class="ui-win__who">orbit-web</span><span class="ui-win__sub">tests/profile.dom.test.ts · +16 −0</span><span class="ui-win__st is-done" data-st>Đã duyệt</span><span class="ui-win__age">9m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CT</span><span class="ui-win__who">Context</span><span class="ui-win__sub">Shared context · 2 kho Git</span><span class="ui-win__st is-done" data-st>Đã xem</span><span class="ui-win__age">11m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">TM</span><span class="ui-win__who">Terminal</span><span class="ui-win__sub">pnpm test · orbit-api</span><span class="ui-win__st is-done" data-st>Đạt 6/6</span><span class="ui-win__age">12m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">TM</span><span class="ui-win__who">Terminal</span><span class="ui-win__sub">pnpm test · orbit-web</span><span class="ui-win__st is-done" data-st>Đạt 8/8</span><span class="ui-win__age">14m</span></li>
-                </ul>
-              </div>
-            </div>
+  <section class="wrap block" id="workflow">
+    <h2>Từ yêu cầu đến bản sửa</h2>
+    <p>Thử thêm trường <code>locale</code> vào API rồi hiển thị ngôn ngữ trên trang hồ sơ.</p>
+    <div class="tour">
+      <div class="step">
+        <h3><button aria-expanded="true" aria-controls="context">Chọn ngữ cảnh gửi đi</button></h3>
+        <div id="context">
+          <div class="step-body">
+            <p>Xem trước tên kho và đường dẫn bằng Preview context. Bạn có thể tắt shared context cho riêng tác vụ này.</p>
+            <a class="shot" href="assets/screens/context.png" aria-label="Phóng to ảnh. Bản xem trước ngữ cảnh trong New task"><img src="assets/screens/context.png" width="2720" height="1616" loading="lazy" alt="Bản xem trước ngữ cảnh trong New task"></a>
           </div>
         </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-panel ui-diff" data-ui="diff-review">
-            <div class="ui-diff__head">
-              <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg>
-              <span class="ui-diff__tool" aria-hidden="true"><img data-icon="typescript" src="assets/icons/typescript.svg" width="16" height="16" loading="lazy" alt=""></span>
-              <span class="ui-diff__repo">orbit-api</span><i class="ui-diff__slash" aria-hidden="true">/</i>
-              <span class="ui-diff__path"><span class="ui-diff__dir">src/routes/</span><b>profile.ts</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+3</span><span class="ui-diff__now">+4</span></b><b class="is-del"><span class="ui-diff__was">&minus;2</span><span class="ui-diff__now">&minus;3</span></b><span class="ui-diff__bar" aria-hidden="true"><i class="is-add"></i><i class="is-add"></i><i class="is-add"></i><i class="is-del"></i><i class="is-del"></i></span></span>
-            </div>
-            <div class="ui-diff__hunk"><span>@@ -18,12 +18,14 @@</span> <em class="ui-diff__sig">export async function getProfile(req) {</em></div>
-            <div class="ui-diff__lines">
-              <div class="ui-diff__ln"><i>18</i><i>18</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">const</span> uid = <span class="f">readSessionUser</span>(req);</span></div>
-              <div class="ui-diff__ln is-del"><i>19</i><i></i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> Response.<span class="f">json</span>({ id: <mark class="ui-diff__w">uid</mark> });</span></div>
-              <div class="ui-diff__ln is-add"><i></i><i>19</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">const</span> row = <span class="k">await</span> <span class="f">findProfile</span>(<mark class="ui-diff__w">uid</mark>);</span></div>
-              <div class="ui-diff__ln is-target" data-diff-target><i>20</i><i>20</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> Response.<span class="f">json</span>({ id: row.id, role: <mark class="ui-diff__w">row.role</mark> });</span></div>
-              <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>20</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> Response.<span class="f">json</span>({ id: row.id, role: row.role, locale: <mark class="ui-diff__w">row.locale</mark> });</span></div></div>
-              <div class="ui-diff__thread">
-                <div class="ui-diff__by">
-                  <span class="ui-avatar" data-tone="4">OR</span>
-                  <span class="ui-diff__name">Phê duyệt · Codex</span>
-                  <span class="ui-diff__time">1m</span>
-                  <span class="ui-spacer"></span>
-                  <span class="ui-diff__act" data-diff-act>
-                    <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">Chấp nhận sửa</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
-                    <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Đã áp dụng</span>
-                  </span>
-                </div>
-                <div class="ui-diff__msg">Trả thêm trường <code>locale</code> để khớp với giao diện ở <code>orbit-web</code>.</div>
-              </div>
-              <div class="ui-diff__ln"><i>21</i><i>21</i><span class="ui-diff__code" data-i="0">}</span></div>
-              <div class="ui-diff__ln"><i>22</i><i>22</i><span class="ui-diff__code" data-i="0"></span></div>
-              <div class="ui-diff__ln is-add"><i></i><i>23</i><span class="ui-diff__code" data-i="0"><span class="k">export const</span> profileRoute = {</span></div>
-              <div class="ui-diff__ln is-add"><i></i><i>24</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>method: <span class="s">"GET"</span>,</span></div>
-              <div class="ui-diff__ln is-add"><i></i><i>25</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>path: <span class="s">"/api/profile"</span>,</span></div>
-              <div class="ui-diff__ln is-add"><i></i><i>26</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>handler: getProfile,</span></div>
-              <div class="ui-diff__ln is-add"><i></i><i>27</i><span class="ui-diff__code" data-i="0">};</span></div>
-              <div class="ui-diff__ln"><i>23</i><i>28</i><span class="ui-diff__code" data-i="0"></span></div>
-              <div class="ui-diff__ln"><i>24</i><i>29</i><span class="ui-diff__code" data-i="0"><span class="k">export function</span> <span class="f">registerProfile</span>(app) {</span></div>
-              <div class="ui-diff__ln"><i>25</i><i>30</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>app.<span class="f">route</span>(profileRoute);</span></div>
-              <div class="ui-diff__ln"><i>26</i><i>31</i><span class="ui-diff__code" data-i="0">}</span></div>
-            </div>
+      </div>
+      <div class="step">
+        <h3><button aria-expanded="false" aria-controls="approval">Duyệt yêu cầu sửa tệp</button></h3>
+        <div id="approval">
+          <div class="step-body">
+            <p>Ở phiên mẫu đã tắt Auto-approve, Codex chờ bạn cho phép sửa profile.ts. Bạn có thể từ chối hoặc dừng riêng repo web.</p>
+            <a class="shot" href="assets/screens/approval.png" aria-label="Phóng to ảnh. Yêu cầu sửa tệp trên orbit-web và nút Accept once"><img src="assets/screens/approval.png" width="2720" height="1616" loading="lazy" alt="Yêu cầu sửa tệp trên orbit-web và nút Accept once"></a>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <h3><button aria-expanded="false" aria-controls="chat">Đọc kết quả kiểm thử</button></h3>
+        <div id="chat">
+          <div class="step-body">
+            <p>Trong Chat, xem lệnh pnpm test và phần mã vừa sửa. Mở Review changes để đối chiếu diff của từng repo trước khi commit.</p>
+            <a class="shot" data-clip="tests" href="assets/screens/chat.png" aria-label="Phóng to ảnh. Kết quả kiểm thử và các dòng mã mới trong Chat"><img src="assets/screens/chat.png" width="2720" height="1616" loading="lazy" alt="Kết quả kiểm thử và các dòng mã mới trong Chat"></a>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <h3><button aria-expanded="false" aria-controls="resume">Mở lại Chat và làm tiếp</button></h3>
+        <div id="resume">
+          <div class="step-body">
+            <p>Sau khi mở lại Orbit, bạn có thể yêu cầu viết thêm test cho trường locale ngay trong cuộc trò chuyện cũ.</p>
+            <a class="shot" href="assets/screens/resume.png" aria-label="Phóng to ảnh. Yêu cầu viết thêm test trong phiên Chat đã mở lại"><img src="assets/screens/resume.png" width="2720" height="1616" loading="lazy" alt="Yêu cầu viết thêm test trong phiên Chat đã mở lại"></a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section g2" id="workflow" aria-labelledby="workflow-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="workflow-h">Quy trình phê duyệt của MVP Orbit. <span class="muted">Từ ngữ cảnh gửi đi đến lúc mở lại Chat.</span></h2>
-        </div>
-        <div class="grid">
-          <article class="card card--row span-6 m-nolift">
-            <h3>Giới hạn ngữ cảnh Workspace</h3>
-            <p>Xem trước context bundle ngay trên máy. Tắt shared context theo từng agent và giữ nguyên sau khi mở lại.</p>
-            <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="21" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"drift":0}'>
-              <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:28px;--ay:28px;--ay-sm:16px" data-ui-loop>
-                <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                  <div class="ui-head">
-                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
-                    <div class="ui-title">Phạm vi tác vụ</div>
-                    <span class="ui-spacer"></span>
-                    <div class="ui-meta" data-tg-count>4 / 5 bật</div>
-                  </div>
-                  <ul class="ui-toggles__list">
-                    <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Shared context giữa 2 kho</span><span class="ui-tg__sub">Tắt được theo từng agent</span></span>
-                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Shared context giữa 2 kho"><i></i></button>
-                    </li>
-                    <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Hỏi trước git commit và push</span><span class="ui-tg__sub">Auto-approve luôn dừng lại</span></span>
-                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Hỏi trước git commit và push"><i></i></button>
-                    </li>
-                    <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Chế độ Full access</span><span class="ui-tg__sub">Tắt sẵn, cần xác nhận riêng</span></span>
-                      <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Chế độ Full access"><i></i></button>
-                    </li>
-                    <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Chặn ghi ngoài thư mục gốc</span><span class="ui-tg__sub">Áp dụng cho mọi chế độ</span></span>
-                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Chặn ghi ngoài thư mục gốc"><i></i></button>
-                    </li>
-                    <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Ghi đầy đủ vào transcript</span><span class="ui-tg__sub">Lưu lại mọi phê duyệt cục bộ</span></span>
-                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Ghi đầy đủ vào transcript"><i></i></button>
-                    </li>
-                  </ul>
-                </div>
-              </div></div>
-            </div>
-          </article>
-
-          <article class="card card--row span-6 m-nolift">
-            <h3>Phê duyệt lệnh và tệp Git</h3>
-            <p>Auto-approve duyệt thao tác an toàn và ghi transcript. Mọi lệnh xóa dữ liệu, commit hay chạm thông tin xác thực đều dừng hỏi.</p>
-            <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="37" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"drift":0}'>
-              <div class="stage"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:28px;--ay-sm:16px">
-                <div class="ui ui-notify" data-ui="notify">
-                  <ul class="ui-notify__list" data-notify-list>
-                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Yêu cầu chạy git push<time>vừa xong</time></span><span class="ui-note__body">orbit-api · Đang chờ bạn duyệt</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Xem</span></li>
-                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="3">CL</span><span class="ui-note__text"><span class="ui-note__title">Claude sửa api/profile.ts<time>3m</time></span><span class="ui-note__body">orbit-web · Đã ghi transcript</span></span></li>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Chặn ghi ngoài thư mục<time>8m</time></span><span class="ui-note__body">Ngoài 2 kho Git đã gắn</span></span></li>
-                  </ul>
-                </div>
-              </div></div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="grid">
-        <article class="card card--row span-6 m-nolift">
-          <h3>Chạy kiểm thử trong Terminal</h3>
-          <p>Mỗi kho giữ nhánh, danh sách tệp thay đổi và phiên terminal PTY riêng để chạy test độc lập sau mỗi bước.</p>
-          <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="53" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"drift":0}'>
-            <div class="stage"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:20px;--ay-sm:12px">
-              <div class="ui ui-panel ui-term" data-ui="terminal-run">
-                <div class="ui-term__head">
-                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="ui-term__title">orbit-web</span>
-                  <span class="ui-meta">zsh</span>
-                  <span class="ui-spacer"></span>
-                  <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>feat/profile</span>
-                </div>
-                <div class="ui-term__screen" data-term-screen>
-                  <div class="ui-term__track" data-term-track>
-                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">work/</span>orbit-web</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>pnpm test</span></div>
-                    <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>3 / 3 tệp</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">api/profile.test.ts</span><span class="ui-term__n">6 tests</span><span class="ui-term__t">210ms</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">pages/Profile.test.ts</span><span class="ui-term__n">8 tests</span><span class="ui-term__t">490ms</span></div>
-                    <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Hoàn tất</b><span class="ui-term__dim">14 tests đạt</span></div>
-                  </div>
-                </div>
-              </div>
-            </div></div>
-          </div>
-        </article>
-
-        <article class="card card--row span-6 m-nolift">
-          <h3>Mở lại phiên Chat trên Orbit</h3>
-          <p>Đóng rồi mở lại ứng dụng vẫn giữ lịch sử và tệp đã sửa. Chạm hạn mức thì đổi sang tài khoản khác cùng nhà cung cấp.</p>
-          <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="71" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"drift":0}'>
-            <div class="stage"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:20px;--ay-sm:12px">
-              <div class="ui ui-panel ui-chat" data-ui="chat">
-                <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Chat · demo-shop</div><span class="ui-chat__online">Đang mở</span><span class="ui-spacer"></span></div>
-                <div class="ui-chat__body">
-                  <div class="ui-chat__day">Mở lại sau khởi động · Phiên #14</div>
-                  <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Cập nhật Profile ở orbit-web theo trường locale.</span></div>
-                  <div class="ui-msg ui-msg--bot" data-chat-a>
-                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                    <span class="ui-msg__col">
-                      <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span class="ui-chat__answer">Đã giữ diff ở <b>orbit-api</b>, sẵn sàng ghi <b>Profile.tsx</b>.</span>
-                      <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>routes/profile.ts</span></span>
-                    </span>
-                  </div>
-                </div>
-                <div class="ui-chat__input"><span class="ui-chat__ph">Nhập yêu cầu tiếp theo</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-              </div>
-            </div></div>
-          </div>
-        </article>
-      </div>
+  <section id="demo" class="wrap block">
+    <h2>Một phút với MVP Orbit</h2>
+    <p>Theo dõi một yêu cầu từ API đến web, xem cách Orbit xử lý lịch sử Chat dài và khi nào nên bật Economy. Video dùng dữ liệu mẫu, có nhạc nền và chú thích tiếng Việt.</p>
+    <video controls playsinline preload="none" width="1920" height="1080" poster="assets/client/orbit-demo-poster.jpg" aria-label="Demo MVP Orbit với hai kho Git" src="assets/client/orbit-demo-60s.mp4">
+      <a href="assets/client/orbit-demo-60s.mp4">Mở video MP4</a>
+    </video>
+    <div class="chapters" role="group" aria-label="Chuyển đến đoạn video">
+      <button data-time="6">00:06 Workspace</button>
+      <button data-time="15">00:15 Ngữ cảnh</button>
+      <button data-time="25">00:25 Phê duyệt</button>
+      <button data-time="32">00:32 Git diff</button>
+      <button data-time="38">00:38 Mở lại Chat</button>
+      <button data-time="44">00:44 Hiệu năng</button>
+      <button data-time="52">00:52 Economy</button>
     </div>
+    <details class="measurement">
+      <summary>Orbit đo hiệu năng Chat như thế nào?</summary>
+      <p>Trong bài thử trên macOS, nhóm 1.000 lệnh đã hoàn tất được thu gọn. Orbit chỉ dựng các dòng lệnh khi bạn mở nhóm. Với 50 lần nhập văn bản, tổng thời gian xử lý đồng bộ giảm từ 23–36 ms xuống 10–15 ms trên bốn cấu hình giao diện WKWebView.</p>
+      <p>Kết quả dùng dữ liệu mẫu, chưa tính thời gian vẽ giao diện hay phản hồi của AI. Tốc độ trên máy của bạn có thể khác. Để giảm tần suất làm mới nền, chọn Settings → General → Resource usage → Economy.</p>
+    </details>
   </section>
 
-  <section class="section ground-surface" id="demo" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="demo-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
-          <h2 id="demo-h">Video demo 60 giây của MVP Orbit</h2>
-        </div>
-        <div class="span-6 start-7">
-          <p class="t-lead">Giao diện thật của app với hai kho mẫu orbit-api và orbit-web. Phản hồi của agent trong video là dữ liệu mẫu.</p>
-        </div>
-      </div>
-      <div class="grid demo-grid">
-      <figure class="demo-video span-8">
-        <video controls playsinline preload="none" width="1920" height="1080" poster="assets/client/orbit-demo-poster.jpg" aria-label="Video 60 giây không tiếng, có chữ tiếng Việt: MVP Orbit sửa orbit-api và orbit-web trong một tác vụ"><source src="assets/client/orbit-demo-60s.mp4" type="video/mp4"></video>
-      </figure>
-      <dl class="demo-beats span-4">
-        <div><dt>00:09 · Mở 2 kho</dt><dd>Hai thư mục Git trong một workspace.</dd></div>
-        <div><dt>00:20 · Chọn phạm vi</dt><dd>Tắt shared context, xem trước ngữ cảnh.</dd></div>
-        <div><dt>00:32 · Phê duyệt</dt><dd>Cho phép ghi tệp, rồi đọc diff từng kho.</dd></div>
-        <div><dt>00:48 · Mở lại Chat</dt><dd>Đóng app, mở lại và viết tiếp.</dd></div>
+  <section class="wrap block pair" id="providers">
+    <div>
+      <h2>Dùng CLI quen thuộc</h2>
+      <p>Mở Terminal riêng cho từng kho. Bạn có thể chạy Codex, Claude Code, Antigravity CLI hoặc Grok bằng tài khoản đã đăng nhập trên máy.</p>
+      <p>Bạn tự cài CLI và thanh toán chi phí sử dụng trực tiếp với nhà cung cấp.</p>
+    </div>
+    <a class="shot" href="assets/screens/terminal.png" aria-label="Phóng to ảnh. Danh sách hai dự án web và api trong Terminals của MVP Orbit"><img src="assets/screens/terminal.png" width="2560" height="1600" loading="lazy" alt="Danh sách hai dự án web và api trong Terminals của MVP Orbit"></a>
+  </section>
+
+  <section class="wrap block pair" id="privacy">
+    <div>
+      <h2>Che nội dung khi chia sẻ màn hình</h2>
+      <p>Bật Privacy trong File reader để ẩn đường dẫn và bản xem trước. Với định dạng được hỗ trợ, chọn Show masked preview để xem bản đã che giá trị.</p>
+      <p>Privacy mặc định tắt và chỉ áp dụng trong trình đọc tệp.</p>
+      <a class="link" href="privacy.html">Tìm hiểu dữ liệu gửi cho agent</a>
+    </div>
+    <a class="shot" href="assets/screens/privacy.png" aria-label="Phóng to ảnh. File reader ẩn đường dẫn và nội dung khi bật Privacy"><img src="assets/screens/privacy.png" width="2560" height="1600" loading="lazy" alt="File reader ẩn đường dẫn và nội dung khi bật Privacy"></a>
+  </section>
+
+  <section class="wrap block pair" id="beta">
+    <div>
+      <h2>Đăng ký thử MVP Orbit</h2>
+      <p>Hãy bắt đầu với repo mẫu. Bản tải trực tiếp sẽ mở sau khi hoàn tất kiểm thử và xác minh chữ ký.</p>
+      <dl>
+        <dt>macOS Apple Silicon</dt><dd>Đã thử cục bộ, đang chờ ký và công chứng</dd>
+        <dt>Windows x64</dt><dd>Bản cài thử nghiệm</dd>
+        <dt>Linux</dt><dd>Chưa kiểm thử</dd>
       </dl>
-      </div>
+      <a href="terms.html" class="link">Điều khoản dùng thử beta</a>
     </div>
+    <form class="form" action="mailto:nnminh742@gmail.com?subject=Dang%20ky%20thu%20beta%20MVP%20Orbit" method="post" enctype="text/plain" data-endpoint="" data-fix="Còn {n} mục cần điền lại." data-sending="Đang gửi" data-failed="Chưa gửi được. Nội dung bạn điền vẫn còn, hãy thử lại." data-sent="Đã ghi nhận đăng ký thử beta. Chúng tôi gửi bản cài kèm mã SHA-256 khi sẵn sàng.">
+      <div class="field">
+        <label for="f-email">Email nhận bản beta</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+        <p class="field__error" id="f-email-err" hidden>Nhập địa chỉ email hợp lệ có ký tự @.</p>
+      </div>
+      <div class="field">
+        <label for="f-os">Hệ điều hành bạn dùng</label>
+        <input id="f-os" name="os" type="text" autocomplete="off" required aria-describedby="f-os-err">
+        <p class="field__error" id="f-os-err" hidden>Ghi rõ macOS Apple Silicon hoặc Windows x64.</p>
+      </div>
+      <div class="field">
+        <label for="f-cli">CLI đang cài trên máy</label>
+        <input id="f-cli" name="cli" type="text" autocomplete="off" required aria-describedby="f-cli-err">
+        <p class="field__error" id="f-cli-err" hidden>Ghi tên CLI bạn muốn thử, như Codex, Claude Code hoặc Mock.</p>
+      </div>
+      <div class="field">
+        <label for="f-repos">Số kho Git thường mở cùng lúc</label>
+        <input id="f-repos" name="repos" type="text" inputmode="numeric" pattern="[1-9][0-9]*" autocomplete="off" required aria-describedby="f-repos-err">
+        <p class="field__error" id="f-repos-err" hidden>Nhập số kho Git bạn hay làm việc cùng lúc, ví dụ 2 hoặc 3.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" type="submit">Mở email đăng ký</button>
+      </div>
+      <p class="form__status" role="status" data-form-status></p>
+      <p class="form__note">Nút này mở ứng dụng email với nội dung đã điền sẵn, bạn bấm gửi để hoàn tất. Nếu không thấy mở, hãy viết tới <a href="mailto:nnminh742@gmail.com?subject=Dang%20ky%20thu%20beta%20MVP%20Orbit">nnminh742@gmail.com</a>.</p>
+    </form>
   </section>
 
-  <section class="section" id="statement" data-moment="letters-assemble" data-moment-opts='{"spread": 0.9}' aria-labelledby="statement-h">
-    <div class="wrap">
-      <h2 class="mo-la__type" id="statement-h">Giữ nguyên mọi kho Git</h2>
-      <p class="mo-la__sub">Mỗi kho mã nguồn ở lại đúng thư mục trên ổ đĩa. Xóa workspace chỉ dọn lịch sử tác vụ của Orbit, không chạm tệp hay lịch sử Git.</p>
-      <dl class="grid st-facts">
-        <div class="span-4"><dt>0 bản sao kho</dt><dd>Không copy, không symlink và không ép dự án thành monorepo.</dd></div>
-        <div class="span-4"><dt>4 CLI chính thức</dt><dd>Codex, Claude Code, Gemini CLI và Grok, thêm Mock cục bộ.</dd></div>
-        <div class="span-4"><dt>Kiểm tra cục bộ</dt><dd>Xem trước ngữ cảnh và diff trên máy trước khi xác nhận.</dd></div>
-      </dl>
+  <section class="wrap block pair" id="faq">
+    <div>
+      <h2>Câu hỏi thường gặp</h2>
+      <p id="donate">Repo phát triển hiện ở chế độ riêng tư. Bạn có thể theo dõi <a class="link" href="https://github.com/peter-minhnn/mvp-orbit-landing-page">trang giới thiệu trên GitHub</a>.</p>
+      <p>Kênh ủng hộ tự nguyện cho việc ký ứng dụng và kiểm thử sẽ mở sau.</p>
+    </div>
+    <div>
+      <details><summary>Có cần gộp các repo thành monorepo?</summary><p>Không. Khi thêm repo vào workspace, mỗi thư mục vẫn giữ nguyên vị trí và lịch sử Git. Xóa workspace cũng giữ nguyên mã nguồn trên đĩa.</p></details>
+      <details><summary>Có thể thử trước khi cài CLI?</summary><p>Có. Chọn Mock demo để thử luồng duyệt yêu cầu và xem diff với hai kho mẫu trên máy.</p></details>
+      <details><summary>Khi nào Orbit hỏi trước khi commit hoặc push?</summary><p>Với Auto-approve, Orbit vẫn hỏi trước khi commit hoặc push. Full access tự duyệt cả hai thao tác. Grok có thiết lập phê duyệt riêng.</p></details>
+      <details><summary>Orbit có tự cài bản cập nhật?</summary><p>Không. Mặc định bạn kiểm tra thủ công trong About. Tùy chọn kiểm tra hằng ngày chỉ thông báo khi có phiên bản mới.</p></details>
+      <details><summary>Làm sao để báo lỗi riêng tư?</summary><p>Gửi mô tả qua <a class="link" href="mailto:nnminh742@gmail.com">email liên hệ</a>. Hãy che khóa API, đường dẫn cá nhân và dữ liệu khách hàng. <a class="link" href="privacy.html">Xem hướng dẫn</a>.</p></details>
     </div>
   </section>
-
-  <section class="section" id="providers" style="--hm: 2" aria-labelledby="providers-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-4">
-          <div class="section-head">
-            <h2 id="providers-h">Tích hợp CLI Codex, Claude, Gemini và Grok</h2>
-            <p>Bạn tự cài và đăng nhập từng CLI chính thức trên máy, tự chịu chi phí nhà cung cấp nếu dùng gói trả phí.</p>
-          </div>
-          <ul class="rows">
-            <li><span class="rows__name">Codex</span><p>Hỏi phê duyệt qua Orbit trong sandbox on-request.</p><span class="rows__value">Hỏi qua Orbit</span></li>
-            <li><span class="rows__name">Claude Code</span><p>Chế độ print stream JSON, trả lời quyền trong app.</p><span class="rows__value">Hỏi qua Orbit</span></li>
-            <li><span class="rows__name">Gemini CLI</span><p>Hỏi phê duyệt qua ACP. Chưa chạy thử tác vụ thật.</p><span class="rows__value">Đang thử</span></li>
-            <li><span class="rows__name">Grok CLI</span><p>Tự duyệt nếu bật always-approve. Windows chưa có sandbox.</p><span class="rows__value">Tự duyệt</span></li>
-          </ul>
-          <a class="link" href="#privacy">Xem giới hạn Privacy và quyền agent<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-        </div>
-        <div class="frame frame--split span-6 start-7">
-          <div class="dg" data-diagram>
-            <script type="application/json">
-            {
-              "layout": "hub",
-              "ground": "rings",
-              "alt": "MVP Orbit kết nối Codex, Claude Code, Gemini CLI, Grok, kho Git orbit-api và orbit-web trên máy cục bộ.",
-              "center": { "label": "MVP Orbit", "icon": "ui:layers" },
-              "spokes": [
-                { "label": "Codex", "icon": "codex" },
-                { "label": "Claude Code", "icon": "claude" },
-                { "label": "Gemini CLI", "icon": "gemini" },
-                { "label": "Grok", "icon": "grok" },
-                { "label": "orbit-api", "icon": "git" },
-                { "label": "orbit-web", "icon": "typescript" }
-              ]
-            }
-            </script>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="privacy" style="--hm: 2" aria-labelledby="privacy-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-4">
-          <div class="section-head">
-            <h2 id="privacy-h">Quyền riêng tư và chế độ Privacy</h2>
-            <p>Orbit không đọc tệp token Codex hay Claude. Mọi giới hạn chia sẻ màn hình và quyền agent đều công khai trước khi cài.</p>
-          </div>
-          <ul class="rows">
-            <li><span class="rows__name">Dữ liệu gửi agent</span><p>Prompt, tệp trong phạm vi kho và shared context có thể tắt riêng.</p><span class="rows__value">Tắt được</span></li>
-            <li><span class="rows__name">Giới hạn Privacy</span><p>File reader ẩn mặc định; không che terminal ngoài Orbit đã mở sẵn.</p><span class="rows__value">Lưu ý</span></li>
-            <li><span class="rows__name">Full access</span><p>Tắt sẵn theo từng agent, chỉ bật khi xác nhận; vẫn chặn ghi ngoài kho.</p><span class="rows__value">Tắt sẵn</span></li>
-            <li><span class="rows__name">Báo lỗi riêng tư</span><p>Không đăng khóa hay đường dẫn thật lên issue công khai; gửi kênh riêng.</p><span class="rows__value">Kênh riêng</span></li>
-          </ul>
-          <a class="link" href="privacy.html">Đọc chi tiết quyền riêng tư<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-        </div>
-        <div class="frame frame--split span-6 start-7" role="img" aria-label="Bảng chế độ Strict Privacy trong MVP Orbit đang che giá trị .env và hiển thị trạng thái tắt shared context">
-          <div class="priv-ui" aria-hidden="true">
-            <div class="priv-ui__bar"><span>File reader · .env.local</span><span class="priv-ui__pill">Strict Privacy: Bật</span></div>
-            <div class="priv-ui__body">
-              <div class="priv-code">
-                <div>DATABASE_URL=<span>••••••••••••••••••••</span></div>
-                <div>SESSION_SECRET=<span>••••••••••••••••••</span></div>
-                <div>API_BASE_URL=<span>••••••••••••••••••••</span></div>
-              </div>
-              <div class="priv-row"><strong>Shared context cho tác vụ này</strong><em>Đã tắt</em></div>
-              <div class="priv-row"><strong>Auto-approve commit / push / xóa</strong><em>Luôn dừng hỏi</em></div>
-              <div class="priv-row"><strong>Đọc token CLI Codex / Claude</strong><em>Không truy cập</em></div>
-              <div class="priv-row"><strong>Kết nối Database view</strong><em>Riêng của bạn</em></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="beta" style="--hm: 2" aria-labelledby="beta-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-4">
-          <div class="section-head">
-            <h2 id="beta-h">Đăng ký thử beta MVP Orbit</h2>
-            <p>Chờ hoàn tất kiểm thử Windows cấu hình thấp và xác minh chữ ký ứng dụng trước khi mở nút tải trực tiếp.</p>
-          </div>
-          <div class="frame verify-frame" role="img" aria-label="Tình trạng hỗ trợ macOS Apple Silicon, Windows x64 thử nghiệm, Linux chưa kiểm thử và mã SHA-256 để đối chiếu">
-            <div class="verify-list" aria-hidden="true">
-              <div class="verify-item">
-                <span class="os-tile"><img data-icon="apple" src="assets/icons/apple.svg" width="24" height="24" loading="lazy" alt=""></span>
-                <div><b>macOS Apple Silicon</b><small>Đã kiểm tra cục bộ; chờ ký và công chứng Apple.</small></div>
-                <span class="verify-badge">Đã thử</span>
-              </div>
-              <div class="verify-item">
-                <span class="os-tile"><img data-icon="windows" src="assets/icons/windows.svg" width="24" height="24" loading="lazy" alt=""></span>
-                <div><b>Windows x64 (NSIS)</b><small>Bản thử nghiệm; đang đo máy cấu hình thấp.</small></div>
-                <span class="verify-badge">Thử nghiệm</span>
-              </div>
-              <div class="verify-item">
-                <span class="os-tile"><img data-icon="git" src="assets/icons/git.svg" width="24" height="24" loading="lazy" alt=""></span>
-                <div><b>Linux desktop</b><small>Chưa kiểm thử trên máy thật ở giai đoạn này.</small></div>
-                <span class="verify-badge verify-badge--dim">Chưa thử</span>
-              </div>
-            </div>
-            <div class="verify-cmd" aria-hidden="true">
-              <div>$ shasum -a 256 MVP-Orbit_arm64.dmg</div>
-              <div><b>✓</b> Kèm mã SHA-256 để đối chiếu</div>
-            </div>
-          </div>
-        </div>
-        <div class="span-6 start-7">
-          <div class="form-box">
-            <form class="form" action="mailto:nnminh742@gmail.com?subject=Dang%20ky%20thu%20beta%20MVP%20Orbit" method="post" enctype="text/plain" data-endpoint="" data-fix="Còn {n} mục cần điền lại." data-sending="Đang gửi" data-failed="Chưa gửi được. Nội dung bạn điền vẫn còn, hãy thử lại." data-sent="Đã ghi nhận đăng ký thử beta. Chúng tôi gửi bản cài kèm mã SHA-256 khi sẵn sàng." novalidate>
-              <div class="field">
-                <label for="f-email">Email nhận bản beta</label>
-                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-                <p class="field__error" id="f-email-err" hidden>Nhập địa chỉ email hợp lệ có ký tự @.</p>
-              </div>
-              <div class="field">
-                <label for="f-os">Hệ điều hành bạn dùng</label>
-                <input id="f-os" name="os" type="text" autocomplete="off" required aria-describedby="f-os-err">
-                <p class="field__error" id="f-os-err" hidden>Ghi rõ macOS Apple Silicon hoặc Windows x64.</p>
-              </div>
-              <div class="field">
-                <label for="f-cli">CLI đang cài trên máy</label>
-                <input id="f-cli" name="cli" type="text" autocomplete="off" required aria-describedby="f-cli-err">
-                <p class="field__error" id="f-cli-err" hidden>Ghi tên CLI bạn muốn thử, như Codex, Claude Code hoặc Mock.</p>
-              </div>
-              <div class="field">
-                <label for="f-repos">Số kho Git thường mở cùng lúc</label>
-                <input id="f-repos" name="repos" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="f-repos-err">
-                <p class="field__error" id="f-repos-err" hidden>Nhập số kho Git bạn hay làm việc cùng lúc, ví dụ 2 hoặc 3.</p>
-              </div>
-              <div class="btn-row">
-                <button class="btn btn--primary" type="submit">Đăng ký thử beta<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
-              </div>
-              <p class="form__status" role="status" data-form-status></p>
-              <p class="form__note">Nút này mở ứng dụng email với nội dung đã điền sẵn, bạn bấm gửi để hoàn tất. Nếu không thấy mở, hãy viết tới <a href="mailto:nnminh742@gmail.com?subject=Dang%20ky%20thu%20beta%20MVP%20Orbit">nnminh742@gmail.com</a>.</p>
-              <p class="form__note">Linux hiện chưa kiểm thử. Khi bản cài đã ký hoàn tất, mục này sẽ chuyển sang tải trực tiếp theo hệ điều hành.</p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
-          <h2 id="faq-h">Câu hỏi thường gặp về MVP Orbit</h2>
-          <p class="t-lead">Kho Git độc lập, chi phí CLI, cập nhật thủ công và kênh ủng hộ tự nguyện.</p>
-          <div class="support-block" id="donate">
-            <div class="support-head">
-              <h3>GitHub công khai và ủng hộ tự nguyện</h3>
-              <span class="os-tile"><img data-icon="github" src="assets/icons/github.svg" width="24" height="24" loading="lazy" alt=""></span>
-            </div>
-            <p>Kho phát triển đang private; bạn có thể theo dõi trang công khai trên GitHub. Ủng hộ tự nguyện dành cho chứng chỉ ký ứng dụng và máy kiểm thử, không đổi lấy tính năng hay lịch phát hành.</p>
-            <div class="support-links">
-              <a class="link" href="https://github.com/peter-minhnn/mvp-orbit-landing-page" rel="noopener noreferrer">Gắn Star trên GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <!-- Gắn link ủng hộ chính thức tại đây --><span>Kênh ủng hộ sẽ mở sau.</span>
-            </div>
-          </div>
-        </div>
-        <div class="span-6 start-7">
-          <div class="faq">
-            <div class="faq__item">
-              <h3>MVP Orbit có gộp các kho Git thành monorepo không?</h3>
-              <p>Không. Mỗi kho giữ nguyên đường dẫn, nhánh và lịch sử riêng; xóa workspace không xóa mã nguồn trên đĩa.</p>
-            </div>
-            <div class="faq__item">
-              <h3>MVP Orbit có chế độ Mock để thử trước không?</h3>
-              <p>Có. Mock chạy cục bộ trên hai kho giả lập có đánh dấu fixture để bạn thử luồng ngữ cảnh, phê duyệt và diff.</p>
-            </div>
-            <div class="faq__item">
-              <h3>Chi phí Codex, Claude Code, Gemini và Grok tính ra sao?</h3>
-              <p>Bạn tự cài CLI chính thức, tự đăng nhập và chi trả trực tiếp với nhà cung cấp mô hình.</p>
-            </div>
-            <div class="faq__item">
-              <h3>Mục About của MVP Orbit có tự cài bản cập nhật không?</h3>
-              <p>Không. About kiểm tra thủ công theo mặc định và chỉ báo phiên bản mới, không tự cài gói chưa xác minh chữ ký.</p>
-            </div>
-            <div class="faq__item">
-              <h3>Báo lỗi bảo mật MVP Orbit qua kênh nào?</h3>
-              <p>Gửi mô tả qua kênh báo lỗi riêng, che khóa API và đường dẫn cá nhân thay vì đăng lên issue công khai.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <dialog aria-label="Xem ảnh màn hình">
+    <button autofocus aria-label="Đóng ảnh">×</button>
+    <div><img alt=""></div>
+  </dialog>
 </main>
-
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Thử một tác vụ trên nhiều kho Git</h2>
-        <p>macOS Apple Silicon đã kiểm tra cục bộ · Windows x64 thử nghiệm · Miễn phí đăng ký beta.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#beta">Đăng ký thử beta<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="orbit" aria-hidden="true"></span>MVP Orbit</a>
-          <p class="footer__lede">Một tác vụ, nhiều repo Git, một nơi để xem thay đổi.</p>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Workspace</h3>
-          <ul>
-            <li><a href="#workspace">Cửa sổ workspace</a></li>
-            <li><a href="#workflow">Quy trình duyệt</a></li>
-            <li><a href="#demo">Video demo</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Yêu cầu</h3>
-          <ul>
-            <li><a href="#providers">Các CLI hỗ trợ</a></li>
-            <li><a href="#beta">Đăng ký beta</a></li>
-            <li><a href="#statement">Nguyên tắc kho Git</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Privacy</h3>
-          <ul>
-            <li><a href="#privacy">Ranh giới dữ liệu</a></li>
-            <li><a href="privacy.html">Quyền riêng tư</a></li>
-            <li><a href="terms.html">Điều khoản beta</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Cộng đồng</h3>
-          <ul>
-            <li><a href="#faq">Câu hỏi thường gặp</a></li>
-            <li><a href="#donate">Ủng hộ phát triển</a></li>
-            <li><a href="https://github.com/peter-minhnn/mvp-orbit-landing-page" rel="noopener noreferrer">GitHub công khai</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 MVP Orbit &nbsp; <a href="privacy.html">Quyền riêng tư</a> &nbsp; <a href="terms.html">Điều khoản</a></span>
-        <div class="socials"></div>
-        <span class="credits">Tên sản phẩm và biểu trưng thuộc quyền sở hữu của chủ sở hữu tương ứng.</span>
-      </div>
-    </div>
-  </div>
+<footer class="wrap" id="contact">
+  <a class="brand" href="#top"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
+  <a href="privacy.html">Quyền riêng tư</a>
+  <a href="terms.html">Điều khoản</a>
+  <a href="https://github.com/peter-minhnn/mvp-orbit-landing-page">GitHub</a>
+  <a href="#top">Lên đầu trang ↑</a>
 </footer>
-
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>

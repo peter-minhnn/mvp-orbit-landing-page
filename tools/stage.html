@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/theme.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:var(--color-bg-app);color:var(--color-text-primary);font:36px var(--font-ui);cursor:none}
+body>*{position:absolute;pointer-events:none}
+#win{width:1360px;border-radius:12px;overflow:hidden;transform-origin:0 0;box-shadow:0 0 0 1px var(--color-border-strong),0 26px 60px #0005}
+#bar{height:34px;background:var(--color-bg-panel);display:grid;place-items:center;font-size:14px}
+iframe{display:block;width:1360px;height:808px;border:0}
+#lower{inset:824px 0 0;background:var(--color-bg-panel);padding:40px 92px;border-top:1px solid var(--color-border)}
+#progress{position:absolute;left:0;top:0;width:100%;height:5px;background:var(--color-accent);transform-origin:left}
+#chapter{position:absolute;right:92px;top:62px;text-align:right;font:30px var(--font-mono);color:var(--color-accent)}
+#chapter:before{content:"MVP Orbit";display:block;font:600 44px var(--font-ui);margin-bottom:12px;color:var(--color-text-primary)}
+h1,h2{letter-spacing:-.035em;font-weight:620;line-height:1.14}
+h1{font-size:88px} h2{font-size:60px}
+p{margin-top:17px;color:var(--color-text-secondary);font-size:39px;line-height:1.32}
+#cur,#rip{transform-origin:4px 3px;left:0;top:0}
+#rip{width:90px;height:90px;border-radius:50%;border:4px solid var(--color-accent);transform-origin:center}
+.scene{inset:0;display:grid;align-content:center;justify-items:center;gap:42px}
+.wordmark{display:flex;gap:22px;align-items:center;font-weight:600;letter-spacing:-.035em;font-size:56px}
+.wordmark img{width:86px}
+#prompt{font-size:51px;color:var(--color-nav-label);font-weight:480}
+#flow{display:flex;align-items:center;margin-top:40px}
+article{background:var(--color-bg-panel);padding:40px 52px;width:630px;border-radius:20px;box-shadow:0 0 0 2px var(--color-border-strong)}
+article h2{margin:16px 0 32px}
+code{font:38px var(--font-mono);color:var(--color-git-added)}
+small{color:var(--color-text-secondary);font:32px var(--font-mono)}
+#route{color:var(--color-accent);overflow:visible}
+#proof,#economy{justify-items:start;padding:0 150px;gap:26px}
+#proof h1,#economy h1{font-size:80px}
+.kicker{font:500 34px var(--font-mono);color:var(--color-accent)}
+#chart{margin:38px 0 14px;display:grid;align-items:center;grid-template-columns:320px 920px 320px;gap:40px 25px}
+#chart strong{font:600 52px var(--font-ui);letter-spacing:-.035em}
+#chart i{height:44px;border-radius:6px;background:var(--color-bg-surface);display:block}
+#chart b{display:block;border-radius:6px;height:100%;transform-origin:left}
+#chart .before{background:linear-gradient(90deg,var(--color-text-secondary) 63.89%,var(--color-border-strong) 63.89%)}
+#chart .after{width:41.667%;background:linear-gradient(90deg,var(--color-accent) 66.67%,var(--color-nav-selected) 66.67%)}
+#proof footer{border-top:1px solid var(--color-border-strong);padding-top:30px;margin-top:32px;width:100%;font-size:31px;line-height:1.55;color:var(--color-text-secondary)}
+#crop{position:relative;margin:32px 0;width:1620px;height:328px;overflow:hidden;box-shadow:0 0 0 2px var(--color-border-strong);border-radius:18px}
+#crop img{position:absolute;left:-624px;top:-962px;width:2336px}
+#focus{position:absolute;left:1000px;top:196px;width:592px;height:78px;border:4px solid var(--color-accent);border-radius:12px}
+#close .wordmark{font-size:104px}
+#close .wordmark img{width:152px}
+#close h1{font-size:74px}
+#close p{font-weight:550;color:var(--color-accent);font-size:48px}
+</style>
+<body>
+<section class="scene" id="intro">
+  <div class="wordmark"><img src="/favicon.svg">MVP Orbit</div>
+  <h1>Một thay đổi, hai kho Git.</h1>
+  <div id="prompt">“Hiển thị ngôn ngữ của người dùng trên trang hồ sơ.”</div>
+  <div id="flow">
+    <article><small>orbit-api</small><h2>API trả về</h2><code>+ locale: "vi"</code></article>
+    <svg id="route" width="276" height="50" fill="none" stroke="currentColor" stroke-width="6"><path pathLength="1" d="M0 25H270m-20-20 20 20-20 20"/><circle cy="25" r="10" fill="currentColor"/></svg>
+    <article><small>orbit-web</small><h2>Web hiển thị</h2><code>+ user.locale</code></article>
+  </div>
+</section>
+<img id="reopen" src="/favicon.svg" width="164" style="left:878px;top:330px;opacity:0">
+<div id="win"><div id="bar">MVP Orbit · Dữ liệu mẫu</div><iframe id="app" src="/app.html"></iframe></div>
+<svg id="cur" width="34" height="34" viewBox="0 0 34 34"><path d="M4 3v23.5l6.2-5.8 4 9.2 4.6-2-4-9H23z" fill="#111" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg>
+<div id="rip"></div>
+<div id="lower"><div id="progress"></div><div id="caption"><h2></h2><p></p></div><div id="chapter"></div></div>
+<section id="proof" class="scene">
+  <div class="kicker">Hiệu năng Chat</div>
+  <h1>Chat xử lý ít việc hơn khi bạn gõ</h1>
+  <p>Thu gọn 1.000 lệnh, Orbit chỉ hiển thị dòng tổng kết.<br>Bạn vẫn có thể mở lại toàn bộ lịch sử.</p>
+  <div id="chart">
+    <span>Trước tối ưu</span><i><b class="before"></b></i><strong>23–36 ms</strong>
+    <span>Sau tối ưu</span><i><b class="after"></b></i><strong>10–15 ms</strong>
+  </div>
+  <footer>Tổng thời gian xử lý đồng bộ 50 lần nhập văn bản với nhóm 1.000 lệnh đã thu gọn.<br>4 cấu hình WKWebView trên macOS · Dữ liệu mẫu · Không đo thời gian vẽ hay tốc độ AI.</footer>
+</section>
+<section id="economy" class="scene">
+  <div class="kicker">Settings → General → Resource usage</div>
+  <h1>Giảm hoạt động nền với Economy</h1>
+  <div id="crop"><img src="/economy.png"><div id="focus"></div></div>
+  <p>Orbit làm mới dữ liệu nền thưa hơn. Tác vụ và lượt truyền tệp vẫn chạy.</p>
+</section>
+<section id="close" class="scene">
+  <div class="wordmark"><img src="/favicon.svg">MVP Orbit</div>
+  <h1>Một tác vụ, nhiều kho Git.</h1>
+  <p>Đăng ký beta · Thử với hai repo mẫu</p>
+</section>
+<script>
+const $=id=>document.getElementById(id)
+const clamp=n=>Math.min(1,Math.max(n,0))
+const phase=(t,a,d=.6)=>clamp((t-a)/d)
+const smooth=x=>x*x*(3-2*x)
+const enter=(el,k,dy=45)=>{
+  el.style.opacity=k
+  el.style.transform='translateY('+dy*(1-k)+'px)'
+}
+const CAM=[[0,{x:680,y:421,s:.97,fy:446}]]
+const cur={}
+// App actions use the source timeline. Titles and audio follow the 60-second film.
+const caps=[
+  [6, 'Workspace', 'Mở API và web trong cùng cửa sổ', 'Mỗi repo giữ nguyên thư mục, nhánh và lịch sử Git.'],
+  [10.6, 'Tác vụ', 'Giao việc một lần cho cả hai repo', 'Codex sẽ thêm locale vào API rồi cập nhật trang hồ sơ.'],
+  [15.4, 'Ngữ cảnh', 'Chọn thông tin gửi cho agent', 'Bạn có thể tắt ngữ cảnh chung cho riêng tác vụ này.'],
+  [19.2, 'Ngữ cảnh', 'Kiểm tra trước khi gửi', 'Preview context cho thấy hai repo và đường dẫn được chọn.'],
+  [21.9, 'API', 'Theo dõi thay đổi ngay trong Chat', 'Codex thêm trường locale vào dữ liệu trả về từ API.'],
+  [25.4, 'Phê duyệt', 'Bạn quyết định có sửa tệp hay không', 'Phiên mẫu đã tắt Auto-approve. Chọn Accept once để duyệt một lần.'],
+  [29.3, 'Web', 'Web đã đọc được ngôn ngữ từ API', 'Xem kết quả kiểm thử của cả hai repo trong cùng phiên.'],
+  [32.2, 'Git diff', 'Đọc lại bốn tệp trước khi commit', 'Orbit nhóm các dòng thêm và xóa theo từng kho Git.'],
+  [38, 'Lịch sử', 'Mở lại Chat để làm tiếp', 'Yêu cầu viết thêm test ngay trong phiên vừa sửa hồ sơ.']
+]
+function scene(id,sec,start,stop){
+  const el=$(id)
+  const opacity=smooth(phase(sec,start,.4))*(1-smooth(phase(sec,stop-.4,.4)))
+  el.style.opacity=opacity
+  el.style.visibility=opacity?'visible':'hidden'
+  return sec-start
+}
+function film(sec){
+  scene('intro',sec,-1,6.15)
+  if(sec<6.2){
+    enter($('prompt'),smooth(phase(sec,.5)))
+    const [api,web]=document.querySelectorAll('article')
+    enter(api,smooth(phase(sec,1.35)))
+    enter(web,smooth(phase(sec,3.1)))
+    const k=smooth(phase(sec,2.36,1.1))
+    $('route').firstChild.style.strokeDasharray=k+' 1'
+    $('route').lastChild.setAttribute('cx',k*262)
+    $('route').lastChild.style.opacity=Math.sin(k*Math.PI)
+  }
+  const proof=scene('proof',sec,43.85,51.95)
+  if(proof>=0&&proof<8.2){
+    enter($('proof').querySelector('h1'),smooth(phase(proof,.1)))
+    document.querySelectorAll('#chart b').forEach((b,i)=>{
+      const k=smooth(phase(proof,.55+i*.92,.92))
+      b.style.transform='scaleX('+k+')'
+      b.parentElement.nextElementSibling.style.opacity=k
+    })
+  }
+  const economy=scene('economy',sec,51.55,56.65)
+  enter($('crop'),smooth(phase(economy,.1)))
+  $('focus').style.opacity=smooth(phase(economy,.85))
+  const outro=scene('close',sec,56.25,61)
+  Array.from($('close').children).forEach((e,i)=>enter(e,smooth(phase(outro,i*.24))))
+  if(sec<5.5||sec>44.5)return
+  const i=Math.max(0,caps.findLastIndex(c=>sec>=c[0]))
+  const [start,chapter,title,subtitle]=caps[i]
+  $('progress').style.transform='scaleX('+clamp((sec-6)/38)+')'
+  $('chapter').textContent=chapter
+  $('caption').firstChild.textContent=title
+  $('caption').lastChild.textContent=subtitle
+  enter($('caption'),smooth(phase(sec,start,.28))*(1-smooth(phase(sec,(caps[i+1]?.[0]??44)-.22,.22))),22)
+}
+function render(t){
+  const sec=t<9?t/1.5:6+(t-9)/1.2
+  film(sec)
+  let c={...CAM[0][1]}
+  for(const [at,to,d=1.25] of CAM){
+    if(t<at)break
+    const k=smooth(phase(t,at,d))
+    for(const key in c)c[key]+=((to[key]??420)-c[key])*k
+  }
+  const visible=smooth(phase(t,8.75,.86))*(1-smooth(phase(t,54.1)))
+  const open=1-smooth(phase(t,window.CLOSE??61))+smooth(phase(t,window.OPEN??61))
+  $('reopen').style.opacity=(1-open)*visible
+  const s=c.s*(.9+.1*visible)*(.86+.14*open)
+  const tx=960-c.x*s,ty=c.fy-c.y*s+140*(1-visible)-28
+  window.view={tx,ty,s}
+  $('win').style.cssText='transform:translate('+tx+'px,'+ty+'px) scale('+s+');opacity:'+visible*open+';pointer-events:auto'
+  const cx=tx+cur.x*s,cy=ty+cur.y*s
+  $('cur').style.transform='translate('+(cx-4)+'px,'+(cy-3)+'px) scale('+(1.32-.24*cur.press)+')'
+  $('cur').style.opacity=cur.show*open*visible*(1-phase(t,53.5))
+  const ripple=phase(t,cur.rip,.5)
+  $('rip').style.transform='translate('+(cx-45)+'px,'+(cy-45)+'px) scale('+ripple+')'
+  $('rip').style.opacity=1-ripple
+  enter($('lower'),visible,90)
+  return [cx,cy]
+}
+</script>
+</body></html>

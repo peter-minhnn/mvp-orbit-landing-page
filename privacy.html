@@ -1,89 +1,98 @@
 <!doctype html>
-<html lang="vi" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="arrow" data-motion>
+<html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quyền riêng tư và ranh giới dữ liệu · MVP Orbit</title>
-<meta name="description" content="Mô tả dữ liệu gửi cho coding agent, cách tắt shared context, giới hạn chế độ Privacy và quy trình báo lỗi riêng tư của MVP Orbit.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Quyền riêng tư và ranh giới dữ liệu · MVP Orbit">
-<meta property="og:description" content="Mô tả dữ liệu gửi cho coding agent, cách tắt shared context và giới hạn chế độ Privacy của MVP Orbit.">
-<meta property="og:url" content="https://mvporbit.dev/privacy.html">
-<meta property="og:image" content="https://mvporbit.dev/share.jpg">
-<meta property="og:image:width" content="1440">
-<meta property="og:image:height" content="900">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://mvporbit.dev/privacy.html">
-<meta name="theme-color" content="#0f1f10">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<style>
-:root {
-  --p-bg: #0f1f10; --p-surface: #162a17; --p-ink: #ffffff; --p-muted: #9aa39a;
-  --p-accent: #c6f19d; --p-accent-ink: #0f1f10; --p-action: #c6f19d; --p-action-ink: #0f1f10;
-  --p-inv-bg: #ffffff; --p-inv-surface: #ecedec; --p-inv-ink: #0f1f10; --p-inv-muted: #606c60;
-  --p-inv-accent: #0f1f10; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f1f10; --p-inv-action-ink: #ffffff;
-  --font-display: "Epilogue", system-ui, sans-serif;
-  --font-text: "Epilogue", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.045em;
-  --ly-scale: 0.97;
-}
-.legal-main { padding-block: calc(var(--nav) + var(--s-8)) var(--s-9); }
-.legal-body { max-width: 66ch; display: grid; gap: var(--s-6); }
-.legal-body h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.08; margin: 0; }
-.legal-body h2 { font-size: var(--t-h3); margin: var(--s-4) 0 var(--s-2); }
-.legal-body p { margin: 0; font-size: var(--t-body); line-height: 1.65; color: var(--muted); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quyền riêng tư và dữ liệu gửi cho AI | MVP Orbit</title>
+  <meta name="description" content="Tìm hiểu dữ liệu MVP Orbit gửi cho coding agent, cách tắt shared context, quyền truy cập của từng agent và giới hạn của Privacy khi chia sẻ màn hình.">
+  <meta name="theme-color" content="#141517">
+  <link rel="canonical" href="https://mvporbit.dev/privacy.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MVP Orbit">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Quyền riêng tư và dữ liệu gửi cho AI | MVP Orbit">
+  <meta property="og:description" content="Tìm hiểu dữ liệu MVP Orbit gửi cho coding agent, cách tắt shared context, quyền truy cập của từng agent và giới hạn của Privacy khi chia sẻ màn hình.">
+  <meta property="og:url" content="https://mvporbit.dev/privacy.html">
+  <meta property="og:image" content="https://mvporbit.dev/share-privacy.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chế độ Privacy trong trình đọc tệp MVP Orbit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quyền riêng tư và dữ liệu gửi cho AI | MVP Orbit">
+  <meta name="twitter:description" content="Tìm hiểu dữ liệu MVP Orbit gửi cho coding agent, cách tắt shared context, quyền truy cập của từng agent và giới hạn của Privacy khi chia sẻ màn hình.">
+  <meta name="twitter:image" content="https://mvporbit.dev/share-privacy.jpg">
+  <meta name="twitter:image:alt" content="Chế độ Privacy trong trình đọc tệp MVP Orbit">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://mvporbit.dev/privacy.html",
+  "name": "Quyền riêng tư và dữ liệu gửi cho AI | MVP Orbit",
+  "description": "Tìm hiểu dữ liệu MVP Orbit gửi cho coding agent, cách tắt shared context, quyền truy cập của từng agent và giới hạn của Privacy khi chia sẻ màn hình.",
+  "inLanguage": "vi",
+  "primaryImageOfPage": "https://mvporbit.dev/share-privacy.jpg",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://mvporbit.dev/",
+    "name": "MVP Orbit"
+  }
+}</script>
+  <script>
+    try {
+      if (localStorage.getItem('orbit.theme') === 'light') document.documentElement.dataset.theme = 'light'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
 </head>
-<body>
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Bỏ qua đến nội dung</a>
-    <a class="nav__logo" href="index.html"><span class="mark" data-mark="orbit" aria-hidden="true"></span>MVP Orbit</a>
-    <nav class="nav__links" aria-label="Điều hướng chính">
-      <div class="nav__item"><a class="nav__link" href="index.html#workspace">Sản phẩm</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#providers">CLI</a></div>
-      <div class="nav__item"><a class="nav__link" href="privacy.html" aria-current="page">Quyền riêng tư</a></div>
-      <div class="nav__item"><a class="nav__link" href="terms.html">Điều khoản</a></div>
+<body id="top">
+<a class="skip" href="#main">Tới nội dung</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
+    <nav id="menu" aria-label="Điều hướng chính">
+      <a href="./#workspace">Workspace</a>
+      <a href="./#workflow">Quy trình</a>
+      <a href="./#demo">Demo</a>
+      <a href="./#providers">CLI</a>
+      <a href="./#privacy">Quyền riêng tư</a>
+      <a href="./#faq">Hỏi đáp</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="index.html#beta">Đăng ký thử beta<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Mở menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <a class="github" href="https://github.com/peter-minhnn/mvp-orbit-landing-page" aria-label="GitHub của trang giới thiệu MVP Orbit" title="GitHub · mvp-orbit-landing-page">
+      <img src="assets/icons/github.svg" width="18" height="18" alt="">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m12 2 3 6.3 7 1-5 5 1.2 7L12 18l-6.2 3.3 1.2-7-5-5 7-1Z" stroke-linejoin="round"/></svg>
+      <span>–</span>
+    </a>
+    <button id="theme" aria-label="Dùng giao diện sáng" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 0 0 17Z"/></svg>
+    </button>
+    <a class="btn primary" href="./#beta" aria-label="Đăng ký beta"><span>Đăng ký </span>beta</a>
+    <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
     </button>
   </div>
 </header>
-
-<main id="top" class="legal-main">
-  <div class="wrap">
-    <article class="legal-body">
+<main id="main">
+<article class="legal-body">
       <h1>Quyền riêng tư và ranh giới dữ liệu</h1>
       <p>Trang này ghi nhận cách MVP Orbit xử lý dữ liệu cục bộ, dữ liệu gửi tới các coding agent CLI và giới hạn của chế độ Privacy khi chia sẻ màn hình.</p>
 
       <div>
         <h2>1. Dữ liệu gửi cho coding agent</h2>
-        <p>Khi bạn chạy Chat, tác vụ hoặc workflow, MVP Orbit chỉ gửi yêu cầu bạn nhập, tệp được đọc trong phạm vi thư mục gốc đã gắn và gói shared context nếu bạn đang bật. Bạn có thể xem trước gói ngữ cảnh trước khi khởi chạy và tắt shared context theo từng tác vụ hoặc agent. MVP Orbit không đọc tệp token đăng nhập của Codex hay Claude và không gọi API làm mới token.</p>
+        <p>Khi chạy Chat, tác vụ hoặc workflow, yêu cầu của bạn, nội dung tệp mà công cụ đọc và ngữ cảnh dùng chung có thể được gửi tới nhà cung cấp. Trước khi chạy, chọn Preview context để xem trước và bỏ chọn Include shared context in this task nếu muốn tắt cho tác vụ đó. Terminal có thiết lập riêng. MVP Orbit không đọc tệp token đăng nhập của Codex hay Claude và không gọi API làm mới token.</p>
       </div>
 
       <div>
         <h2>2. Quyền của từng agent và cơ sở dữ liệu</h2>
-        <p>Với Auto-approve mặc định, ứng dụng tự trả lời các thao tác an toàn và ghi lại trong transcript; các hành động như xóa dữ liệu cơ sở dữ liệu, xóa thư mục quan trọng, commit/push, deploy hay ghi ngoài thư mục gốc vẫn dừng hỏi. Full access tắt mặc định theo từng agent và chỉ bật sau khi bạn tự xác nhận. Chế độ Grok tự duyệt nếu cấu hình always-approve và chưa có sandbox trên Windows. Kết nối và mật khẩu trong Database view chỉ dành cho bạn, không bao giờ cấp cho agent hay terminal.</p>
+        <p>Auto-approve bật mặc định và ghi lại các thao tác tự duyệt. Công cụ đọc có thể mở cả tệp chứa thông tin xác thực trong thư mục của tác vụ. Với Auto-approve, ứng dụng vẫn hỏi trước khi commit, push, triển khai hoặc xóa dữ liệu quan trọng.</p>
+        <p>Full access mặc định tắt. Nếu bạn bật cho một agent, Orbit tự duyệt cả yêu cầu commit và push của agent đó. Grok dùng thiết lập phê duyệt riêng. Kết nối và mật khẩu trong Database view chỉ dành cho bạn, không bao giờ cấp cho agent hay terminal.</p>
       </div>
 
       <div>
         <h2>3. Giới hạn của chế độ Privacy khi chia sẻ màn hình</h2>
-        <p>Khi bật Strict Privacy trong File reader, ứng dụng ẩn mặc định toàn bộ bản xem trước và đường dẫn tệp, đồng thời cho phép bật xem bản che mặt nạ đối với định dạng cấu hình được phân tích chặt chẽ. Chế độ này không che nội dung bạn đã mở sẵn trong cửa sổ terminal ngoài Orbit hoặc nội dung đã hiển thị trước khi bật Privacy.</p>
+        <p>Privacy trong File reader mặc định tắt. Khi bật, ứng dụng ẩn đường dẫn và bản xem trước. Với định dạng được hỗ trợ, chọn Show masked preview để xem bản đã che giá trị. Hãy kiểm tra lại nội dung trước khi chia sẻ. Chế độ này không che nội dung bạn đã mở sẵn trong cửa sổ terminal ngoài Orbit hoặc nội dung đã hiển thị trước khi bật Privacy.</p>
       </div>
 
       <div>
@@ -91,11 +100,20 @@
         <p>Không gửi khóa API, đường dẫn cá nhân, tên khách hàng hay ảnh chụp màn hình chứa dữ liệu thật lên issue công khai. Khi cần báo cáo lỗi bảo mật hoặc sự cố có dữ liệu nhạy cảm, gửi trực tiếp qua kênh báo lỗi riêng trước khi công khai thông tin.</p>
       </div>
 
-      <p><a class="link" href="index.html">Quay lại trang giới thiệu MVP Orbit</a></p>
+      <div>
+        <h2>5. Số sao GitHub trên website</h2>
+        <p>Để hiển thị số sao của kho mã trang giới thiệu, trình duyệt gửi yêu cầu đến api.github.com. GitHub nhận địa chỉ IP của kết nối. Website không gửi cookie, địa chỉ trang đang xem hay dữ liệu từ ứng dụng trong yêu cầu này. Trình duyệt lưu số sao và thời điểm cập nhật để dùng lại trong một giờ.</p>
+      </div>
+
+      <p><a class="link" href="./">Quay lại trang giới thiệu MVP Orbit</a></p>
     </article>
-  </div>
 </main>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
+<footer class="wrap" id="contact">
+  <a class="brand" href="./"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
+  <a href="privacy.html" aria-current="page">Quyền riêng tư</a>
+  <a href="terms.html">Điều khoản</a>
+  <a href="https://github.com/peter-minhnn/mvp-orbit-landing-page">GitHub</a>
+  <a href="#top">Lên đầu trang ↑</a>
+</footer>
 </body>
 </html>
