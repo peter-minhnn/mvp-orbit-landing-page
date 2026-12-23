@@ -1,6 +1,6 @@
 # MVP Orbit
 
-Website tĩnh tiếng Việt và tiếng Anh giới thiệu ứng dụng desktop MVP Orbit với hai kho Git độc lập. Trang chủ có ảnh giao diện theo từng bước, video 60 giây, thông tin về Codex, Claude Code, Antigravity CLI và Grok, đăng ký beta và hỏi đáp. Hai trang riêng trình bày quyền riêng tư và điều khoản thử nghiệm.
+Website tĩnh tiếng Việt và tiếng Anh giới thiệu ứng dụng desktop MVP Orbit với hai kho Git độc lập. Trang chủ có ảnh giao diện theo từng bước, phần Tính năng, video 60 giây, thông tin về Codex, Claude Code, Antigravity CLI và Grok, đăng ký beta và hỏi đáp. Hai trang riêng trình bày quyền riêng tư và điều khoản thử nghiệm.
 
 ## Xem và kiểm tra
 
@@ -60,9 +60,9 @@ Nút GitHub trên ba trang đọc số sao từ GitHub API theo liên kết `.gi
 
 ## Ảnh và video
 
-- `assets/clips/` có 9 cặp MP4 không âm thanh, 24 fps. Tên clip tương ứng tên ảnh, riêng bước kiểm thử dùng `tests` qua thuộc tính `data-clip`. Chỉ những phần đang hiển thị mới phát. Ảnh PNG vẫn dùng khi phóng to, khi bật giảm chuyển động, tiết kiệm dữ liệu hoặc trình duyệt chặn tự phát.
+- `assets/clips/` có 9 cặp MP4 không âm thanh, 24 fps. Tên clip tương ứng tên ảnh, riêng bước kiểm thử dùng `tests` qua thuộc tính `data-clip`. Ảnh có thuộc tính `data-still` không có clip. Chỉ những phần đang hiển thị mới phát. Ảnh PNG vẫn dùng khi phóng to, khi bật giảm chuyển động, tiết kiệm dữ liệu hoặc trình duyệt chặn tự phát.
 
-- `assets/screens/` có 8 cặp ảnh chụp giao diện MVP Orbit với dữ liệu mẫu. Tệp `*.png` dùng cho Dark, `*-light.png` dùng cho Light. Ảnh Terminal và Privacy lấy từ bộ kiểm tra giao diện của ứng dụng.
+- `assets/screens/` có 14 cặp ảnh chụp giao diện MVP Orbit với dữ liệu mẫu. Sáu cặp `split`, `editor`, `git`, `database`, `http` và `browser` dùng cho phần Tính năng, chụp từ app `946e2b0`. App vẽ trang web bằng khung nhìn riêng của hệ điều hành, nên ảnh `browser` đặt một trang mẫu vào đúng vị trí đó. Tệp `*.png` dùng cho Dark, `*-light.png` dùng cho Light. Ảnh Terminal và Privacy lấy từ bộ kiểm tra giao diện của ứng dụng.
 - `tools/previews.cjs` dùng bảng màu chung, logo và ảnh app để xuất ba ảnh chia sẻ JPEG 1200 × 630 cùng bìa Full HD của video. Chạy `node tools/previews.cjs` sau khi đổi theme hoặc ảnh nguồn.
 - `tools/stage.html` dựng phần mở đầu, bố cục, phụ đề, thanh thời gian và phần kết của video. Video MP4 1920 × 1080, 30 fps, nhạc nền stereo, chú thích tiếng Việt. `tools/score.py` tạo nhạc và âm thanh tương tác gốc, cần Python 3 với NumPy. Nên bật hỗ trợ HTTP byte ranges trên host để chuyển mốc mà không cần tải cả tệp.
 - Phần điều khiển app và dữ liệu mẫu nằm ở `tools/demo-video/` trên máy dựng. Thư mục này nằm trong `.gitignore` vì chứa tên lệnh nội bộ. Giao diện dùng mã frontend trong thư mục làm việc của app, với backend giả lập. Video không ghi lại một phiên agent trực tiếp.
@@ -71,13 +71,18 @@ Máy dựng cần repo app có sẵn phụ thuộc frontend, bộ kiểm tra gia
 
 ```sh
 zsh tools/demo-video/orbit.sh ../mvptech-coding-agents screens
+node tools/demo-video/features.mjs shots/orbit/features
 zsh tools/demo-video/orbit.sh ../mvptech-coding-agents video
 node tools/demo-video/clips.mjs dark
 node tools/demo-video/clips.mjs light
 node tools/demo-video/audit-clips.cjs ../mvptech-coding-agents
 ```
 
-Ba lệnh cuối ghi các đoạn minh họa vào `assets/clips/` từ bản mẫu cục bộ. Kiểm tra ảnh trong `shots/orbit/screens/` và video `shots/orbit/final.mp4` trước khi thay bản công khai tương ứng trong `assets/screens/` và `assets/client/orbit-demo-60s.mp4`. Sau đó dựng lại ảnh chia sẻ, kiểm tra và đóng gói.
+Ba lệnh cuối ghi các đoạn minh họa vào `assets/clips/` từ bản mẫu cục bộ. Lệnh `features.mjs` dùng bản dựng frontend của lệnh `screens` ngay trước đó. Kiểm tra ảnh trong `shots/orbit/screens/`, `shots/orbit/features/` và video `shots/orbit/final.mp4` trước khi thay bản công khai tương ứng trong `assets/screens/` và `assets/client/orbit-demo-60s.mp4`. Sau đó dựng lại ảnh chia sẻ, kiểm tra và đóng gói.
+
+## Nội dung phần Tính năng
+
+Trước khi thêm hoặc đổi mô tả, đối chiếu `docs/HANDOFF.md` và `docs/PROGRESS.md` ở repo desktop. Ngày 23/12/2026, SSH/SFTP, Google Drive và S3 chưa được thử với máy chủ thật nên trang ghi là đang hoàn thiện. Cửa sổ đăng nhập và tải tệp trong Orbit browser chỉ có trên macOS. Video 60 giây và ảnh Terminal, Privacy vẫn là bản ngày 20/12.
 
 ## Số liệu trong video
 

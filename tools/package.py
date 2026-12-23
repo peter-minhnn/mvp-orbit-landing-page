@@ -16,7 +16,8 @@ files = [
     "assets/client/orbit-demo-en.vtt",
 ]
 screens = ["workspace", "chat", "review", "context", "approval", "resume", "terminal", "privacy"]
-files.extend(f"assets/screens/{name}{suffix}.png" for name in screens for suffix in ("", "-light"))
+features = ["split", "editor", "git", "database", "http", "browser"]
+files.extend(f"assets/screens/{name}{suffix}.png" for name in screens + features for suffix in ("", "-light"))
 
 files.extend(f"assets/clips/{name}{suffix}.mp4" for name in screens + ["tests"] for suffix in ("", "-light"))
 

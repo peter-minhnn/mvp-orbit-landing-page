@@ -121,9 +121,17 @@ async function check() {
     await page.waitForSelector('dialog[open]')
     await page.click('dialog img')
     await page.keyboard.press('Escape')
-    for (const step of await page.locator('.step button').all()) {
-      await step.click()
-      assert.equal(await page.locator('.tour img:visible').count(), 1)
+    for (const tour of await page.locator('.tour').all()) {
+      for (const step of await tour.locator('.step button').all()) {
+        await step.click()
+        assert.equal(await tour.locator('img:visible').count(), 1)
+        // The open step and its screenshot stay inside the section.
+        assert(await tour.evaluate(el => {
+          const box = el.getBoundingClientRect()
+          const shot = [...el.querySelectorAll('.shot')].find(s => !s.closest('[inert]')).getBoundingClientRect()
+          return shot.top >= box.top - 1 && shot.bottom <= box.bottom + 1 && shot.left >= box.left - 1 && shot.right <= box.right + 1
+        }))
+      }
     }
     await page.evaluate(() => Promise.all([...document.images].filter(i => i.getAttribute('src')).map(i => i.decode())))
     await page.click('button[type=submit]')
@@ -131,6 +139,11 @@ async function check() {
     await page.click('details:first-of-type summary')
     assert.equal(await page.locator('details[open]').count(), 1)
     await page.setViewportSize({ width: 390, height: 844 })
+    // Stacked screenshots follow the copy and are not clipped by the panel.
+    assert(await page.evaluate(() => [...document.querySelectorAll('.step > div:not([inert]) .step-body')].every(body => {
+      const shot = body.querySelector('.shot').getBoundingClientRect()
+      return shot.top >= body.querySelector('p').getBoundingClientRect().bottom && shot.bottom <= body.getBoundingClientRect().bottom
+    })))
     await page.click('#toggle')
     await page.click('nav a[href="#demo"]')
     assert.equal(await page.locator('nav').isVisible(), false)
@@ -199,10 +212,16 @@ async function check() {
     for (const width of [390, 1280]) {
       await page.setViewportSize({width, height:800})
       // Follow a reveal in both directions and wait for the scrub to settle.
+      // The previous width can leave a start within the tolerance below, so time it afresh.
+      await page.evaluate(() => { window.lastStart = null })
       await page.waitForFunction(() => {
         const shot = document.querySelector('#providers .shot')
         const trigger = ScrollTrigger.getAll().find(t => t.trigger === shot)
-        return trigger && Math.abs(trigger.start - (shot.offsetTop - innerHeight)) < 32
+        // A refresh follows each layout change by 100 ms. Read the start once it holds.
+        const last = window.lastStart
+        if (!last || last.start !== trigger?.start) window.lastStart = {start: trigger?.start, time: performance.now()}
+        return trigger && Math.abs(trigger.start - (shot.offsetTop - innerHeight)) < 32 &&
+          last?.start === trigger.start && performance.now() - last.time > 300
       })
       for (const fraction of [.4, 1, .25]) {
         await page.evaluate(fraction => {
@@ -258,6 +277,10 @@ async function check() {
         await expectClip('#' + name + ' .shot', (name === 'chat' ? 'tests' : name) + suffix)
         assert.equal(await page.locator('[inert] video').evaluateAll(list => list.every(v => v.paused)), true)
       }
+      // Feature screenshots are stills, so no clip may be requested for them.
+      await page.click('[aria-controls=feature-git]')
+      await page.locator('#feature-git .shot').evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}))
+      assert.equal(await page.locator('#features video').count(), 0)
       await expectClip('#providers .shot', 'terminal' + suffix)
       await expectClip('#privacy .shot', 'privacy' + suffix)
       await page.click('#theme')

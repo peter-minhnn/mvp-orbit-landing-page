@@ -73,6 +73,7 @@
     <nav id="menu" aria-label="Điều hướng chính" data-label="navigation">
       <a href="#workspace">Workspace</a>
       <a href="#workflow" data-i18n="workflow">Quy trình</a>
+      <a href="#features" data-i18n="featuresNav">Tính năng</a>
       <a href="#demo">Demo</a>
       <a href="#providers">CLI</a>
       <a href="#privacy" data-i18n="privacy">Quyền riêng tư</a>
@@ -190,6 +191,68 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="wrap block" id="features">
+    <h2 data-i18n="features">Kiểm tra kết quả ngay trong Orbit</h2>
+    <p data-i18n="featuresBody">Đọc mã nguồn, chạy truy vấn và gọi API mà không cần đổi ứng dụng.</p>
+    <div class="tour mirror">
+      <div class="step">
+        <h3><button aria-expanded="true" aria-controls="feature-split" data-i18n="featSplit">Đặt hai Chat cạnh nhau</button></h3>
+        <div id="feature-split">
+          <div class="step-body">
+            <p data-i18n="featSplitBody">Giao phần API cho Codex và phần kiểm tra cho Claude Code trong hai Chat song song. Khi hết hạn mức, bạn có thể chuyển sang tài khoản khác của cùng agent, kèm ghi chú bàn giao đã xem lại.</p>
+            <a class="shot" data-still href="assets/screens/split.png" aria-label="Phóng to ảnh. Hai Chat với Codex và Claude Code đặt cạnh nhau"><img data-alt="featSplitImage" src="assets/screens/split.png" width="2720" height="1616" loading="lazy" alt="Hai Chat với Codex và Claude Code đặt cạnh nhau"></a>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <h3><button aria-expanded="false" aria-controls="feature-editor" data-i18n="featEditor">Mở mã nguồn và test song song</button></h3>
+        <div id="feature-editor">
+          <div class="step-body">
+            <p data-i18n="featEditorBody">Chia editor thành hai nhóm tab để xem route bên trái, test bên phải. Orbit giữ bố cục này khi bạn mở lại workspace. Bạn cũng có thể dán tệp từ máy vào Explorer.</p>
+            <a class="shot" data-still href="assets/screens/editor.png" aria-label="Phóng to ảnh. Editor chia hai nhóm tab với profile.ts và profile.test.ts"><img data-alt="featEditorImage" src="assets/screens/editor.png" width="2720" height="1616" loading="lazy" alt="Editor chia hai nhóm tab với profile.ts và profile.test.ts"></a>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <h3><button aria-expanded="false" aria-controls="feature-git" data-i18n="featGit">Xem lịch sử Git và cherry-pick</button></h3>
+        <div id="feature-git">
+          <div class="step-body">
+            <p data-i18n="featGitBody">Chọn nhiều commit, sắp thứ tự rồi cherry-pick sang nhánh đang mở. Orbit cho xem trước khi merge và mở trình xử lý conflict ba cột khi cần. Mỗi nhánh có thể nằm trong một worktree riêng.</p>
+            <a class="shot" data-still href="assets/screens/git.png" aria-label="Phóng to ảnh. Lịch sử commit và diff của orbit-api trong Git workbench"><img data-alt="featGitImage" src="assets/screens/git.png" width="2720" height="1616" loading="lazy" alt="Lịch sử commit và diff của orbit-api trong Git workbench"></a>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <h3><button aria-expanded="false" aria-controls="feature-database" data-i18n="featDatabase">Truy vấn database</button></h3>
+        <div id="feature-database">
+          <div class="step-body">
+            <p data-i18n="featDatabaseBody">Kết nối SQL Server, PostgreSQL hoặc MySQL, viết SQL có gợi ý và xuất kết quả ra Excel. Kết nối mặc định chỉ đọc. Orbit không chia sẻ kết nối và mật khẩu của bạn với agent.</p>
+            <a class="shot" data-still href="assets/screens/database.png" aria-label="Phóng to ảnh. Câu SQL và bảng kết quả PostgreSQL trong Database"><img data-alt="featDatabaseImage" src="assets/screens/database.png" width="2720" height="1616" loading="lazy" alt="Câu SQL và bảng kết quả PostgreSQL trong Database"></a>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <h3><button aria-expanded="false" aria-controls="feature-http" data-i18n="featHttp">Gọi thử API</button></h3>
+        <div id="feature-http">
+          <div class="step-body">
+            <p data-i18n="featHttpBody">Lưu request theo nhóm, đổi môi trường và đặt điều kiện kiểm tra cho phản hồi. Bạn có thể nhập request từ cURL hoặc tệp OpenAPI.</p>
+            <a class="shot" data-still href="assets/screens/http.png" aria-label="Phóng to ảnh. Phản hồi 200 OK của request Get profile trong API Client"><img data-alt="featHttpImage" src="assets/screens/http.png" width="2720" height="1616" loading="lazy" alt="Phản hồi 200 OK của request Get profile trong API Client"></a>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <h3><button aria-expanded="false" aria-controls="feature-browser" data-i18n="featBrowser">Xem trang web trong Orbit</button></h3>
+        <div id="feature-browser">
+          <div class="step-body">
+            <p data-i18n="featBrowserBody">Mở localhost hoặc một trang web trong tab riêng. Orbit browser cần Windows hoặc macOS 14 trở lên. Cửa sổ đăng nhập và tải tệp hiện chỉ có trên macOS. Chưa hỗ trợ đăng nhập Google.</p>
+            <a class="shot" data-still href="assets/screens/browser.png" aria-label="Phóng to ảnh. Trang hồ sơ chạy ở localhost trong Orbit browser"><img data-alt="featBrowserImage" src="assets/screens/browser.png" width="2720" height="1616" loading="lazy" alt="Trang hồ sơ chạy ở localhost trong Orbit browser"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="more" data-i18n="featuresMore">Bản beta còn có Docker để xem log và khởi động lại container. SSH/SFTP và Sync &amp; Shared Files đang hoàn thiện, chưa được thử đầy đủ với máy chủ thật.</p>
   </section>
 
   <section id="demo" class="wrap block">

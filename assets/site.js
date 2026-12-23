@@ -169,6 +169,7 @@ function syncClip(shot, enabled) {
     clip.remove()
     clip = null
   }
+  if (shot.hasAttribute('data-still')) return
   if (!enabled || !inView.has(shot) || shot.closest('[inert]') || navigator.connection?.saveData) {
     clip?.pause()
     return
@@ -328,17 +329,16 @@ for (const [i, button] of buttons.entries()) {
   }
 }
 
-const steps = document.querySelectorAll('.step button')
-function selectStep(step) {
+function selectStep(steps, step) {
   for (const button of steps) {
     const panel = document.getElementById(button.getAttribute('aria-controls'))
     panel.inert = button !== step
     button.setAttribute('aria-expanded', button === step)
   }
 }
-if (steps.length) {
-  selectStep(steps[0])
-  const tour = document.querySelector('.tour')
+for (const tour of document.querySelectorAll('.tour')) {
+  const steps = tour.querySelectorAll('.step button')
+  selectStep(steps, steps[0])
   // On mobile, closing the preceding panel can lift the new heading behind the sticky bar.
   tour.addEventListener('transitionend', event => {
     if (event.propertyName !== 'grid-template-rows' || event.target.inert) return
@@ -350,7 +350,7 @@ if (steps.length) {
   for (const step of steps) step.onclick = () => {
     if (step.getAttribute('aria-expanded') === 'true') return
     tour.classList.add('ready')
-    selectStep(step)
+    selectStep(steps, step)
     syncMotion()
     if (reduce.matches && step.getBoundingClientRect().top < 75) step.scrollIntoView({ block: 'start' })
   }
