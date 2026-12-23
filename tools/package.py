@@ -8,7 +8,12 @@ files = [
     "index.html", "terms.html", "privacy.html", "favicon.svg",
     "share.jpg", "share-privacy.jpg", "share-terms.jpg", "robots.txt", "sitemap.xml",
     "assets/site.css", "assets/theme.css", "assets/site.js", "assets/icons/github.svg",
+    "assets/scroll.js", "assets/vendor/gsap.min.js", "assets/vendor/ScrollTrigger.min.js",
+    "assets/vendor/motion-mini.min.js", "assets/vendor/motion-LICENSE.txt",
+    "assets/i18n.js", "assets/fonts/OFL.txt",
+    "assets/fonts/plus-jakarta-sans-latin.woff2", "assets/fonts/plus-jakarta-sans-vietnamese.woff2",
     "assets/client/orbit-demo-poster.jpg", "assets/client/orbit-demo-60s.mp4",
+    "assets/client/orbit-demo-en.vtt",
 ]
 screens = ["workspace", "chat", "review", "context", "approval", "resume", "terminal", "privacy"]
 files.extend(f"assets/screens/{name}{suffix}.png" for name in screens for suffix in ("", "-light"))

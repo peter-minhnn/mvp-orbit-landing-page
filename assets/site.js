@@ -41,59 +41,44 @@ document.addEventListener('keydown', e => {
   }
 })
 
-// Preserve native touch, trackpad and keyboard scrolling. Ease discrete wheel steps.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-let frame = 0
-let destination = 0
-function stopScroll() {
-  cancelAnimationFrame(frame)
-  frame = 0
+
+// Mark the section crossing the reading area, regardless of input device.
+const sections = new Map()
+for (const link of menu.querySelectorAll('a')) {
+  const section = document.querySelector(link.hash)
+  if (section) sections.set(section, link)
 }
-function smoothWheel(e) {
-  if (!e.cancelable || e.ctrlKey || e.shiftKey || e.metaKey || e.deltaX ||
-      document.querySelector('dialog[open]') || e.deltaMode === 2 ||
-      (e.deltaMode === 0 && (Math.abs(e.deltaY) < 90 || !Number.isInteger(e.deltaY)))) {
-    stopScroll()
-    return
+const reading = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    const link = sections.get(target)
+    if (isIntersecting) {
+      menu.querySelector('[aria-current]')?.removeAttribute('aria-current')
+      link.setAttribute('aria-current', 'location')
+    } else link.removeAttribute('aria-current')
   }
-  e.preventDefault()
-  const delta = e.deltaY * (e.deltaMode === 1 ? 32 : 1)
-  destination = Math.max(0, Math.min(root.scrollHeight - innerHeight, (frame ? destination : scrollY) + delta))
-  if (frame) return
-  let previous = performance.now()
-  function tick(now) {
-    const gap = destination - scrollY
-    const factor = 1 - Math.exp(-Math.max(1, now - previous) / 65)
-    previous = now
-    const done = Math.abs(gap) < 8
-    window.scrollTo({ top: done ? destination : scrollY + gap * factor, behavior: 'instant' })
-    frame = done ? 0 : requestAnimationFrame(tick)
-  }
-  frame = requestAnimationFrame(tick)
-}
-function configureScroll() {
-  stopScroll()
-  window.removeEventListener('wheel', smoothWheel)
-  if (!reduce.matches) window.addEventListener('wheel', smoothWheel, { passive: false })
-}
-configureScroll()
-reduce.addEventListener('change', configureScroll)
-for (const event of ['pointerdown', 'keydown', 'touchstart', 'resize']) {
-  window.addEventListener(event, stopScroll, { passive: true })
-}
+}, {rootMargin: '-28% 0px -71% 0px'})
+for (const section of sections.keys()) reading.observe(section)
 
 async function showStars(link) {
   const key = 'orbit.stars.' + link.pathname
-  const render = count => {
+  let count
+  const render = () => {
+    if (count == null) {
+      link.setAttribute('aria-label', localized('GitHub của trang giới thiệu MVP Orbit', 'MVP Orbit landing page on GitHub'))
+      return
+    }
     link.querySelector('span').textContent = count < 1000 ? count :
       new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count)
-    link.title = 'mvp-orbit-landing-page · ' + count.toLocaleString('vi') + ' sao trên GitHub'
+    link.title = 'mvp-orbit-landing-page · ' + count.toLocaleString(root.lang) + localized(' sao trên GitHub', count === 1 ? ' GitHub star' : ' GitHub stars')
     link.setAttribute('aria-label', link.title)
   }
+  document.addEventListener('orbit-language', render)
   try {
     const saved = JSON.parse(localStorage.getItem(key))
     if (Number.isSafeInteger(saved?.count) && saved.count >= 0) {
-      render(saved.count)
+      count = saved.count
+      render()
       if (Date.now() - saved.time < 3600000) return
     }
   } catch { /* Storage may be disabled. */ }
@@ -102,9 +87,10 @@ async function showStars(link) {
       credentials: 'omit', referrerPolicy: 'no-referrer'
     })
     if (!response.ok) return
-    const {stargazers_count: count} = await response.json()
-    if (!Number.isSafeInteger(count) || count < 0) return
-    render(count)
+    const {stargazers_count} = await response.json()
+    if (!Number.isSafeInteger(stargazers_count) || stargazers_count < 0) return
+    count = stargazers_count
+    render()
     localStorage.setItem(key, JSON.stringify({count, time: Date.now()}))
   } catch { /* Keep the last known count, or a dash when offline. */ }
 }
@@ -215,31 +201,85 @@ function syncMotion() {
   for (const shot of document.querySelectorAll('.shot')) syncClip(shot, active)
 }
 
-// The same moving highlight fits both a single row and wrapped video chapters.
+// Motion Mini owns the short, user-initiated transitions. Keep their final
+// state in the DOM so cancellation and missing scripts both settle immediately.
+const interactions = new Map()
+function transition(element, keyframes, duration) {
+  interactions.get(element)?.cancel()
+  if (reduce.matches || paused || !window.OrbitMotion) return
+  const animation = OrbitMotion.animate(element, keyframes, {duration, ease: [.2, .8, .2, 1]})
+  interactions.set(element, animation)
+  animation.finished.finally(() => {
+    if (interactions.get(element) === animation) interactions.delete(element)
+  })
+}
+function finishInteractions() {
+  for (const animation of interactions.values()) animation.complete()
+  interactions.clear()
+}
+reduce.addEventListener('change', finishInteractions)
+
+// Read the in-flight position before retargeting, even when chapters wrap.
 function highlight(group, active, animate = true) {
-  group.classList.toggle('move-tab', animate && group.classList.contains('has-tab'))
-  group.classList.toggle('has-tab', Boolean(active))
-  if (!active) return
-  group.style.setProperty('--tab-x', active.offsetLeft + 'px')
-  group.style.setProperty('--tab-y', active.offsetTop + 'px')
-  group.style.setProperty('--tab-width', active.offsetWidth + 'px')
-  group.style.setProperty('--tab-height', active.offsetHeight + 'px')
+  const marker = group.querySelector('.tab-highlight')
+  if (!active) {
+    interactions.get(marker)?.cancel()
+    marker.hidden = true
+    return
+  }
+  const move = animate && !marker.hidden && !reduce.matches && !paused
+  const previous = move && marker.getBoundingClientRect()
+  const groupBox = move && group.getBoundingClientRect()
+  const {offsetLeft: x, offsetTop: y, offsetWidth: width, offsetHeight: height} = active
+  if (!move) interactions.get(marker)?.cancel()
+  marker.hidden = false
+  const end = `translate(${x}px, ${y}px)`
+  marker.style.width = width + 'px'
+  marker.style.height = height + 'px'
+  marker.style.transform = end
+  if (!previous || !width || !height) return
+  const origin = `translate(${previous.left - groupBox.left}px, ${previous.top - groupBox.top}px)`
+  const size = `scale(${previous.width / width}, ${previous.height / height})`
+  transition(marker, {transform: [origin + ' ' + size, end]}, .36)
 }
 for (const group of document.querySelectorAll('.switch, .chapters')) {
+  const marker = document.createElement('span')
+  marker.className = 'tab-highlight'
+  marker.setAttribute('aria-hidden', 'true')
+  group.prepend(marker)
   const position = () => highlight(group, group.querySelector('[aria-pressed=true], [aria-current=true]'), false)
   position()
   const observer = new ResizeObserver(position)
   observer.observe(group)
-  for (const button of group.children) observer.observe(button)
+  for (const button of group.querySelectorAll('button')) observer.observe(button)
 }
 
 const views = {
-  workspace: ['Hai repo trong workspace demo-shop', 'Hai kho trong một workspace, mỗi kho giữ nguyên lịch sử Git.', 'Kho API', 'Kho web'],
-  chat: ['Chat với Codex trong MVP Orbit', 'Gửi một yêu cầu để Codex sửa cả API và web.', 'Trả về locale', 'Hiển thị locale'],
-  review: ['Diff của hai repo trong MVP Orbit', 'Xem lại bốn tệp thay đổi theo từng kho trước khi commit.', '2 tệp đã sửa', '2 tệp đã sửa']
+  vi: {
+    workspace: ['Hai repo trong workspace demo-shop', 'Hai kho trong một workspace, mỗi kho giữ nguyên lịch sử Git.', 'Kho API', 'Kho web'],
+    chat: ['Chat với Codex trong MVP Orbit', 'Gửi một yêu cầu để Codex sửa cả API và web.', 'Trả về locale', 'Hiển thị locale'],
+    review: ['Diff của hai repo trong MVP Orbit', 'Xem lại bốn tệp thay đổi theo từng kho trước khi commit.', '2 tệp đã sửa', '2 tệp đã sửa']
+  },
+  en: {
+    workspace: ['Two repos in the demo-shop workspace', 'Two repos in one workspace, each with its own Git history.', 'API repo', 'Web repo'],
+    chat: ['Chat with Codex in MVP Orbit', 'Ask Codex to update the API and web repos in one request.', 'Return locale', 'Show locale'],
+    review: ['Diffs for both repos in MVP Orbit', 'Review four changed files by repo before committing.', '2 files edited', '2 files edited']
+  }
 }
 const buttons = [...document.querySelectorAll('[data-view]')]
 const display = document.querySelector('.display .shot')
+function labelShot(shot) {
+  shot.setAttribute('aria-label', localized('Phóng to ảnh. ', 'Enlarge screenshot. ') + shot.querySelector('img').alt)
+}
+function describeView(view) {
+  const [alt, caption, api, web] = views[root.lang][view]
+  flow.querySelector('.api span').textContent = api
+  flow.querySelector('.web span').textContent = web
+  document.querySelector('#statement').textContent = caption
+  display.querySelector('img').alt = alt
+  labelShot(display)
+}
+
 let latestView = 0
 async function chooseView(button) {
   if (button.getAttribute('aria-pressed') === 'true') return traceRepos(button.dataset.view)
@@ -250,12 +290,9 @@ async function chooseView(button) {
   for (const b of buttons) b.setAttribute('aria-pressed', b === button)
   highlight(button.parentElement, button)
   traceRepos(view)
-  const [alt, caption, api, web] = views[view]
-  flow.querySelector('.api span').textContent = api
-  flow.querySelector('.web span').textContent = web
+  describeView(view)
   const statement = document.querySelector('#statement')
-  statement.textContent = caption
-  if (!reduce.matches) statement.animate([{ opacity: .35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 320)
+  transition(statement, {opacity: [.45, 1], transform: ['translateY(6px)', 'none']}, .32)
 
   if (!reduce.matches && img.complete) {
     const next = new Image()
@@ -278,8 +315,6 @@ async function chooseView(button) {
   }
   display.href = img.src = screenPath(view)
   syncMotion()
-  img.alt = alt
-  display.setAttribute('aria-label', 'Phóng to ảnh. ' + img.alt)
 }
 for (const [i, button] of buttons.entries()) {
   button.onclick = () => chooseView(button)
@@ -332,6 +367,7 @@ if (dialog?.showModal) {
       full.alt = shot.querySelector('img').alt
       full.classList.remove('zoom')
       dialog.showModal()
+      transition(dialog, {opacity: [.4, 1], transform: ['scale(.965)', 'none']}, .28)
       syncMotion()
     }
   }
@@ -353,10 +389,15 @@ if (flow) {
   })
   for (const target of document.querySelectorAll('.flow, .shot')) observer.observe(target)
   traceRepos(flow.dataset.stage)
+  function labelMotion() {
+    motionButton.title = paused ? localized('Tiếp tục chuyển động', 'Resume motion') : localized('Tạm dừng chuyển động', 'Pause motion')
+    motionButton.setAttribute('aria-label', motionButton.title)
+  }
+  document.addEventListener('orbit-language', labelMotion)
   motionButton.onclick = () => {
     paused = !paused
-    motionButton.title = paused ? 'Tiếp tục chuyển động' : 'Tạm dừng chuyển động'
-    motionButton.setAttribute('aria-label', motionButton.title)
+    if (paused) finishInteractions()
+    labelMotion()
     motionButton.querySelector('path').setAttribute('d', paused ? 'M6 4l9 6-9 6Z' : 'M7 5v10m6-10v10')
     syncMotion()
   }
@@ -416,7 +457,14 @@ function forms() {
     form.noValidate = true;
     const status = form.querySelector('[data-form-status]');
     if (status && !status.hasAttribute('role') && !status.hasAttribute('aria-live')) status.setAttribute('role', 'status');
-    const say = text => { if (status) status.textContent = text || ''; };
+    let message = ''
+    let invalid = 0
+    function say(key, count = 0) {
+      message = key
+      invalid = count
+      if (status) status.textContent = (form.dataset[key] || '').replace('{n}', count)
+    }
+    document.addEventListener('orbit-language', () => say(message, invalid))
     const fields = [...form.elements].filter(el => el.matches('input, select, textarea') && !/^(hidden|submit|button|reset|image)$/.test(el.type));
     const errOf = el => {
       const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
@@ -428,9 +476,6 @@ function forms() {
         (el.closest('.field') || el.parentElement).append(err);
         el.setAttribute('aria-describedby', [...ids, err.id].join(' '));
       }
-      // the written reason is kept once, the first time; an empty one stays empty, so a later failure shows the
-      // browser's message of that moment, never the one an earlier failure left in the line
-      if (!('text' in err.dataset)) err.dataset.text = err.textContent.trim();
       return err;
     };
     const check = el => {
@@ -438,7 +483,7 @@ function forms() {
       const err = errOf(el);
       if (ok) { el.removeAttribute('aria-invalid'); err.hidden = true; return true; }
       el.setAttribute('aria-invalid', 'true');
-      err.textContent = err.dataset.text || el.dataset.error || el.validationMessage;
+      if (!err.textContent) err.textContent = el.dataset.error || el.validationMessage;
       err.hidden = false;
       return false;
     };
@@ -447,7 +492,7 @@ function forms() {
       const bad = fields.filter(el => !check(el));
       if (bad.length) {
         e.preventDefault();
-        say(form.dataset.fix ? form.dataset.fix.replace('{n}', bad.length) : bad.length === 1 ? '1 field to fix.' : `${bad.length} fields to fix.`);
+        say('fix', bad.length);
         bad[0].focus();
         return;
       }
@@ -456,14 +501,14 @@ function forms() {
       if (!/^https?:\/\//.test(endpoint) && !endpoint.startsWith('/')) return;
       e.preventDefault();
       const button = form.querySelector('[type="submit"]');
-      const wait = setTimeout(() => say(form.dataset.sending || 'Sending'), 300);
+      const wait = setTimeout(() => say('sending'), 300);
       if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
       try {
         const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
-        clearTimeout(wait); form.reset(); say(form.dataset.sent || 'Sent.');
+        clearTimeout(wait); form.reset(); say('sent');
       } catch {
-        clearTimeout(wait); say(form.dataset.failed || 'Not sent: the connection failed. Your words are still here; try again.');
+        clearTimeout(wait); say('failed');
       } finally {
         if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
       }
@@ -471,3 +516,11 @@ function forms() {
   });
 }
 forms()
+
+document.addEventListener('orbit-language', () => {
+  theme.setAttribute('aria-label', localized('Dùng giao diện sáng', 'Use light theme'))
+  if (video) video.querySelector('track').track.mode = localized('disabled', 'showing')
+  if (flow) describeView(flow.dataset.stage)
+  for (const shot of document.querySelectorAll('.step .shot, .pair .shot')) labelShot(shot)
+})
+setupLanguage()

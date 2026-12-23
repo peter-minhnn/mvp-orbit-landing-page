@@ -1,6 +1,6 @@
 # MVP Orbit
 
-Website tĩnh tiếng Việt giới thiệu ứng dụng desktop MVP Orbit với hai kho Git độc lập. Trang chủ có ảnh giao diện theo từng bước, video 60 giây, thông tin về Codex, Claude Code, Antigravity CLI và Grok, đăng ký beta và hỏi đáp. Hai trang riêng trình bày quyền riêng tư và điều khoản thử nghiệm.
+Website tĩnh tiếng Việt và tiếng Anh giới thiệu ứng dụng desktop MVP Orbit với hai kho Git độc lập. Trang chủ có ảnh giao diện theo từng bước, video 60 giây, thông tin về Codex, Claude Code, Antigravity CLI và Grok, đăng ký beta và hỏi đáp. Hai trang riêng trình bày quyền riêng tư và điều khoản thử nghiệm.
 
 ## Xem và kiểm tra
 
@@ -17,7 +17,13 @@ node tools/check.cjs http://127.0.0.1:8112/
 python3 tools/package.py
 ```
 
-Bản phát hành tĩnh nằm ở `shots/mvp-orbit-site.zip`. Gói này chỉ chứa ba trang, biểu tượng, CSS, JavaScript, ảnh, video, robots.txt và sitemap. Khi triển khai, dùng nội dung ZIP tại thư mục gốc của tên miền. Giữ riêng `tools/`, `shots/` và các tệp làm việc cục bộ.
+Bản phát hành tĩnh nằm ở `shots/mvp-orbit-site.zip`. Gói này chỉ chứa ba trang, biểu tượng, CSS, JavaScript, phông chữ kèm giấy phép, ảnh, video, phụ đề, robots.txt và sitemap. Khi triển khai, dùng nội dung ZIP tại thư mục gốc của tên miền. Giữ riêng `tools/`, `shots/` và các tệp làm việc cục bộ.
+
+## Ngôn ngữ và phông chữ
+
+Nút VI/EN trên cả ba trang lưu lựa chọn vào `orbit.lang`. Tiếng Việt là mặc định và có sẵn trong HTML khi không có JavaScript. Bản tiếng Anh trong `assets/i18n.js` dùng các khóa `data-i18n`, `data-label` và `data-alt`. Các nhãn động và mô tả tab nằm trong `assets/site.js`. Phụ đề tiếng Anh ở `assets/client/orbit-demo-en.vtt` theo các mốc của `tools/stage.html` và tự bật khi chọn EN.
+
+Plus Jakarta Sans được phục vụ từ `assets/fonts/` với hai bộ ký tự Latin và tiếng Việt. Các tệp WOFF2 biến thiên lấy từ [Fontsource](https://fontsource.org/fonts/plus-jakarta-sans), theo giấy phép SIL OFL 1.1 đi kèm.
 
 ## Theme và chuyển động
 
@@ -38,9 +44,15 @@ Bản phát hành tĩnh nằm ở `shots/mvp-orbit-site.zip`. Gói này chỉ ch
 node tools/theme.cjs ../mvptech-coding-agents
 ```
 
-`assets/site.css` và `assets/site.js` quản lý bố cục, chuyển màn hình, ảnh phóng to, cuộn và các mốc video. Khi hệ điều hành bật giảm chuyển động, trang dùng cuộn gốc và tắt hoạt ảnh. Khi chọn Workspace, hai đường dẫn nối orbit-api và orbit-web với workspace. Chat gửi yêu cầu tới hai repo. Git diff tập hợp các tệp đã sửa. Tia sáng lặp theo chiều mũi tên khi phần này nằm trong khung nhìn. Nút cạnh Git diff tạm dừng hoặc phát tiếp cả tia sáng lẫn các đoạn minh họa. Có thể đổi tab Workspace, Chat và Git diff bằng chuột hoặc phím ← và → khi đang ở trong nhóm nút.
+`assets/site.css` và `assets/site.js` quản lý bố cục, chuyển màn hình, ảnh phóng to và các mốc video. Khi hệ điều hành bật giảm chuyển động, trang tắt hoạt ảnh và dùng cuộn gốc của trình duyệt.
 
-Chỉnh thời gian chuyển tab và thu mở nội dung ở `--panel-time` (420 ms), nhịp chuyển ở `--panel-ease` và chu kỳ của tia sáng ở `--flow-time` (2100 ms) trong `assets/theme.css`. Chỉnh tên kho và đường nối trong `.flow` ở trang chủ, mô tả từng tab ở `views` trong `assets/site.js`.
+- `assets/scroll.js` dùng GSAP và ScrollTrigger 3.15.1 trên trang chủ. Khi bật hiệu ứng, `smoothWheel` giảm quãng cuộn dọc bằng chuột và trackpad xuống 68%, chia chuyển động theo khung hình và bỏ đà khi đổi hướng. Vuốt cảm ứng, phím điều hướng, phóng to và cuộn bên trong ảnh vẫn do trình duyệt xử lý.
+- Các hiệu ứng chuyển phần dùng `scrub: true` để bám sát vị trí trang. ResizeObserver cập nhật mốc cuộn sau khi nội dung đổi chiều cao.
+- `assets/site.js` dùng Motion Mini 15.0.3 cho nền tab, mốc video, chú thích và ảnh phóng to. Chỉ trang chủ tải các thư viện trong `assets/vendor/`. Hai tệp GSAP lấy từ `gsap/dist`. Bản Motion Mini chỉ đóng gói hàm `animate` từ `motion/mini` dưới tên `OrbitMotion` (esbuild, IIFE). Giữ các ghi chú giấy phép và `motion-LICENSE.txt` khi cập nhật.
+
+Khi chọn Workspace, hai đường dẫn nối orbit-api và orbit-web với workspace. Chat gửi yêu cầu tới hai repo. Git diff tập hợp các tệp đã sửa. Tia sáng lặp theo chiều mũi tên khi phần này nằm trong khung nhìn. Nút cạnh Git diff bật hoặc tắt hiệu ứng cuộn, tương tác Motion Mini, tia sáng và các đoạn minh họa. Có thể đổi tab Workspace, Chat và Git diff bằng chuột hoặc phím ← và → khi đang ở trong nhóm nút.
+
+Chỉnh thời gian chuyển ảnh và thu mở nội dung ở `--panel-time` (420 ms), nhịp chuyển ở `--panel-ease` và chu kỳ của tia sáng ở `--flow-time` (2100 ms) trong `assets/theme.css`. Chỉnh tên kho và đường nối trong `.flow` ở trang chủ, mô tả từng tab ở `views` trong `assets/site.js`.
 
 FAQ dùng `--answer-time` (320 ms). Khi nhấn lại giữa chừng, hoạt ảnh bắt đầu từ chiều cao hiện tại. Hai biến `--button-height` và `--bar-button-height` điều chỉnh chiều cao tối thiểu của nút chính và nút trên header.
 

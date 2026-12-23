@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MVP Orbit – Ứng dụng desktop cho nhiều kho Git</title>
+  <title data-i18n="indexTitle">MVP Orbit – Ứng dụng desktop cho nhiều kho Git</title>
   <meta name="description" content="Mở nhiều repo Git trong một workspace, giao việc cho coding agent và duyệt diff theo từng repo. Xem demo MVP Orbit trong 60 giây và đăng ký thử beta.">
   <meta name="theme-color" content="#141517">
   <link rel="canonical" href="https://mvporbit.dev/">
@@ -55,32 +55,42 @@
       if (localStorage.getItem('orbit.theme') === 'light') document.documentElement.dataset.theme = 'light'
     } catch {}
   </script>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/i18n.js"></script>
+  <script defer src="assets/vendor/motion-mini.min.js"></script>
   <script defer src="assets/site.js"></script>
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/scroll.js"></script>
 </head>
 <body id="top">
-<a class="skip" href="#main">Tới nội dung</a>
+<a class="skip" href="#main" data-i18n="skip">Tới nội dung</a>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
-    <nav id="menu" aria-label="Điều hướng chính">
+    <nav id="menu" aria-label="Điều hướng chính" data-label="navigation">
       <a href="#workspace">Workspace</a>
-      <a href="#workflow">Quy trình</a>
+      <a href="#workflow" data-i18n="workflow">Quy trình</a>
       <a href="#demo">Demo</a>
       <a href="#providers">CLI</a>
-      <a href="#privacy">Quyền riêng tư</a>
-      <a href="#faq">Hỏi đáp</a>
+      <a href="#privacy" data-i18n="privacy">Quyền riêng tư</a>
+      <a href="#faq" data-i18n="faq">Hỏi đáp</a>
     </nav>
     <a class="github" href="https://github.com/peter-minhnn/mvp-orbit-landing-page" aria-label="GitHub của trang giới thiệu MVP Orbit" title="GitHub · mvp-orbit-landing-page">
       <img src="assets/icons/github.svg" width="18" height="18" alt="">
       <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m12 2 3 6.3 7 1-5 5 1.2 7L12 18l-6.2 3.3 1.2-7-5-5 7-1Z" stroke-linejoin="round"/></svg>
       <span>–</span>
     </a>
+    <div class="language" role="group" aria-label="Ngôn ngữ" data-label="language">
+      <button data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+      <button data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
     <button id="theme" aria-label="Dùng giao diện sáng" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 0 0 17Z"/></svg>
     </button>
-    <a class="btn primary" href="#beta" aria-label="Đăng ký beta"><span>Đăng ký </span>beta</a>
+    <a class="btn primary" href="#beta" aria-label="Đăng ký beta" data-label="join"><span data-i18n="joinShort">Đăng ký</span> beta</a>
     <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
     </button>
@@ -88,11 +98,11 @@
 </header>
 <main id="main">
   <section class="hero">
-    <h1>Một tác vụ, nhiều kho Git.</h1>
-    <p>Mở API và web trong cùng một workspace trên MVP Orbit. Giao việc cho AI và xem thay đổi ở từng repo ngay trên desktop.</p>
+    <h1 data-i18n="hero">Một tác vụ, nhiều kho Git.</h1>
+    <p data-i18n="intro">Mở API và web trong cùng một workspace trên MVP Orbit. Giao việc cho AI và xem thay đổi ở từng repo ngay trên desktop.</p>
     <div class="actions">
-      <a class="btn primary" href="#beta">Đăng ký dùng thử beta<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke-linejoin="round"/></svg></a>
-      <a class="btn" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4l13 8-13 8z"/></svg>Xem demo 60 giây</a>
+      <a class="btn primary" href="#beta"><span data-i18n="signup">Đăng ký dùng thử beta</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke-linejoin="round"/></svg></a>
+      <a class="btn" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4l13 8-13 8z"/></svg><span data-i18n="watch">Xem demo 60 giây</span></a>
     </div>
     <div id="workspace">
       <div class="flow" data-stage="workspace">
@@ -109,7 +119,7 @@
             </svg>
           </div>
         </div>
-        <div class="switch" aria-label="Màn hình MVP Orbit" role="group">
+        <div class="switch" aria-label="Màn hình MVP Orbit" data-label="screens" role="group">
           <button aria-pressed="true" data-view="workspace">Workspace</button>
           <button aria-pressed="false" data-view="chat">Chat</button>
           <button aria-pressed="false" data-view="review">Git diff</button>
@@ -140,42 +150,42 @@
   </section>
 
   <section class="wrap block" id="workflow">
-    <h2>Từ yêu cầu đến bản sửa</h2>
-    <p>Thử thêm trường <code>locale</code> vào API rồi hiển thị ngôn ngữ trên trang hồ sơ.</p>
+    <h2 data-i18n="tour">Từ yêu cầu đến bản sửa</h2>
+    <p><span data-i18n="beforeLocale">Thử thêm trường</span> <code>locale</code> <span data-i18n="afterLocale">vào API rồi hiển thị ngôn ngữ trên trang hồ sơ.</span></p>
     <div class="tour">
       <div class="step">
-        <h3><button aria-expanded="true" aria-controls="context">Chọn ngữ cảnh gửi đi</button></h3>
+        <h3><button aria-expanded="true" aria-controls="context" data-i18n="context">Chọn ngữ cảnh gửi đi</button></h3>
         <div id="context">
           <div class="step-body">
-            <p>Xem trước tên kho và đường dẫn bằng Preview context. Bạn có thể tắt shared context cho riêng tác vụ này.</p>
-            <a class="shot" href="assets/screens/context.png" aria-label="Phóng to ảnh. Bản xem trước ngữ cảnh trong New task"><img src="assets/screens/context.png" width="2720" height="1616" loading="lazy" alt="Bản xem trước ngữ cảnh trong New task"></a>
+            <p data-i18n="contextBody">Xem trước tên kho và đường dẫn bằng Preview context. Bạn có thể tắt shared context cho riêng tác vụ này.</p>
+            <a class="shot" href="assets/screens/context.png" aria-label="Phóng to ảnh. Bản xem trước ngữ cảnh trong New task"><img data-alt="contextImage" src="assets/screens/context.png" width="2720" height="1616" loading="lazy" alt="Bản xem trước ngữ cảnh trong New task"></a>
           </div>
         </div>
       </div>
       <div class="step">
-        <h3><button aria-expanded="false" aria-controls="approval">Duyệt yêu cầu sửa tệp</button></h3>
+        <h3><button aria-expanded="false" aria-controls="approval" data-i18n="approval">Duyệt yêu cầu sửa tệp</button></h3>
         <div id="approval">
           <div class="step-body">
-            <p>Ở phiên mẫu đã tắt Auto-approve, Codex chờ bạn cho phép sửa profile.ts. Bạn có thể từ chối hoặc dừng riêng repo web.</p>
-            <a class="shot" href="assets/screens/approval.png" aria-label="Phóng to ảnh. Yêu cầu sửa tệp trên orbit-web và nút Accept once"><img src="assets/screens/approval.png" width="2720" height="1616" loading="lazy" alt="Yêu cầu sửa tệp trên orbit-web và nút Accept once"></a>
+            <p data-i18n="approvalBody">Ở phiên mẫu đã tắt Auto-approve, Codex chờ bạn cho phép sửa profile.ts. Bạn có thể từ chối hoặc dừng riêng repo web.</p>
+            <a class="shot" href="assets/screens/approval.png" aria-label="Phóng to ảnh. Yêu cầu sửa tệp trên orbit-web và nút Accept once"><img data-alt="approvalImage" src="assets/screens/approval.png" width="2720" height="1616" loading="lazy" alt="Yêu cầu sửa tệp trên orbit-web và nút Accept once"></a>
           </div>
         </div>
       </div>
       <div class="step">
-        <h3><button aria-expanded="false" aria-controls="chat">Đọc kết quả kiểm thử</button></h3>
+        <h3><button aria-expanded="false" aria-controls="chat" data-i18n="tests">Đọc kết quả kiểm thử</button></h3>
         <div id="chat">
           <div class="step-body">
-            <p>Trong Chat, xem lệnh pnpm test và phần mã vừa sửa. Mở Review changes để đối chiếu diff của từng repo trước khi commit.</p>
-            <a class="shot" data-clip="tests" href="assets/screens/chat.png" aria-label="Phóng to ảnh. Kết quả kiểm thử và các dòng mã mới trong Chat"><img src="assets/screens/chat.png" width="2720" height="1616" loading="lazy" alt="Kết quả kiểm thử và các dòng mã mới trong Chat"></a>
+            <p data-i18n="testsBody">Trong Chat, xem lệnh pnpm test và phần mã vừa sửa. Mở Review changes để đối chiếu diff của từng repo trước khi commit.</p>
+            <a class="shot" data-clip="tests" href="assets/screens/chat.png" aria-label="Phóng to ảnh. Kết quả kiểm thử và các dòng mã mới trong Chat"><img data-alt="chatImage" src="assets/screens/chat.png" width="2720" height="1616" loading="lazy" alt="Kết quả kiểm thử và các dòng mã mới trong Chat"></a>
           </div>
         </div>
       </div>
       <div class="step">
-        <h3><button aria-expanded="false" aria-controls="resume">Mở lại Chat và làm tiếp</button></h3>
+        <h3><button aria-expanded="false" aria-controls="resume" data-i18n="resume">Mở lại Chat và làm tiếp</button></h3>
         <div id="resume">
           <div class="step-body">
-            <p>Sau khi mở lại Orbit, bạn có thể yêu cầu viết thêm test cho trường locale ngay trong cuộc trò chuyện cũ.</p>
-            <a class="shot" href="assets/screens/resume.png" aria-label="Phóng to ảnh. Yêu cầu viết thêm test trong phiên Chat đã mở lại"><img src="assets/screens/resume.png" width="2720" height="1616" loading="lazy" alt="Yêu cầu viết thêm test trong phiên Chat đã mở lại"></a>
+            <p data-i18n="resumeBody">Sau khi mở lại Orbit, bạn có thể yêu cầu viết thêm test cho trường locale ngay trong cuộc trò chuyện cũ.</p>
+            <a class="shot" href="assets/screens/resume.png" aria-label="Phóng to ảnh. Yêu cầu viết thêm test trong phiên Chat đã mở lại"><img data-alt="resumeImage" src="assets/screens/resume.png" width="2720" height="1616" loading="lazy" alt="Yêu cầu viết thêm test trong phiên Chat đã mở lại"></a>
           </div>
         </div>
       </div>
@@ -183,111 +193,112 @@
   </section>
 
   <section id="demo" class="wrap block">
-    <h2>Một phút với MVP Orbit</h2>
-    <p>Theo dõi một yêu cầu từ API đến web, xem cách Orbit xử lý lịch sử Chat dài và khi nào nên bật Economy. Video dùng dữ liệu mẫu, có nhạc nền và chú thích tiếng Việt.</p>
-    <video controls playsinline preload="none" width="1920" height="1080" poster="assets/client/orbit-demo-poster.jpg" aria-label="Demo MVP Orbit với hai kho Git" src="assets/client/orbit-demo-60s.mp4">
-      <a href="assets/client/orbit-demo-60s.mp4">Mở video MP4</a>
+    <h2 data-i18n="demo">Một phút với MVP Orbit</h2>
+    <p data-i18n="demoBody">Theo dõi một yêu cầu từ API đến web, xem cách Orbit xử lý lịch sử Chat dài và khi nào nên bật Economy. Video dùng dữ liệu mẫu, có nhạc nền, chú thích tiếng Việt và phụ đề tiếng Anh.</p>
+    <video controls playsinline preload="none" width="1920" height="1080" poster="assets/client/orbit-demo-poster.jpg" aria-label="Demo MVP Orbit với hai kho Git" data-label="video" src="assets/client/orbit-demo-60s.mp4">
+      <track kind="subtitles" srclang="en" label="English" src="assets/client/orbit-demo-en.vtt">
+      <a href="assets/client/orbit-demo-60s.mp4" data-i18n="mp4">Mở video MP4</a>
     </video>
-    <div class="chapters" role="group" aria-label="Chuyển đến đoạn video">
+    <div class="chapters" role="group" aria-label="Chuyển đến đoạn video" data-label="chapters">
       <button data-time="6">00:06 Workspace</button>
-      <button data-time="15">00:15 Ngữ cảnh</button>
-      <button data-time="25">00:25 Phê duyệt</button>
+      <button data-time="15" data-i18n="contextTime">00:15 Ngữ cảnh</button>
+      <button data-time="25" data-i18n="approvalTime">00:25 Phê duyệt</button>
       <button data-time="32">00:32 Git diff</button>
-      <button data-time="38">00:38 Mở lại Chat</button>
-      <button data-time="44">00:44 Hiệu năng</button>
+      <button data-time="38" data-i18n="resumeTime">00:38 Mở lại Chat</button>
+      <button data-time="44" data-i18n="performanceTime">00:44 Hiệu năng</button>
       <button data-time="52">00:52 Economy</button>
     </div>
     <details class="measurement">
-      <summary>Orbit đo hiệu năng Chat như thế nào?</summary>
-      <p>Trong bài thử trên macOS, nhóm 1.000 lệnh đã hoàn tất được thu gọn. Orbit chỉ dựng các dòng lệnh khi bạn mở nhóm. Với 50 lần nhập văn bản, tổng thời gian xử lý đồng bộ giảm từ 23–36 ms xuống 10–15 ms trên bốn cấu hình giao diện WKWebView.</p>
-      <p>Kết quả dùng dữ liệu mẫu, chưa tính thời gian vẽ giao diện hay phản hồi của AI. Tốc độ trên máy của bạn có thể khác. Để giảm tần suất làm mới nền, chọn Settings → General → Resource usage → Economy.</p>
+      <summary data-i18n="measurement">Orbit đo hiệu năng Chat như thế nào?</summary>
+      <p data-i18n="results">Trong bài thử trên macOS, nhóm 1.000 lệnh đã hoàn tất được thu gọn. Orbit chỉ dựng các dòng lệnh khi bạn mở nhóm. Với 50 lần nhập văn bản, tổng thời gian xử lý đồng bộ giảm từ 23–36 ms xuống 10–15 ms trên bốn cấu hình giao diện WKWebView.</p>
+      <p data-i18n="method">Kết quả dùng dữ liệu mẫu, chưa tính thời gian vẽ giao diện hay phản hồi của AI. Tốc độ trên máy của bạn có thể khác. Để giảm tần suất làm mới nền, chọn Settings → General → Resource usage → Economy.</p>
     </details>
   </section>
 
   <section class="wrap block pair" id="providers">
     <div>
-      <h2>Dùng CLI quen thuộc</h2>
-      <p>Mở Terminal riêng cho từng kho. Bạn có thể chạy Codex, Claude Code, Antigravity CLI hoặc Grok bằng tài khoản đã đăng nhập trên máy.</p>
-      <p>Bạn tự cài CLI và thanh toán chi phí sử dụng trực tiếp với nhà cung cấp.</p>
+      <h2 data-i18n="cli">Dùng CLI quen thuộc</h2>
+      <p data-i18n="cliBody">Mở Terminal riêng cho từng kho. Bạn có thể chạy Codex, Claude Code, Antigravity CLI hoặc Grok bằng tài khoản đã đăng nhập trên máy.</p>
+      <p data-i18n="cliCost">Bạn tự cài CLI và thanh toán chi phí sử dụng trực tiếp với nhà cung cấp.</p>
     </div>
-    <a class="shot" href="assets/screens/terminal.png" aria-label="Phóng to ảnh. Danh sách hai dự án web và api trong Terminals của MVP Orbit"><img src="assets/screens/terminal.png" width="2560" height="1600" loading="lazy" alt="Danh sách hai dự án web và api trong Terminals của MVP Orbit"></a>
+    <a class="shot" href="assets/screens/terminal.png" aria-label="Phóng to ảnh. Danh sách hai dự án web và api trong Terminals của MVP Orbit"><img data-alt="terminalImage" src="assets/screens/terminal.png" width="2560" height="1600" loading="lazy" alt="Danh sách hai dự án web và api trong Terminals của MVP Orbit"></a>
   </section>
 
   <section class="wrap block pair" id="privacy">
     <div>
-      <h2>Che nội dung khi chia sẻ màn hình</h2>
-      <p>Bật Privacy trong File reader để ẩn đường dẫn và bản xem trước. Với định dạng được hỗ trợ, chọn Show masked preview để xem bản đã che giá trị.</p>
-      <p>Privacy mặc định tắt và chỉ áp dụng trong trình đọc tệp.</p>
-      <a class="link" href="privacy.html">Tìm hiểu dữ liệu gửi cho agent</a>
+      <h2 data-i18n="mask">Che nội dung khi chia sẻ màn hình</h2>
+      <p data-i18n="maskBody">Bật Privacy trong File reader để ẩn đường dẫn và bản xem trước. Với định dạng được hỗ trợ, chọn Show masked preview để xem bản đã che giá trị.</p>
+      <p data-i18n="maskScope">Privacy mặc định tắt và chỉ áp dụng trong trình đọc tệp.</p>
+      <a class="link" href="privacy.html" data-i18n="privacyLink">Tìm hiểu dữ liệu gửi cho agent</a>
     </div>
-    <a class="shot" href="assets/screens/privacy.png" aria-label="Phóng to ảnh. File reader ẩn đường dẫn và nội dung khi bật Privacy"><img src="assets/screens/privacy.png" width="2560" height="1600" loading="lazy" alt="File reader ẩn đường dẫn và nội dung khi bật Privacy"></a>
+    <a class="shot" href="assets/screens/privacy.png" aria-label="Phóng to ảnh. File reader ẩn đường dẫn và nội dung khi bật Privacy"><img data-alt="privacyImage" src="assets/screens/privacy.png" width="2560" height="1600" loading="lazy" alt="File reader ẩn đường dẫn và nội dung khi bật Privacy"></a>
   </section>
 
   <section class="wrap block pair" id="beta">
     <div>
-      <h2>Đăng ký thử MVP Orbit</h2>
-      <p>Hãy bắt đầu với repo mẫu. Bản tải trực tiếp sẽ mở sau khi hoàn tất kiểm thử và xác minh chữ ký.</p>
+      <h2 data-i18n="beta">Đăng ký thử MVP Orbit</h2>
+      <p data-i18n="betaBody">Hãy bắt đầu với repo mẫu. Bản tải trực tiếp sẽ mở sau khi hoàn tất kiểm thử và xác minh chữ ký.</p>
       <dl>
-        <dt>macOS Apple Silicon</dt><dd>Đã thử cục bộ, đang chờ ký và công chứng</dd>
-        <dt>Windows x64</dt><dd>Bản cài thử nghiệm</dd>
-        <dt>Linux</dt><dd>Chưa kiểm thử</dd>
+        <dt>macOS Apple Silicon</dt><dd data-i18n="mac">Đã thử cục bộ, đang chờ ký và công chứng</dd>
+        <dt>Windows x64</dt><dd data-i18n="windows">Bản cài thử nghiệm</dd>
+        <dt>Linux</dt><dd data-i18n="linux">Chưa kiểm thử</dd>
       </dl>
-      <a href="terms.html" class="link">Điều khoản dùng thử beta</a>
+      <a href="terms.html" class="link" data-i18n="betaTerms">Điều khoản dùng thử beta</a>
     </div>
     <form class="form" action="mailto:nnminh742@gmail.com?subject=Dang%20ky%20thu%20beta%20MVP%20Orbit" method="post" enctype="text/plain" data-endpoint="" data-fix="Còn {n} mục cần điền lại." data-sending="Đang gửi" data-failed="Chưa gửi được. Nội dung bạn điền vẫn còn, hãy thử lại." data-sent="Đã ghi nhận đăng ký thử beta. Chúng tôi gửi bản cài kèm mã SHA-256 khi sẵn sàng.">
       <div class="field">
-        <label for="f-email">Email nhận bản beta</label>
+        <label for="f-email" data-i18n="email">Email nhận bản beta</label>
         <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-        <p class="field__error" id="f-email-err" hidden>Nhập địa chỉ email hợp lệ có ký tự @.</p>
+        <p class="field__error" id="f-email-err" hidden data-i18n="emailError">Nhập địa chỉ email hợp lệ có ký tự @.</p>
       </div>
       <div class="field">
-        <label for="f-os">Hệ điều hành bạn dùng</label>
+        <label for="f-os" data-i18n="os">Hệ điều hành bạn dùng</label>
         <input id="f-os" name="os" type="text" autocomplete="off" required aria-describedby="f-os-err">
-        <p class="field__error" id="f-os-err" hidden>Ghi rõ macOS Apple Silicon hoặc Windows x64.</p>
+        <p class="field__error" id="f-os-err" hidden data-i18n="osError">Ghi rõ macOS Apple Silicon hoặc Windows x64.</p>
       </div>
       <div class="field">
-        <label for="f-cli">CLI đang cài trên máy</label>
+        <label for="f-cli" data-i18n="cliLabel">CLI đang cài trên máy</label>
         <input id="f-cli" name="cli" type="text" autocomplete="off" required aria-describedby="f-cli-err">
-        <p class="field__error" id="f-cli-err" hidden>Ghi tên CLI bạn muốn thử, như Codex, Claude Code hoặc Mock.</p>
+        <p class="field__error" id="f-cli-err" hidden data-i18n="cliError">Ghi tên CLI bạn muốn thử, như Codex, Claude Code hoặc Mock.</p>
       </div>
       <div class="field">
-        <label for="f-repos">Số kho Git thường mở cùng lúc</label>
+        <label for="f-repos" data-i18n="repos">Số kho Git thường mở cùng lúc</label>
         <input id="f-repos" name="repos" type="text" inputmode="numeric" pattern="[1-9][0-9]*" autocomplete="off" required aria-describedby="f-repos-err">
-        <p class="field__error" id="f-repos-err" hidden>Nhập số kho Git bạn hay làm việc cùng lúc, ví dụ 2 hoặc 3.</p>
+        <p class="field__error" id="f-repos-err" hidden data-i18n="reposError">Nhập số kho Git bạn hay làm việc cùng lúc, ví dụ 2 hoặc 3.</p>
       </div>
       <div class="btn-row">
-        <button class="btn primary" type="submit">Mở email đăng ký</button>
+        <button class="btn primary" type="submit" data-i18n="submit">Mở email đăng ký</button>
       </div>
       <p class="form__status" role="status" data-form-status></p>
-      <p class="form__note">Nút này mở ứng dụng email với nội dung đã điền sẵn, bạn bấm gửi để hoàn tất. Nếu không thấy mở, hãy viết tới <a href="mailto:nnminh742@gmail.com?subject=Dang%20ky%20thu%20beta%20MVP%20Orbit">nnminh742@gmail.com</a>.</p>
+      <p class="form__note"><span data-i18n="note">Nút này mở ứng dụng email với nội dung đã điền sẵn, bạn bấm gửi để hoàn tất. Nếu không thấy mở, hãy viết tới</span> <a href="mailto:nnminh742@gmail.com?subject=Dang%20ky%20thu%20beta%20MVP%20Orbit">nnminh742@gmail.com</a>.</p>
     </form>
   </section>
 
   <section class="wrap block pair" id="faq">
     <div>
-      <h2>Câu hỏi thường gặp</h2>
-      <p id="donate">Repo phát triển hiện ở chế độ riêng tư. Bạn có thể theo dõi <a class="link" href="https://github.com/peter-minhnn/mvp-orbit-landing-page">trang giới thiệu trên GitHub</a>.</p>
-      <p>Kênh ủng hộ tự nguyện cho việc ký ứng dụng và kiểm thử sẽ mở sau.</p>
+      <h2 data-i18n="questions">Câu hỏi thường gặp</h2>
+      <p id="donate"><span data-i18n="source">Repo phát triển hiện ở chế độ riêng tư. Bạn có thể theo dõi</span> <a class="link" href="https://github.com/peter-minhnn/mvp-orbit-landing-page" data-i18n="sourceLink">trang giới thiệu trên GitHub</a>.</p>
+      <p data-i18n="donations">Kênh ủng hộ tự nguyện cho việc ký ứng dụng và kiểm thử sẽ mở sau.</p>
     </div>
     <div>
-      <details><summary>Có cần gộp các repo thành monorepo?</summary><p>Không. Khi thêm repo vào workspace, mỗi thư mục vẫn giữ nguyên vị trí và lịch sử Git. Xóa workspace cũng giữ nguyên mã nguồn trên đĩa.</p></details>
-      <details><summary>Có thể thử trước khi cài CLI?</summary><p>Có. Chọn Mock demo để thử luồng duyệt yêu cầu và xem diff với hai kho mẫu trên máy.</p></details>
-      <details><summary>Khi nào Orbit hỏi trước khi commit hoặc push?</summary><p>Với Auto-approve, Orbit vẫn hỏi trước khi commit hoặc push. Full access tự duyệt cả hai thao tác. Grok có thiết lập phê duyệt riêng.</p></details>
-      <details><summary>Orbit có tự cài bản cập nhật?</summary><p>Không. Mặc định bạn kiểm tra thủ công trong About. Tùy chọn kiểm tra hằng ngày chỉ thông báo khi có phiên bản mới.</p></details>
-      <details><summary>Làm sao để báo lỗi riêng tư?</summary><p>Gửi mô tả qua <a class="link" href="mailto:nnminh742@gmail.com">email liên hệ</a>. Hãy che khóa API, đường dẫn cá nhân và dữ liệu khách hàng. <a class="link" href="privacy.html">Xem hướng dẫn</a>.</p></details>
+      <details><summary data-i18n="monorepo">Có cần gộp các repo thành monorepo?</summary><p data-i18n="monorepoBody">Không. Khi thêm repo vào workspace, mỗi thư mục vẫn giữ nguyên vị trí và lịch sử Git. Xóa workspace cũng giữ nguyên mã nguồn trên đĩa.</p></details>
+      <details><summary data-i18n="mock">Có thể thử trước khi cài CLI?</summary><p data-i18n="mockBody">Có. Chọn Mock demo để thử luồng duyệt yêu cầu và xem diff với hai kho mẫu trên máy.</p></details>
+      <details><summary data-i18n="commit">Khi nào Orbit hỏi trước khi commit hoặc push?</summary><p data-i18n="commitBody">Với Auto-approve, Orbit vẫn hỏi trước khi commit hoặc push. Full access tự duyệt cả hai thao tác. Grok có thiết lập phê duyệt riêng.</p></details>
+      <details><summary data-i18n="updates">Orbit có tự cài bản cập nhật?</summary><p data-i18n="updatesBody">Không. Mặc định bạn kiểm tra thủ công trong About. Tùy chọn kiểm tra hằng ngày chỉ thông báo khi có phiên bản mới.</p></details>
+      <details><summary data-i18n="report">Làm sao để báo lỗi riêng tư?</summary><p><span data-i18n="reportBody">Gửi mô tả qua</span> <a class="link" href="mailto:nnminh742@gmail.com" data-i18n="reportLink">email liên hệ</a>. <span data-i18n="redact">Hãy che khóa API, đường dẫn cá nhân và dữ liệu khách hàng.</span> <a class="link" href="privacy.html" data-i18n="guide">Xem hướng dẫn</a>.</p></details>
     </div>
   </section>
-  <dialog aria-label="Xem ảnh màn hình">
-    <button autofocus aria-label="Đóng ảnh">×</button>
+  <dialog aria-label="Xem ảnh màn hình" data-label="viewer">
+    <button autofocus aria-label="Đóng ảnh" data-label="close">×</button>
     <div><img alt=""></div>
   </dialog>
 </main>
 <footer class="wrap" id="contact">
   <a class="brand" href="#top"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
-  <a href="privacy.html">Quyền riêng tư</a>
-  <a href="terms.html">Điều khoản</a>
+  <a href="privacy.html" data-i18n="privacy">Quyền riêng tư</a>
+  <a href="terms.html" data-i18n="terms">Điều khoản</a>
   <a href="https://github.com/peter-minhnn/mvp-orbit-landing-page">GitHub</a>
-  <a href="#top">Lên đầu trang ↑</a>
+  <a href="#top" data-i18n="top">Lên đầu trang ↑</a>
 </footer>
 </body>
 </html>

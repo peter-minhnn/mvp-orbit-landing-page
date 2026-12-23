@@ -54,6 +54,49 @@ async function check() {
       assert.equal(await page.locator('html').getAttribute('data-theme'), 'light')
     }
     assert.equal(cards.size, 3)
+    assert(await page.evaluate(async () => {
+      await document.fonts.ready
+      return [...document.fonts].filter(face => face.family.includes('Plus Jakarta Sans') && face.status === 'loaded').length === 2
+    }))
+    await page.click('[data-lang=en]')
+    for (const path of ['terms.html', 'privacy.html', '']) {
+      await page.goto(base + path)
+      await page.evaluate(() => document.fonts.ready)
+      assert.equal(await page.locator('html').getAttribute('lang'), 'en')
+      assert(await page.evaluate(() => document.fonts.check('450 16px "Plus Jakarta Sans"', 'Orbit tiếng Việt')))
+      assert.equal(await page.locator('[data-lang=en]').getAttribute('aria-pressed'), 'true')
+      assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), await page.title())
+      assert.equal(await page.evaluate(() => JSON.parse(document.querySelector('[type="application/ld+json"]').textContent).inLanguage), 'en')
+      assert(await page.evaluate(() => {
+        const translated = (selector, prop, key) => [...document.querySelectorAll(selector)].every(el =>
+          el[prop] && el[prop] === english[el.dataset[key]])
+        return translated('[data-i18n]', 'textContent', 'i18n') &&
+          translated('[data-label]', 'ariaLabel', 'label') && translated('[data-alt]', 'alt', 'alt')
+      }))
+      for (const width of [320, 390, 768, 1101, 1440]) {
+        await page.setViewportSize({width, height: 800})
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ' EN ' + width)
+      }
+    }
+    assert(await page.evaluate(() => [...document.querySelectorAll('.block, header, footer, .step, details')].every(el => {
+      const css = getComputedStyle(el)
+      return css.borderTopWidth === '0px' && css.borderBottomWidth === '0px' && css.animationName === 'none'
+    })))
+    assert.equal(await page.evaluate(() => ScrollTrigger.getAll().length), 0)
+    await page.waitForFunction(() => document.querySelector('#demo track').readyState === 2)
+    assert.equal(await page.locator('#demo track').evaluate(el => el.track.mode), 'showing')
+    assert.equal(await page.locator('#demo track').evaluate(el => el.track.cues.length), 15)
+    await page.click('[data-view=chat]')
+    await page.fill('#f-cli', 'Mock')
+    await page.click('button[type=submit]')
+    assert.match(await page.textContent('#f-email-err'), /valid email/)
+    await page.click('[data-lang=vi]')
+    assert.equal(await page.locator('#demo track').evaluate(el => el.track.mode), 'disabled')
+    assert.equal(await page.inputValue('#f-cli'), 'Mock')
+    assert.match(await page.textContent('.form__status'), /Còn 3/)
+    assert.match(await page.textContent('#statement'), /Gửi một yêu cầu/)
+    assert.equal(await page.locator('.display img').getAttribute('alt'), 'Chat với Codex trong MVP Orbit')
+    assert.equal(await page.locator('html').getAttribute('lang'), 'vi')
     await page.goto(base)
     for (const suffix of ['-light', '']) {
       for (const name of ['workspace', 'review', 'chat']) {
@@ -115,8 +158,13 @@ async function check() {
     await page.click('#motion')
     await page.waitForFunction(() => document.querySelector('.display video').paused &&
       document.querySelector('.beam').getAnimations()[0].playState === 'paused')
+    assert.equal(await page.evaluate(() => ScrollTrigger.getAll().length), 0)
     await page.click('#motion')
-    await page.waitForFunction(() => !document.querySelector('.display video').paused)
+    await page.waitForFunction(() => !document.querySelector('.display video').paused && ScrollTrigger.getAll().length > 0)
+    assert(await page.evaluate(() => {
+      document.querySelector('[data-view=chat]').click()
+      return !!window.OrbitMotion && document.querySelector('.tab-highlight').getAnimations().length > 0
+    }))
     await page.locator('[data-view=review]').click()
     await page.locator('[data-view=review]').press('ArrowLeft')
     await page.waitForFunction(() => document.querySelector('.display img').src.includes('/chat'))
@@ -135,7 +183,7 @@ async function check() {
       await page.setViewportSize({width, height:800})
       await page.waitForFunction(() => {
         const tab = document.querySelector('.switch [aria-pressed=true]')
-        const style = getComputedStyle(tab.parentElement, '::before')
+        const style = getComputedStyle(tab.parentElement.querySelector('.tab-highlight'))
         return new DOMMatrix(style.transform).m41 === tab.offsetLeft && parseFloat(style.width) === tab.offsetWidth
       })
     }
@@ -143,12 +191,33 @@ async function check() {
     await page.waitForFunction(() => getComputedStyle(document.querySelector('#context')).height === '0px'
       && document.querySelector('#approval').offsetHeight > 0)
     await page.emulateMedia({reducedMotion:'reduce'})
-    await page.waitForFunction(() => !document.querySelector('.shot video'))
+    await page.waitForFunction(() => !document.querySelector('.shot video') && !ScrollTrigger.getAll().length)
+    assert.equal(await page.locator('#providers .shot').evaluate(el => getComputedStyle(el).transform), 'none')
     await page.locator('[data-view=chat]').click()
     assert.equal(await page.locator('.previous, .beam:visible').count(), 0)
     await page.emulateMedia({reducedMotion:'no-preference'})
     for (const width of [390, 1280]) {
       await page.setViewportSize({width, height:800})
+      // Follow a reveal in both directions and wait for the scrub to settle.
+      await page.waitForFunction(() => {
+        const shot = document.querySelector('#providers .shot')
+        const trigger = ScrollTrigger.getAll().find(t => t.trigger === shot)
+        return trigger && Math.abs(trigger.start - (shot.offsetTop - innerHeight)) < 32
+      })
+      for (const fraction of [.4, 1, .25]) {
+        await page.evaluate(fraction => {
+          const shot = document.querySelector('#providers .shot')
+          const trigger = ScrollTrigger.getAll().find(t => t.trigger === shot)
+          scrollTo({top: trigger.start + fraction * (trigger.end - trigger.start), behavior: 'instant'})
+        }, fraction)
+        await page.waitForFunction(fraction => {
+          const shot = document.querySelector('#providers .shot')
+          const trigger = ScrollTrigger.getAll().find(t => t.trigger === shot)
+          const opacity = Number(getComputedStyle(shot).opacity)
+          return Math.abs(trigger.animation.progress() - fraction) < .03 &&
+            (fraction === 1 ? opacity === 1 : opacity > .72 && opacity < 1)
+        }, fraction)
+      }
       const question = page.locator('#faq summary').first()
       await question.evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}))
       const closed = await question.evaluate(el => el.parentElement.getBoundingClientRect().height)
@@ -193,12 +262,39 @@ async function check() {
       await expectClip('#privacy .shot', 'privacy' + suffix)
       await page.click('#theme')
     }
+    // A wheel notch should produce a smaller, gradual movement, even after
+    // toggling motion and crossing the mobile breakpoint several times.
     await page.evaluate(() => scrollTo({top:0,behavior:'instant'}))
     await page.mouse.move(40, 110)
+    await page.evaluate(() => {
+      window.wheelPositions = []
+      window.recordWheel = () => wheelPositions.push(scrollY)
+      addEventListener('scroll', recordWheel)
+    })
     await page.mouse.wheel(0, 120)
-    await page.waitForFunction(() => window.scrollY >= 115)
+    await page.waitForFunction(() => scrollY >= 81)
+    const positions = await page.evaluate(() => {
+      removeEventListener('scroll', recordWheel)
+      return wheelPositions
+    })
+    assert(positions.length > 3 && positions[0] < 50)
+    assert(positions.every((y, i) => y <= 83 && (!i || y >= positions[i - 1])))
+    // Reverse while the page still has forward momentum.
+    await page.mouse.wheel(0, 600)
+    await page.waitForFunction(() => scrollY > 140)
+    const reversal = await page.evaluate(() => {
+      const y = scrollY
+      window.dispatchEvent(new WheelEvent('wheel', {deltaY: -120, cancelable: true}))
+      return y
+    })
+    await page.waitForFunction(y => scrollY < y - 79, reversal)
+    await page.emulateMedia({reducedMotion: 'reduce'})
+    await page.waitForFunction(() => !ScrollTrigger.getAll().length)
+    const start = await page.evaluate(() => scrollY)
+    await page.mouse.wheel(0, 120)
+    await page.waitForFunction(y => scrollY >= y + 115, start)
     assert.deepEqual(errors, [])
-    console.log('Passed metadata, previews, layout, theme, images, form validation, menu, chapters, scrolling, FAQ, stars, motion controls and all 18 clips')
+    console.log('Passed VI/EN, section styling, metadata, previews, layout, theme, images, form validation, menu, chapters, ScrollTrigger, Motion Mini, FAQ, stars, motion controls and all 18 clips')
   } finally {
     await browser.close()
   }

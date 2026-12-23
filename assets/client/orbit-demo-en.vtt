@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:03.100 line:4%
+One change, two Git repos.
+“Show the user’s language on their profile.”
+
+00:00:03.100 --> 00:00:06.000 line:4%
+The API returns the locale.
+The web app displays it.
+
+00:00:06.000 --> 00:00:10.600 line:4%
+Open both repos in one window.
+Each keeps its folder, branch and Git history.
+
+00:00:10.600 --> 00:00:15.400 line:4%
+Give Codex one task across both repos.
+Add locale to the API and update the profile.
+
+00:00:15.400 --> 00:00:19.200 line:4%
+Choose what the agent can see.
+Turn off shared context for this task alone.
+
+00:00:19.200 --> 00:00:21.900 line:4%
+Check both repos and their paths
+in Preview context.
+
+00:00:21.900 --> 00:00:25.400 line:4%
+Follow along in Chat as Codex adds
+the locale field to the API response.
+
+00:00:25.400 --> 00:00:29.300 line:4%
+Auto-approve is off in this demo.
+Select Accept once to allow this edit.
+
+00:00:29.300 --> 00:00:32.200 line:4%
+The web app reads the locale.
+Check test results for both repos.
+
+00:00:32.200 --> 00:00:38.000 line:4%
+Review all four files before committing.
+Orbit groups additions and deletions by repo.
+
+00:00:38.000 --> 00:00:43.900 line:4%
+Reopen the same Chat session.
+Ask for more tests for the profile changes.
+
+00:00:43.900 --> 00:00:47.500 line:4%
+Collapse 1,000 commands into a summary.
+Expand it to see the full history.
+
+00:00:47.500 --> 00:00:51.700 line:4%
+In a macOS test, processing 50 text inputs
+took 10–15 ms, down from 23–36 ms.
+
+00:00:51.700 --> 00:00:56.500 line:4%
+Economy refreshes background data less often.
+Tasks and file transfers keep running.
+
+00:00:56.500 --> 00:01:00.000 line:4%
+One task, many Git repos.
+Join the beta and try two sample repos.
