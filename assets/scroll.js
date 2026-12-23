@@ -93,11 +93,11 @@ if (window.gsap && window.ScrollTrigger) {
     for (const section of document.querySelectorAll('.block')) {
       const copy = section.matches('.pair') ? section.firstElementChild : section.querySelector(':scope > .lead') ?? section
       const intro = copy.querySelectorAll(':scope > h2, :scope > p')
-      reveal(copy, intro, {opacity: .7, y: lift, stagger: .05})
+      if (intro.length) reveal(copy, intro, {opacity: .7, y: lift, stagger: .05})
 
-      const panel = section.querySelector(':scope > .tour, :scope > .cards, :scope > video, :scope > .shot')
+      const panel = section.querySelector(':scope > .tour, :scope > .cards, :scope > .player, :scope > .shot')
       if (panel) {
-        const demo = panel.matches('video')
+        const demo = panel.matches('.player')
         reveal(panel, panel, {
           opacity: .72,
           y: lift,

@@ -10,12 +10,16 @@ Chạy trong thư mục website, sau đó mở [trang cục bộ](http://127.0.0
 python3 -m http.server 8112 --bind 127.0.0.1
 ```
 
-Website chạy trực tiếp bằng HTML, CSS và JavaScript. Các công cụ kiểm tra và dựng ảnh dùng Node.js với Playwright và Chromium đã cài sẵn. Chạy các lệnh sau trong cửa sổ terminal khác.
+Website chạy trực tiếp bằng HTML, CSS và JavaScript. Các công cụ kiểm tra và dựng ảnh dùng Node.js với Playwright, Chromium và WebKit đã cài sẵn. Chạy các lệnh sau trong cửa sổ terminal khác.
 
 ```sh
+node tools/version.cjs
 node tools/check.cjs http://127.0.0.1:8112/
+node tools/check.cjs http://127.0.0.1:8112/ webkit
 python3 tools/package.py
 ```
+
+`version.cjs` gắn mã `?v=` theo nội dung vào đường dẫn CSS, JavaScript, ảnh và clip trong ba trang HTML, để trình duyệt không dùng lại bản cũ đã lưu. Chạy lại lệnh này mỗi khi sửa một trong các tệp đó. `check.cjs` và `package.py` sẽ báo lỗi nếu mã chưa cập nhật. Lượt `webkit` kiểm tra trên engine mà Safari và Orbit browser dùng.
 
 Bản phát hành tĩnh nằm ở `shots/mvp-orbit-site.zip`. Gói này chỉ chứa ba trang, biểu tượng, CSS, JavaScript, phông chữ kèm giấy phép, ảnh, video, phụ đề, robots.txt và sitemap. Khi triển khai, dùng nội dung ZIP tại thư mục gốc của tên miền. Giữ riêng `tools/`, `shots/` và các tệp làm việc cục bộ.
 
@@ -48,7 +52,7 @@ node tools/theme.cjs ../mvptech-coding-agents
 
 - `assets/scroll.js` dùng GSAP và ScrollTrigger 3.15.1 trên trang chủ. Khi bật hiệu ứng, `smoothWheel` giảm quãng cuộn dọc bằng chuột và trackpad xuống 68%, chia chuyển động theo khung hình và bỏ đà khi đổi hướng. Vuốt cảm ứng, phím điều hướng, phóng to và cuộn bên trong ảnh vẫn do trình duyệt xử lý.
 - Các hiệu ứng chuyển phần dùng `scrub: true` để bám sát vị trí trang. ResizeObserver cập nhật mốc cuộn sau khi nội dung đổi chiều cao.
-- `assets/site.js` dùng Motion Mini 15.0.3 cho nền tab, mốc video, chú thích và ảnh phóng to. Chỉ trang chủ tải các thư viện trong `assets/vendor/`. Hai tệp GSAP lấy từ `gsap/dist`. Bản Motion Mini chỉ đóng gói hàm `animate` từ `motion/mini` dưới tên `OrbitMotion` (esbuild, IIFE). Giữ các ghi chú giấy phép và `motion-LICENSE.txt` khi cập nhật.
+- `assets/site.js` dùng Motion Mini 15.0.3 cho nền tab, chú thích và ảnh phóng to. Chỉ trang chủ tải các thư viện trong `assets/vendor/`. Hai tệp GSAP lấy từ `gsap/dist`. Bản Motion Mini chỉ đóng gói hàm `animate` từ `motion/mini` dưới tên `OrbitMotion` (esbuild, IIFE). Giữ các ghi chú giấy phép và `motion-LICENSE.txt` khi cập nhật.
 
 Trang mở bằng tab Hai Chat. Hai Chat và Chat gửi việc tới hai repo. Khi chọn Workspace, hai đường dẫn nối orbit-api và orbit-web với workspace. Git diff tập hợp các tệp đã sửa. Tia sáng lặp theo chiều mũi tên khi phần này nằm trong khung nhìn. Nút cuối nhóm tab bật hoặc tắt hiệu ứng cuộn, tương tác Motion Mini, tia sáng và các đoạn minh họa. Có thể đổi tab bằng chuột hoặc phím ← và → khi đang ở trong nhóm nút.
 
@@ -60,11 +64,11 @@ Nút GitHub trên ba trang đọc số sao từ GitHub API theo liên kết `.gi
 
 ## Ảnh và video
 
-- `assets/clips/` có 8 cặp MP4 không âm thanh, 24 fps. Tên clip tương ứng tên ảnh, riêng bước kiểm thử dùng `tests` qua thuộc tính `data-clip`. Ảnh có thuộc tính `data-still` không có clip. Chỉ những phần đang hiển thị mới phát. Ảnh PNG vẫn dùng khi phóng to, khi bật giảm chuyển động, tiết kiệm dữ liệu hoặc trình duyệt chặn tự phát.
-- Ảnh cận cảnh dùng lớp `.crop` trên ảnh đầy đủ, nên khi bấm vào vẫn mở toàn màn hình. Trong `style`, `--zoom` là độ phóng, `--x` và `--y` là góc trên bên trái của vùng cắt theo phần trăm ảnh, `--shape` là tỷ lệ khung.
+- `assets/clips/` có 8 cặp MP4 không âm thanh, 2040 × 1212, 24 fps. Tên clip tương ứng tên ảnh, riêng bước kiểm thử dùng `tests` qua thuộc tính `data-clip`. Ảnh có thuộc tính `data-still` không có clip. Chỉ những phần đang hiển thị mới phát. Ảnh PNG vẫn dùng khi phóng to, khi bật giảm chuyển động, tiết kiệm dữ liệu hoặc trình duyệt chặn tự phát.
+- Ảnh cận cảnh dùng lớp `.crop` trên ảnh đầy đủ, nên khi bấm vào vẫn mở toàn màn hình. Trong `style`, `--zoom` là độ phóng, `--x` và `--y` là góc trên bên trái của vùng cắt theo phần trăm ảnh, `--shape` là tỷ lệ khung. Clip trong khung cận cảnh dùng cùng vùng cắt. Trên màn hình hẹp, ảnh đầu trang cũng phóng vào khung chính của app.
 
 - `assets/screens/` có 16 cặp ảnh chụp giao diện MVP Orbit với dữ liệu mẫu, chụp từ app `a28b5a5`. App vẽ trang web bằng khung nhìn riêng của hệ điều hành, nên ảnh `browser` đặt một trang mẫu vào đúng vị trí đó. Tệp `*.png` dùng cho Dark, `*-light.png` dùng cho Light.
-- `tools/previews.cjs` dùng bảng màu chung, logo và ảnh app để xuất ba ảnh chia sẻ JPEG 1200 × 630 cùng bìa Full HD của video. Chạy `node tools/previews.cjs` sau khi đổi theme hoặc ảnh nguồn.
+- `tools/previews.cjs` dùng bảng màu chung, logo và ảnh app để xuất ba ảnh chia sẻ JPEG 1200 × 630 cùng hai bìa Dark và Light của video. Bìa không có chữ vì trang tự đặt nút phát lên trên. Chạy `node tools/previews.cjs` sau khi đổi theme hoặc ảnh nguồn.
 - `tools/stage.html` dựng phần mở đầu, bố cục, phụ đề, thanh thời gian và phần kết của video. Video MP4 1920 × 1080, 30 fps, nhạc nền stereo, chú thích tiếng Việt. `tools/score.py` tạo nhạc và âm thanh tương tác gốc, cần Python 3 với NumPy. Nên bật hỗ trợ HTTP byte ranges trên host để chuyển mốc mà không cần tải cả tệp.
 - Phần điều khiển app và dữ liệu mẫu nằm ở `tools/demo-video/` trên máy dựng. Thư mục này nằm trong `.gitignore` vì chứa tên lệnh nội bộ. Giao diện dùng mã frontend trong thư mục làm việc của app, với backend giả lập. Video không ghi lại một phiên agent trực tiếp.
 
@@ -93,5 +97,5 @@ Trước khi thêm hoặc đổi mô tả, đối chiếu `docs/HANDOFF.md` và 
 ## Trước khi công bố
 
 1. Xác nhận tên miền `https://mvporbit.dev/` và HTTPS. Nếu đổi tên miền, cập nhật canonical, JSON-LD, Open Graph, Twitter Card, robots.txt, sitemap.xml và tên miền trong công cụ dựng ảnh và kiểm tra. Sau khi triển khai, kiểm tra URL thật của từng ảnh và gửi sitemap qua Google Search Console.
-2. Form beta hiện mở ứng dụng email. Khi chuyển sang Formspree, đặt cùng URL trong `action` và `data-endpoint`, bỏ `enctype` hiện tại, cập nhật nhãn nút và bỏ hướng dẫn gửi email thủ công.
+2. Form beta hiện mở ứng dụng email. Hệ điều hành và số repo chọn một mục, CLI chọn được nhiều mục nên email có thể có nhiều dòng `cli=`. Khi chuyển sang Formspree, đặt cùng URL trong `action` và `data-endpoint`, bỏ `enctype` hiện tại, cập nhật nhãn nút và bỏ hướng dẫn gửi email thủ công.
 3. Xác nhận liên kết GitHub, địa chỉ liên hệ và kênh ủng hộ trước khi mở rộng thử nghiệm. Chỉ thêm liên kết tải khi bản cài đã được kiểm tra.

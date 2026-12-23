@@ -38,16 +38,17 @@
     "name": "MVP Orbit"
   }
 }</script>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css?v=a1d3c8c8">
+  <link rel="stylesheet" href="assets/site.css?v=a1d3c8c8">
+  <!-- After the styles, so the browser finishes them before any deferred script reads them. -->
   <script>
     try {
       if (localStorage.getItem('orbit.theme') === 'light') document.documentElement.dataset.theme = 'light'
     } catch {}
   </script>
-  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/theme.css">
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/i18n.js"></script>
-  <script defer src="assets/site.js"></script>
+  <script defer src="assets/i18n.js?v=a1d3c8c8"></script>
+  <script defer src="assets/site.js?v=a1d3c8c8"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-i18n="skip">Tới nội dung</a>

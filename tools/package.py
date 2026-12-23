@@ -1,5 +1,6 @@
 """Create a static-site ZIP from the public files only."""
 from pathlib import Path
+from subprocess import run
 from zipfile import ZIP_DEFLATED, ZipFile
 
 root = Path(__file__).resolve().parent.parent
@@ -12,7 +13,7 @@ files = [
     "assets/vendor/motion-mini.min.js", "assets/vendor/motion-LICENSE.txt",
     "assets/i18n.js", "assets/fonts/OFL.txt",
     "assets/fonts/plus-jakarta-sans-latin.woff2", "assets/fonts/plus-jakarta-sans-vietnamese.woff2",
-    "assets/client/orbit-demo-poster.jpg", "assets/client/orbit-demo-60s.mp4",
+    "assets/client/orbit-demo-poster.jpg", "assets/client/orbit-demo-poster-light.jpg", "assets/client/orbit-demo-60s.mp4",
     "assets/client/orbit-demo-en.vtt",
 ]
 files.extend(f"assets/icons/{name}.svg" for name in ("codex", "claude", "gemini", "grok"))
@@ -21,6 +22,9 @@ stills = ["editor", "git", "http", "browser", "secrets", "database", "sql-approv
 files.extend(f"assets/screens/{name}{suffix}.png" for name in screens + stills for suffix in ("", "-light"))
 
 files.extend(f"assets/clips/{name}{suffix}.mp4" for name in screens + ["tests"] for suffix in ("", "-light"))
+
+# Old version stamps would let browsers show cached screenshots or styles.
+run(["node", str(root / "tools" / "version.cjs"), "--check"], check=True)
 
 output.parent.mkdir(exist_ok=True)
 with ZipFile(output.with_suffix(".tmp"), "w", ZIP_DEFLATED) as archive:

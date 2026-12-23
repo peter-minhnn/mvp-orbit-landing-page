@@ -28,7 +28,7 @@ header {
   backdrop-filter: blur(16px);
   z-index: 5;
 }
-.bar, #menu, .brand, .btn, .actions, .switch, .chapters {
+.bar, #menu, .brand, .btn, .actions, .switch {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -127,9 +127,19 @@ code { font: .9em var(--font-mono); color: var(--color-nav-label) }
 .hero {
   text-align: center;
   padding: clamp(54px, 8vh, 112px) 0 56px;
-  overflow: clip;
+  overflow-x: clip;
   position: relative;
   isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 260px 50% auto auto;
+  width: min(1500px, 130vw);
+  height: 760px;
+  translate: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent);
 }
 .hero > p { max-width: min(90%, 690px); margin-inline: auto; font-size: clamp(17px, 1.45vw, 20px); text-wrap: balance; line-height: 1.55 }
 .actions { margin: 30px auto 48px }
@@ -178,14 +188,14 @@ code { font: .9em var(--font-mono); color: var(--color-nav-label) }
 .flow:is([data-stage=split], [data-stage=chat]) .wire::before { transform: translate(-50%,-50%) rotate(225deg) }
 .wire .beam { stroke-dasharray: .23 1.3; stroke-width: 3px; filter: drop-shadow(0 0 4px currentColor); opacity: 0 }
 .switch { gap: 4px; width: fit-content; padding: 4px; background: var(--color-bg-panel); border-radius: 9px }
-.switch button, .chapters button {
+.switch button {
   font-size: 14px;
   font-weight: 540;
   padding: 5px 16px;
   color: var(--color-text-secondary);
   border-radius: var(--radius);
 }
-.switch, .chapters { position: relative; isolation: isolate }
+.switch { position: relative; isolation: isolate }
 .tab-highlight {
   position: absolute;
   pointer-events: none;
@@ -195,10 +205,10 @@ code { font: .9em var(--font-mono); color: var(--color-nav-label) }
   border-radius: var(--radius);
   background: var(--color-nav-selected);
 }
-.switch button, .chapters button { transition: color .22s, background .22s, transform .2s var(--ease) }
-.switch button:active, .chapters button:active { transform: scale(.96) }
-.switch button:hover, .chapters button:hover { color: var(--color-text-primary); background: color-mix(in srgb, var(--color-bg-hover) 50%, transparent) }
-.switch [aria-pressed=true], .chapters [aria-current=true] { color: var(--color-nav-label); background: transparent }
+.switch button { transition: color .22s, background .22s, transform .2s var(--ease) }
+.switch button:active { transform: scale(.96) }
+.switch button:hover { color: var(--color-text-primary); background: color-mix(in srgb, var(--color-bg-hover) 50%, transparent) }
+.switch [aria-pressed=true] { color: var(--color-nav-label); background: transparent }
 #motion { display: grid; place-items: center; padding: 0; width: 32px; height: 32px }
 #motion svg { width: 17px; height: 17px }
 .shot { position: relative }
@@ -248,10 +258,18 @@ code { font: .9em var(--font-mono); color: var(--color-nav-label) }
 .shot { cursor: zoom-in }
 /* A close-up of the full screenshot. --x and --y are its top left corner. */
 .crop { aspect-ratio: var(--shape, 16 / 10) }
-.crop img { width: calc(100% * var(--zoom)); max-width: none; translate: calc(-1 * var(--x)) calc(-1 * var(--y)) }
+/* Out of flow, or WebKit stretches the frame to the height of the image. */
+.crop img, .crop video { position: absolute; inset: 0 auto auto 0; width: calc(100% * var(--zoom)); max-width: none; translate: calc(-1 * var(--x)) calc(-1 * var(--y)) }
 #statement { font-size: 15px; margin: 14px auto 22px; text-wrap: balance }
-.measurement { margin: 22px auto 0; max-width: 840px }
-.measurement summary { font-size: 16px; color: var(--color-nav-label) }
+.measurement { margin-top: 28px }
+.measurement, .questions {
+  padding-inline: 24px;
+  border-radius: 14px;
+  background: var(--color-bg-panel);
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+.measurement summary { font-size: 16px }
+.questions details + details { box-shadow: 0 -1px var(--color-border) }
 .block { padding-block: clamp(48px, 4.8vw, 76px) }
 .band {
   background: var(--band);
@@ -299,8 +317,9 @@ code { font: .9em var(--font-mono); color: var(--color-nav-label) }
 .tour {
   margin-top: 48px;
   position: relative;
-  grid-template-columns: 32%;
-  min-height: min(37vw, 436px);
+  grid-template-columns: 34%;
+  counter-reset: step;
+  min-height: min(37.2vw, 476px);
   gap: 0;
   align-content: center;
 }
@@ -343,7 +362,36 @@ details { overflow-anchor: none }
 .step [aria-expanded=true], summary:hover, .step button:hover { color: var(--color-nav-label) }
 .step p, details p { font-size: 16px }
 .step p, details > p { margin-bottom: 24px }
-.step .shot { position: absolute; width: 62%; right: 0; top: 50%; translate: 0 -50% }
+/* The line runs behind the numbers. The screenshot is placed from .tour, so .step stays static. */
+.step {
+  padding-left: 46px;
+  counter-increment: step;
+  --line: linear-gradient(var(--color-border-strong) 0 0) 14px;
+  background: var(--line) 0 / 2px 10px no-repeat, var(--line) 52px / 2px 100% no-repeat;
+}
+.step:first-child { background: var(--line) 52px / 2px 100% no-repeat }
+.step:last-child { background: var(--line) 0 / 2px 10px no-repeat }
+.step h3 { position: relative }
+.step h3::before {
+  content: counter(step);
+  position: absolute;
+  left: -46px;
+  top: 16px;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 30px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-panel);
+  box-shadow: 0 0 0 1px var(--color-border-strong);
+  transition: color .25s, background .25s, box-shadow .25s;
+}
+.step h3:has([aria-expanded=true])::before { color: var(--color-on-accent); background: var(--color-accent); box-shadow: none }
+.step .shot { position: absolute; width: 60%; right: 0; top: 50%; translate: 0 -50%; --shape: 16 / 11 }
 .more { font-size: 15px; max-width: 740px; margin-top: 28px }
 .step > div { display: grid; grid-template-rows: 1fr }
 .step > div[inert] { grid-template-rows: 0fr }
@@ -354,10 +402,43 @@ details { overflow-anchor: none }
 .tour.ready .step p { transition: opacity .24s, transform var(--panel-time) var(--panel-ease) }
 .tour.ready .step .shot { transition: opacity .32s, visibility .32s }
 .tour.ready .step > div:not([inert]) .shot { transition-timing-function: var(--panel-ease) }
-#demo video { margin-top: 40px }
+.player { position: relative; margin-top: 40px }
+.play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border-radius: 12px;
+}
+.play[hidden] { display: none }
+.play svg {
+  box-sizing: content-box;
+  width: 34px;
+  height: 34px;
+  padding: 25px 23px 25px 27px;
+  border-radius: 50%;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  box-shadow: 0 12px 40px #0006;
+  transition: transform .28s var(--ease);
+}
+.play:hover svg { transform: scale(1.07) }
 #demo video::cue { background: #10151cf2; color: white; font-family: var(--font-ui) }
-.chapters { margin-top: 20px; flex-wrap: wrap; gap: 8px }
-.chapters button { font-variant-numeric: tabular-nums; padding: 8px 12px }
+.chapters { display: grid; grid-template-columns: 15fr 10fr 7fr 6fr 6fr 8fr 8fr; gap: 6px; margin-top: 18px }
+.chapters button { position: relative; padding: 14px 0 6px; text-align: left; font-size: 14px; line-height: 1.45; color: var(--color-text-secondary); transition: color .22s }
+.chapters button::before, .chapters button::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--color-border-strong);
+}
+.chapters button::after { background: var(--color-accent); transform: scaleX(var(--played, 0)); transform-origin: left; transition: transform .25s linear }
+.chapters span { display: block; font: 13px var(--font-mono) }
+.chapters strong { font-weight: 570 }
+.chapters button:hover, .chapters [aria-current=true] { color: var(--color-text-primary) }
 dl { margin: 32px 0 }
 dt { font-weight: 550; margin-top: 16px }
 dd { margin: 2px 0 0 }
@@ -369,7 +450,26 @@ dd { margin: 2px 0 0 }
 }
 .form { background: var(--color-bg-app); padding: clamp(20px,2.6vw,34px); border-radius: 12px }
 .field { margin-bottom: 20px }
-label, .form p { font-size: 15px }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0 }
+legend { padding: 0 }
+label, legend, .form p { font-size: 15px }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px }
+.chips label { position: relative; cursor: pointer }
+.chips input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer }
+.chips span {
+  display: block;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  background: var(--color-bg-panel);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  transition: background .2s, color .2s, box-shadow .2s;
+}
+.chips label:hover span { background: var(--color-bg-hover) }
+.chips :checked + span { color: var(--color-nav-label); background: var(--color-nav-selected); box-shadow: inset 0 0 0 1px var(--color-accent) }
+.chips :focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 3px }
+[data-invalid] .chips span { box-shadow: inset 0 0 0 1px var(--color-danger) }
+.form__status:empty { display: none }
+.form .form__note { margin-bottom: 0 }
 input {
   width: 100%;
   padding: 9px 14px;
@@ -398,7 +498,8 @@ dialog::backdrop { background: #000d }
 dialog div { max-height: 83dvh; overflow: auto }
 dialog img { width: auto; max-height: 82dvh; max-width: 95vw; cursor: zoom-in }
 dialog img.zoom { max-height: none; max-width: none; min-width: 1300px; cursor: zoom-out }
-dialog button { display: block; background: var(--color-bg-panel); font-size: 25px; margin: 0 0 8px auto; width: 40px; border-radius: 50% }
+dialog button { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 0 10px auto; padding: 0; border-radius: 50%; background: var(--color-bg-surface) }
+dialog button svg { width: 18px; height: 18px }
 html:has(dialog[open]) { overflow: hidden }
 
 @media (max-width: 1100px) {
@@ -412,7 +513,7 @@ html:has(dialog[open]) { overflow: hidden }
   .card:nth-child(5) .shot { --shape: 5 / 2; --zoom: 1.5 !important }
   .clis { grid-template-columns: 1fr 1fr }
   .tour { grid-template-columns: 38% }
-  .step .shot { width: 58% }
+  .step .shot { width: 57% }
   .step button { font-size: 17px }
 }
 @media (max-width: 880px) {
@@ -424,7 +525,8 @@ html:has(dialog[open]) { overflow: hidden }
   .repo-info span { font-size: 13px; grid-column: 1/-1; text-align: center }
   .repo-info svg { width: 18px }
   .flow .wire { flex: none; width: 25px; height: 36px; transform: rotate(90deg); margin: 0 }
-  .wire path { d: path("M0 18H220") }
+  /* Flatten the curve. WebKit has no CSS d property. */
+  .flow .wire svg { height: .1px; margin-top: 18px }
   .wire::before { top: 50% }
   .wire::after { bottom: 50% }
   #statement { min-height: 3.2em; max-width: 370px; font-size: 14px; margin-block: 12px }
@@ -444,10 +546,15 @@ html:has(dialog[open]) { overflow: hidden }
   .card:nth-child(5) .shot { --shape: 16 / 10; --zoom: 2.35 !important }
   #providers .shot { --shape: 16 / 11 !important; --zoom: 2 !important; --x: 22.8% !important; --y: 9.6% !important }
   .tour { gap: 0; margin-top: 26px }
-  .step .shot { width: 100%; position: relative; top: 0; translate: none; margin-bottom: 24px }
+  .step { padding-left: 42px }
+  .step .shot { width: 100%; position: relative; top: 0; translate: none; margin-bottom: 24px; --shape: 4 / 3; --zoom: 2.15 !important; box-shadow: none }
+  /* The panel clips shadows, so the frame is drawn on top of the picture. */
+  .step .shot::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--color-border-strong); border-radius: inherit; pointer-events: none }
+  .step h3::before { left: -42px; top: 19px }
   .step button { padding: 20px 0 }
-  .chapters { justify-content: start; gap: 2px }
-  .chapters button { padding: 8px }
+  .chapters { grid-template-columns: repeat(4, 1fr); gap: 12px 6px }
+  .chapters button { font-size: 13px }
+  .play svg { width: 24px; height: 24px; padding: 18px 16px 18px 20px }
   .actions { margin-bottom: 36px }
   .switch button { padding-inline: 14px }
   .block { padding-block: 40px }
@@ -463,6 +570,10 @@ html:has(dialog[open]) { overflow: hidden }
   .actions .btn { width: min(90%, 290px); padding-inline: 14px }
   h1 { font-size: clamp(38px, 11vw, 48px) }
   .switch button { padding: 5px 8px }
+  /* The whole app is unreadable at this width, so show the main pane. */
+  .display .shot { aspect-ratio: 1 / 1; --zoom: 2.35; --x: 22.7%; --y: 23% }
+  .flow[data-stage=workspace] ~ .display .shot { --x: 3.4%; --y: 5% }
+  .display img, .display video { position: absolute; inset: 0 auto auto 0; width: calc(100% * var(--zoom)); max-width: none; translate: calc(-1 * var(--x)) calc(-1 * var(--y)) }
   .titlebar { height: 26px }
   .titlebar i { width: 8px; height: 8px }
   .titlebar span { line-height: 25px; font-size: 12px }
@@ -494,7 +605,7 @@ html:has(dialog[open]) { overflow: hidden }
 }
 
 @media (scripting: none) {
-  .language, .flow, .chapters, #theme, #toggle { display: none }
+  .language, .flow, .chapters, .play, #theme, #toggle { display: none }
   .tour { display: block }
   .step .shot { width: 100%; position: static; translate: none; margin-bottom: 24px }
   .bar { flex-wrap: wrap; padding-block: 10px }

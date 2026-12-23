@@ -50,20 +50,21 @@
     "screenshot": "https://mvporbit.dev/assets/screens/review.png"
   }
 }</script>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css?v=a1d3c8c8">
+  <link rel="stylesheet" href="assets/site.css?v=a1d3c8c8">
+  <!-- After the styles, so the browser finishes them before any deferred script reads them. -->
   <script>
     try {
       if (localStorage.getItem('orbit.theme') === 'light') document.documentElement.dataset.theme = 'light'
     } catch {}
   </script>
-  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/theme.css">
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/i18n.js"></script>
+  <script defer src="assets/i18n.js?v=a1d3c8c8"></script>
   <script defer src="assets/vendor/motion-mini.min.js"></script>
-  <script defer src="assets/site.js"></script>
+  <script defer src="assets/site.js?v=a1d3c8c8"></script>
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/scroll.js"></script>
+  <script defer src="assets/scroll.js?v=a1d3c8c8"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-i18n="skip">Tới nội dung</a>
@@ -146,7 +147,7 @@
       <p id="statement" aria-live="polite">Codex sửa API trong khi Claude Code cập nhật trang web.</p>
       <div class="display">
         <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>demo-shop</span></div>
-        <a class="shot" href="assets/screens/split.png" aria-label="Phóng to ảnh. Codex và Claude Code trong hai Chat cạnh nhau"><img src="assets/screens/split.png" width="2720" height="1616" fetchpriority="high" alt="Codex và Claude Code trong hai Chat cạnh nhau"></a>
+        <a class="shot" href="assets/screens/split.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Codex và Claude Code trong hai Chat cạnh nhau"><img src="assets/screens/split.png?v=a1d3c8c8" width="2720" height="1616" fetchpriority="high" alt="Codex và Claude Code trong hai Chat cạnh nhau"></a>
       </div>
     </div>
   </section>
@@ -160,7 +161,7 @@
         <div id="context">
           <div class="step-body">
             <p data-i18n="contextBody">Xem trước tên kho và đường dẫn bằng Preview context. Bạn có thể tắt shared context cho riêng tác vụ này.</p>
-            <a class="shot" href="assets/screens/context.png" aria-label="Phóng to ảnh. Bản xem trước ngữ cảnh trong New task"><img data-alt="contextImage" src="assets/screens/context.png" width="2720" height="1616" loading="lazy" alt="Bản xem trước ngữ cảnh trong New task"></a>
+            <a class="shot crop" style="--zoom: 1.77; --x: 22.8%; --y: 26%" href="assets/screens/context.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Bản xem trước ngữ cảnh trong New task"><img data-alt="contextImage" src="assets/screens/context.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Bản xem trước ngữ cảnh trong New task"></a>
           </div>
         </div>
       </div>
@@ -169,7 +170,7 @@
         <div id="approval">
           <div class="step-body">
             <p data-i18n="approvalBody">Ở phiên mẫu đã tắt Auto-approve, Codex chờ bạn cho phép sửa profile.ts. Bạn có thể từ chối hoặc dừng riêng repo web.</p>
-            <a class="shot" href="assets/screens/approval.png" aria-label="Phóng to ảnh. Yêu cầu sửa tệp trên orbit-web và nút Accept once"><img data-alt="approvalImage" src="assets/screens/approval.png" width="2720" height="1616" loading="lazy" alt="Yêu cầu sửa tệp trên orbit-web và nút Accept once"></a>
+            <a class="shot crop" style="--zoom: 1.77; --x: 22.8%; --y: 27%" href="assets/screens/approval.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Yêu cầu sửa tệp trên orbit-web và nút Accept once"><img data-alt="approvalImage" src="assets/screens/approval.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Yêu cầu sửa tệp trên orbit-web và nút Accept once"></a>
           </div>
         </div>
       </div>
@@ -178,7 +179,7 @@
         <div id="chat">
           <div class="step-body">
             <p data-i18n="testsBody">Trong Chat, xem lệnh pnpm test và phần mã vừa sửa. Mở Review changes để đối chiếu diff của từng repo trước khi commit.</p>
-            <a class="shot" data-clip="tests" href="assets/screens/chat.png" aria-label="Phóng to ảnh. Kết quả kiểm thử và các dòng mã mới trong Chat"><img data-alt="chatImage" src="assets/screens/chat.png" width="2720" height="1616" loading="lazy" alt="Kết quả kiểm thử và các dòng mã mới trong Chat"></a>
+            <a class="shot crop" data-clip="tests" style="--zoom: 1.77; --x: 22.8%; --y: 22%" href="assets/screens/chat.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Kết quả kiểm thử và các dòng mã mới trong Chat"><img data-alt="chatImage" src="assets/screens/chat.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Kết quả kiểm thử và các dòng mã mới trong Chat"></a>
           </div>
         </div>
       </div>
@@ -187,7 +188,7 @@
         <div id="resume">
           <div class="step-body">
             <p data-i18n="resumeBody">Sau khi mở lại Orbit, bạn có thể yêu cầu viết thêm test cho trường locale ngay trong cuộc trò chuyện cũ.</p>
-            <a class="shot" href="assets/screens/resume.png" aria-label="Phóng to ảnh. Yêu cầu viết thêm test trong phiên Chat đã mở lại"><img data-alt="resumeImage" src="assets/screens/resume.png" width="2720" height="1616" loading="lazy" alt="Yêu cầu viết thêm test trong phiên Chat đã mở lại"></a>
+            <a class="shot crop" style="--zoom: 1.77; --x: 22.8%; --y: 27%" href="assets/screens/resume.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Yêu cầu viết thêm test trong phiên Chat đã mở lại"><img data-alt="resumeImage" src="assets/screens/resume.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Yêu cầu viết thêm test trong phiên Chat đã mở lại"></a>
           </div>
         </div>
       </div>
@@ -201,37 +202,37 @@
     </div>
     <div class="cards">
       <article class="card half">
-        <a class="shot crop" data-still style="--zoom: 1.6; --x: 3.5%; --y: 10.2%" href="assets/screens/editor.png" aria-label="Phóng to ảnh. Editor chia hai nhóm tab với profile.ts và profile.test.ts"><img data-alt="featEditorImage" src="assets/screens/editor.png" width="2720" height="1616" loading="lazy" alt="Editor chia hai nhóm tab với profile.ts và profile.test.ts"></a>
+        <a class="shot crop" data-still style="--zoom: 1.6; --x: 3.5%; --y: 10.2%" href="assets/screens/editor.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Editor chia hai nhóm tab với orders.ts và orders.test.ts"><img data-alt="featEditorImage" src="assets/screens/editor.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Editor chia hai nhóm tab với orders.ts và orders.test.ts"></a>
         <h3><span data-i18n="featEditor">Mở mã nguồn và test song song</span></h3>
         <p data-i18n="featEditorBody">Xem route bên trái, test bên phải. Orbit giữ bố cục này khi bạn mở lại workspace. Bạn cũng có thể dán tệp từ máy vào Explorer.</p>
       </article>
       <article class="card half">
-        <a class="shot crop" data-still style="--zoom: 1.75; --x: 20%; --y: 15%" href="assets/screens/git.png" aria-label="Phóng to ảnh. Lịch sử commit và diff của orbit-api trong Git workbench"><img data-alt="featGitImage" src="assets/screens/git.png" width="2720" height="1616" loading="lazy" alt="Lịch sử commit và diff của orbit-api trong Git workbench"></a>
+        <a class="shot crop" data-still style="--zoom: 1.75; --x: 20%; --y: 15%" href="assets/screens/git.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Lịch sử commit và diff của orbit-api trong Git workbench"><img data-alt="featGitImage" src="assets/screens/git.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Lịch sử commit và diff của orbit-api trong Git workbench"></a>
         <h3><span data-i18n="featGit">Xem lịch sử Git và cherry-pick</span></h3>
         <p data-i18n="featGitBody">Chọn nhiều commit, sắp thứ tự rồi cherry-pick sang nhánh đang mở. Xem trước khi merge và xử lý conflict trong ba cột. Mỗi nhánh có thể nằm trong một worktree riêng.</p>
       </article>
       <article class="card">
-        <a class="shot crop" data-still style="--zoom: 2.6; --x: 61%; --y: 26%" href="assets/screens/http.png" aria-label="Phóng to ảnh. Phản hồi 200 OK của request Get profile trong API Client"><img data-alt="featHttpImage" src="assets/screens/http.png" width="2720" height="1616" loading="lazy" alt="Phản hồi 200 OK của request Get profile trong API Client"></a>
+        <a class="shot crop" data-still style="--zoom: 2.6; --x: 61%; --y: 27.3%" href="assets/screens/http.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Phản hồi 200 OK của request Get profile trong API Client"><img data-alt="featHttpImage" src="assets/screens/http.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Phản hồi 200 OK của request Get profile trong API Client"></a>
         <h3><span data-i18n="featHttp">Gọi thử API</span></h3>
         <p data-i18n="featHttpBody">Lưu request theo nhóm, đổi môi trường và đặt điều kiện kiểm tra cho phản hồi. Nhập được từ cURL hoặc OpenAPI.</p>
       </article>
       <article class="card">
-        <a class="shot crop" data-still style="--zoom: 1.9; --x: 15%; --y: 9.6%" href="assets/screens/browser.png" aria-label="Phóng to ảnh. Trang hồ sơ chạy ở localhost trong Orbit browser"><img data-alt="featBrowserImage" src="assets/screens/browser.png" width="2720" height="1616" loading="lazy" alt="Trang hồ sơ chạy ở localhost trong Orbit browser"></a>
+        <a class="shot crop" data-still style="--zoom: 1.9; --x: 3.6%; --y: 9.7%" href="assets/screens/browser.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Trang hồ sơ chạy ở localhost trong Orbit browser"><img data-alt="featBrowserImage" src="assets/screens/browser.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Trang hồ sơ chạy ở localhost trong Orbit browser"></a>
         <h3><span data-i18n="featBrowser">Xem trang web trong Orbit</span></h3>
         <p data-i18n="featBrowserBody">Mở localhost hoặc trang web trong tab riêng, trên Windows hoặc macOS 14 trở lên. Cửa sổ đăng nhập và tải tệp hiện chỉ có trên macOS. Chưa hỗ trợ đăng nhập Google.</p>
       </article>
       <article class="card">
-        <a class="shot crop" data-still style="--zoom: 2.35; --x: 3.5%; --y: 10.5%" href="assets/screens/secrets.png" aria-label="Phóng to ảnh. Các bộ khóa của demo-shop trong Secrets, mật khẩu được che"><img data-alt="featSecretsImage" src="assets/screens/secrets.png" width="2720" height="1616" loading="lazy" alt="Các bộ khóa của demo-shop trong Secrets, mật khẩu được che"></a>
+        <a class="shot crop" data-still style="--zoom: 2.35; --x: 3.5%; --y: 10.5%" href="assets/screens/secrets.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Các bộ khóa của demo-shop trong Secrets, mật khẩu được che"><img data-alt="featSecretsImage" src="assets/screens/secrets.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Các bộ khóa của demo-shop trong Secrets, mật khẩu được che"></a>
         <h3><span data-i18n="featSecrets">Lưu khóa theo dự án</span><span class="tag" data-i18n="trial">Đang thử nghiệm</span></h3>
         <p data-i18n="featSecretsBody">Gom mật khẩu, API key và tệp khóa theo môi trường. Giá trị nằm trong macOS Keychain hoặc Windows Credential Manager. Xem hoặc sao chép cần Touch ID, mật khẩu máy Mac hoặc Windows Hello.</p>
       </article>
       <article class="card half">
-        <a class="shot crop" data-still style="--zoom: 1.75; --x: 22.6%; --y: 14.5%" href="assets/screens/database.png" aria-label="Phóng to ảnh. Câu SQL và bảng kết quả PostgreSQL trong Database"><img data-alt="featDatabaseImage" src="assets/screens/database.png" width="2720" height="1616" loading="lazy" alt="Câu SQL và bảng kết quả PostgreSQL trong Database"></a>
+        <a class="shot crop" data-still style="--zoom: 1.75; --x: 22.6%; --y: 14.5%" href="assets/screens/database.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Câu SQL và bảng kết quả PostgreSQL trong Database"><img data-alt="featDatabaseImage" src="assets/screens/database.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Câu SQL và bảng kết quả PostgreSQL trong Database"></a>
         <h3><span data-i18n="featDatabase">Truy vấn database</span></h3>
         <p data-i18n="featDatabaseBody">Kết nối SQL Server, PostgreSQL hoặc MySQL, viết SQL có gợi ý và xuất kết quả ra Excel. Kết nối mặc định chỉ đọc và chỉ dành cho bạn, agent không dùng được.</p>
       </article>
       <article class="card half">
-        <a class="shot crop" data-still style="--zoom: 1.95; --x: 23.4%; --y: 44.4%" href="assets/screens/sql-approval.png" aria-label="Phóng to ảnh. Claude Code chờ duyệt lệnh UPDATE trên bộ khóa Shop database"><img data-alt="featSqlImage" src="assets/screens/sql-approval.png" width="2720" height="1616" loading="lazy" alt="Claude Code chờ duyệt lệnh UPDATE trên bộ khóa Shop database"></a>
+        <a class="shot crop" data-still style="--zoom: 1.95; --x: 23.4%; --y: 44.4%" href="assets/screens/sql-approval.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Claude Code chờ duyệt lệnh UPDATE trên bộ khóa Shop database"><img data-alt="featSqlImage" src="assets/screens/sql-approval.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Claude Code chờ duyệt lệnh UPDATE trên bộ khóa Shop database"></a>
         <h3><span data-i18n="featSql">Duyệt SQL của agent</span><span class="tag" data-i18n="trial">Đang thử nghiệm</span></h3>
         <p data-i18n="featSqlBody">Cho agent dùng một bộ khóa trong Secrets mà không thấy mật khẩu. SELECT chạy ngay, các lệnh SQL khác luôn chờ bạn duyệt. Kết quả truy vấn được gửi tới nhà cung cấp AI và không được che.</p>
       </article>
@@ -242,18 +243,21 @@
   <section id="demo" class="wrap block">
     <h2 data-i18n="demo">Một phút với MVP Orbit</h2>
     <p data-i18n="demoBody">Theo dõi một yêu cầu từ API đến web, xem cách Orbit xử lý lịch sử Chat dài và khi nào nên bật Economy. Video dùng dữ liệu mẫu, có nhạc nền, chú thích tiếng Việt và phụ đề tiếng Anh.</p>
-    <video controls playsinline preload="none" width="1920" height="1080" poster="assets/client/orbit-demo-poster.jpg" aria-label="Demo MVP Orbit với hai kho Git" data-label="video" src="assets/client/orbit-demo-60s.mp4">
-      <track kind="subtitles" srclang="en" label="English" src="assets/client/orbit-demo-en.vtt">
-      <a href="assets/client/orbit-demo-60s.mp4" data-i18n="mp4">Mở video MP4</a>
-    </video>
+    <div class="player">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="assets/client/orbit-demo-poster.jpg?v=a1d3c8c8" aria-label="Demo MVP Orbit với hai kho Git" data-label="video" src="assets/client/orbit-demo-60s.mp4">
+        <track kind="subtitles" srclang="en" label="English" src="assets/client/orbit-demo-en.vtt">
+        <a href="assets/client/orbit-demo-60s.mp4" data-i18n="mp4">Mở video MP4</a>
+      </video>
+      <button class="play" aria-label="Phát video demo" data-label="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l13 8-13 8z" stroke-linejoin="round"/></svg></button>
+    </div>
     <div class="chapters" role="group" aria-label="Chuyển đến đoạn video" data-label="chapters">
-      <button data-time="6">00:06 Workspace</button>
-      <button data-time="15" data-i18n="contextTime">00:15 Ngữ cảnh</button>
-      <button data-time="25" data-i18n="approvalTime">00:25 Phê duyệt</button>
-      <button data-time="32">00:32 Git diff</button>
-      <button data-time="38" data-i18n="resumeTime">00:38 Mở lại Chat</button>
-      <button data-time="44" data-i18n="performanceTime">00:44 Hiệu năng</button>
-      <button data-time="52">00:52 Economy</button>
+      <button data-time="6"><span>00:06</span> <strong>Workspace</strong></button>
+      <button data-time="15"><span>00:15</span> <strong data-i18n="contextTime">Ngữ cảnh</strong></button>
+      <button data-time="25"><span>00:25</span> <strong data-i18n="approvalTime">Phê duyệt</strong></button>
+      <button data-time="32"><span>00:32</span> <strong>Git diff</strong></button>
+      <button data-time="38"><span>00:38</span> <strong data-i18n="resumeTime">Mở lại Chat</strong></button>
+      <button data-time="44"><span>00:44</span> <strong data-i18n="performanceTime">Hiệu năng</strong></button>
+      <button data-time="52"><span>00:52</span> <strong>Economy</strong></button>
     </div>
     <details class="measurement">
       <summary data-i18n="measurement">Orbit đo hiệu năng Chat như thế nào?</summary>
@@ -273,7 +277,7 @@
       <li><img src="assets/icons/gemini.svg" width="28" height="28" alt=""><h3>Antigravity CLI</h3><p data-i18n="cliGemini">Chạy qua ACP, bạn duyệt yêu cầu trong Orbit.</p></li>
       <li><img src="assets/icons/grok.svg" width="28" height="28" alt="" class="ink"><h3>Grok</h3><p data-i18n="cliGrok">Chạy qua ACP, dùng thiết lập phê duyệt của Grok.</p></li>
     </ul>
-    <a class="shot crop" data-still style="--zoom: 1; --x: 0%; --y: 0%; --shape: 1360 / 560" href="assets/screens/terminal.png" aria-label="Phóng to ảnh. Kết quả pnpm test và git diff của orbit-api trong Terminal"><img data-alt="terminalImage" src="assets/screens/terminal.png" width="2720" height="1616" loading="lazy" alt="Kết quả pnpm test và git diff của orbit-api trong Terminal"></a>
+    <a class="shot crop" data-still style="--zoom: 1; --x: 0%; --y: 0%; --shape: 1360 / 560" href="assets/screens/terminal.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Kết quả pnpm test và git diff của orbit-api trong Terminal"><img data-alt="terminalImage" src="assets/screens/terminal.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Kết quả pnpm test và git diff của orbit-api trong Terminal"></a>
     <p class="more" data-i18n="cliCost">Bạn tự cài CLI và thanh toán chi phí sử dụng trực tiếp với nhà cung cấp.</p>
   </section>
 
@@ -284,7 +288,7 @@
       <p data-i18n="maskScope">Privacy mặc định tắt và chỉ áp dụng trong trình đọc tệp.</p>
       <a class="link" href="privacy.html" data-i18n="privacyLink">Tìm hiểu dữ liệu gửi cho agent</a>
     </div>
-    <a class="shot crop" data-still style="--zoom: 1.75; --x: 0.8%; --y: 5.4%" href="assets/screens/privacy.png" aria-label="Phóng to ảnh. File reader che giá trị trong service.json khi bật Privacy"><img data-alt="privacyImage" src="assets/screens/privacy.png" width="2720" height="1616" loading="lazy" alt="File reader che giá trị trong service.json khi bật Privacy"></a>
+    <a class="shot crop" data-still style="--zoom: 1.75; --x: 0.8%; --y: 5.4%" href="assets/screens/privacy.png?v=a1d3c8c8" aria-label="Phóng to ảnh. File reader che giá trị trong service.json khi bật Privacy"><img data-alt="privacyImage" src="assets/screens/privacy.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="File reader che giá trị trong service.json khi bật Privacy"></a>
   </section>
 
   <section class="wrap block band pair" id="faq">
@@ -293,7 +297,7 @@
       <p id="donate"><span data-i18n="source">Repo phát triển hiện ở chế độ riêng tư. Bạn có thể theo dõi</span> <a class="link" href="https://github.com/peter-minhnn/mvp-orbit-landing-page" data-i18n="sourceLink">trang giới thiệu trên GitHub</a>.</p>
       <p data-i18n="donations">Kênh ủng hộ tự nguyện cho việc ký ứng dụng và kiểm thử sẽ mở sau.</p>
     </div>
-    <div>
+    <div class="questions">
       <details><summary data-i18n="monorepo">Có cần gộp các repo thành monorepo?</summary><p data-i18n="monorepoBody">Không. Khi thêm repo vào workspace, mỗi thư mục vẫn giữ nguyên vị trí và lịch sử Git. Xóa workspace cũng giữ nguyên mã nguồn trên đĩa.</p></details>
       <details><summary data-i18n="mock">Có thể thử trước khi cài CLI?</summary><p data-i18n="mockBody">Có. Chọn Mock demo để thử luồng duyệt yêu cầu và xem diff với hai kho mẫu trên máy.</p></details>
       <details><summary data-i18n="commit">Khi nào Orbit hỏi trước khi commit hoặc push?</summary><p data-i18n="commitBody">Với Auto-approve, Orbit vẫn hỏi trước khi commit hoặc push. Full access tự duyệt cả hai thao tác. Grok có thiết lập phê duyệt riêng.</p></details>
@@ -319,21 +323,36 @@
         <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
         <p class="field__error" id="f-email-err" hidden data-i18n="emailError">Nhập địa chỉ email hợp lệ có ký tự @.</p>
       </div>
-      <div class="field">
-        <label for="f-os" data-i18n="os">Hệ điều hành bạn dùng</label>
-        <input id="f-os" name="os" type="text" autocomplete="off" required aria-describedby="f-os-err">
-        <p class="field__error" id="f-os-err" hidden data-i18n="osError">Ghi rõ macOS Apple Silicon hoặc Windows x64.</p>
-      </div>
-      <div class="field">
-        <label for="f-cli" data-i18n="cliLabel">CLI đang cài trên máy</label>
-        <input id="f-cli" name="cli" type="text" autocomplete="off" required aria-describedby="f-cli-err">
-        <p class="field__error" id="f-cli-err" hidden data-i18n="cliError">Ghi tên CLI bạn muốn thử, như Codex, Claude Code hoặc Mock.</p>
-      </div>
-      <div class="field">
-        <label for="f-repos" data-i18n="repos">Số kho Git thường mở cùng lúc</label>
-        <input id="f-repos" name="repos" type="text" inputmode="numeric" pattern="[1-9][0-9]*" autocomplete="off" required aria-describedby="f-repos-err">
-        <p class="field__error" id="f-repos-err" hidden data-i18n="reposError">Nhập số kho Git bạn hay làm việc cùng lúc, ví dụ 2 hoặc 3.</p>
-      </div>
+      <fieldset class="field" aria-describedby="f-os-err">
+        <legend data-i18n="os">Hệ điều hành bạn dùng</legend>
+        <div class="chips">
+          <label><input type="radio" name="os" value="macOS Apple Silicon" required><span>macOS Apple Silicon</span></label>
+          <label><input type="radio" name="os" value="Windows x64" required><span>Windows x64</span></label>
+          <label><input type="radio" name="os" value="Other" required><span data-i18n="other">Khác</span></label>
+        </div>
+        <p class="field__error" id="f-os-err" hidden data-i18n="osError">Chọn hệ điều hành bạn dùng.</p>
+      </fieldset>
+      <fieldset class="field" aria-describedby="f-cli-err">
+        <legend data-i18n="cliLabel">CLI bạn đang dùng</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="cli" value="Codex"><span>Codex</span></label>
+          <label><input type="checkbox" name="cli" value="Claude Code"><span>Claude Code</span></label>
+          <label><input type="checkbox" name="cli" value="Antigravity CLI"><span>Antigravity CLI</span></label>
+          <label><input type="checkbox" name="cli" value="Grok"><span>Grok</span></label>
+          <label><input type="checkbox" name="cli" value="None" data-only><span data-i18n="noCli">Chưa cài</span></label>
+        </div>
+        <p class="field__error" id="f-cli-err" hidden data-i18n="cliError">Chọn ít nhất một mục.</p>
+      </fieldset>
+      <fieldset class="field" aria-describedby="f-repos-err">
+        <legend data-i18n="repos">Số kho Git thường mở cùng lúc</legend>
+        <div class="chips">
+          <label><input type="radio" name="repos" value="1" required><span>1</span></label>
+          <label><input type="radio" name="repos" value="2-3" required><span>2–3</span></label>
+          <label><input type="radio" name="repos" value="4-6" required><span>4–6</span></label>
+          <label><input type="radio" name="repos" value="7+" required><span>7+</span></label>
+        </div>
+        <p class="field__error" id="f-repos-err" hidden data-i18n="reposError">Chọn số kho Git bạn hay mở cùng lúc.</p>
+      </fieldset>
       <div class="btn-row">
         <button class="btn primary" type="submit" data-i18n="submit">Mở email đăng ký</button>
       </div>
@@ -344,7 +363,7 @@
   </section>
 
   <dialog aria-label="Xem ảnh màn hình" data-label="viewer">
-    <button autofocus aria-label="Đóng ảnh" data-label="close">×</button>
+    <button autofocus aria-label="Đóng ảnh" data-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <div><img alt=""></div>
   </dialog>
 </main>

@@ -1,18 +1,22 @@
 const root = document.documentElement
 const theme = document.querySelector('#theme')
+// tools/version.cjs stamps this script. Screenshots, clips and posters share its version.
+const version = new URL(document.currentScript.src).search
 function screenPath(view) {
   const suffix = root.dataset.theme === 'light' ? '-light' : ''
-  return 'assets/screens/' + view + suffix + '.png'
+  return 'assets/screens/' + view + suffix + '.png' + version
 }
 function syncTheme() {
   document.querySelector('.display .previous')?.remove()
   theme.setAttribute('aria-pressed', root.dataset.theme === 'light')
   for (const shot of document.querySelectorAll('.shot')) {
     const img = shot.querySelector('img')
-    const view = img.getAttribute('src').split('/').pop().replace(/(-light)?\.png$/, '')
+    const view = img.getAttribute('src').split('/').pop().replace(/(-light)?\.png.*$/, '')
     const src = screenPath(view)
     if (src !== img.getAttribute('src')) shot.href = img.src = src
   }
+  const movie = document.querySelector('#demo video')
+  if (movie) movie.poster = 'assets/client/orbit-demo-poster' + (root.dataset.theme === 'light' ? '-light' : '') + '.jpg' + version
   document.querySelector('meta[name="theme-color"]').content =
     getComputedStyle(root).getPropertyValue('--color-bg-app').trim()
 }
@@ -145,7 +149,7 @@ const inView = new Set()
 let paused = false
 function traceRepos(view) {
   flow.dataset.stage = view
-  const duration = parseFloat(getComputedStyle(flow).getPropertyValue('--flow-time'))
+  const duration = parseFloat(getComputedStyle(flow).getPropertyValue('--flow-time')) || 2100
   for (const beam of flow.querySelectorAll('.beam')) {
     for (const motion of beam.getAnimations()) motion.cancel()
     if (reduce.matches) continue
@@ -163,7 +167,7 @@ function traceRepos(view) {
 function syncClip(shot, enabled) {
   let clip = shot.querySelector('video:not(.previous)')
   const src = shot.href.replace('/screens/', '/clips/').replace('.png', '.mp4')
-    .replace(/chat(?=(-light)?\.mp4$)/, shot.dataset.clip || 'chat')
+    .replace(/chat(?=(-light)?\.mp4)/, shot.dataset.clip || 'chat')
   if (clip && (clip.src !== src || reduce.matches)) {
     clip.pause()
     clip.remove()
@@ -220,20 +224,14 @@ function finishInteractions() {
 }
 reduce.addEventListener('change', finishInteractions)
 
-// Read the in-flight position before retargeting, even when chapters wrap.
+// Read the in-flight position before retargeting.
 function highlight(group, active, animate = true) {
   const marker = group.querySelector('.tab-highlight')
-  if (!active) {
-    interactions.get(marker)?.cancel()
-    marker.hidden = true
-    return
-  }
-  const move = animate && !marker.hidden && !reduce.matches && !paused
+  const move = animate && !reduce.matches && !paused
   const previous = move && marker.getBoundingClientRect()
   const groupBox = move && group.getBoundingClientRect()
   const {offsetLeft: x, offsetTop: y, offsetWidth: width, offsetHeight: height} = active
   if (!move) interactions.get(marker)?.cancel()
-  marker.hidden = false
   const end = `translate(${x}px, ${y}px)`
   marker.style.width = width + 'px'
   marker.style.height = height + 'px'
@@ -243,12 +241,12 @@ function highlight(group, active, animate = true) {
   const size = `scale(${previous.width / width}, ${previous.height / height})`
   transition(marker, {transform: [origin + ' ' + size, end]}, .36)
 }
-for (const group of document.querySelectorAll('.switch, .chapters')) {
+for (const group of document.querySelectorAll('.switch')) {
   const marker = document.createElement('span')
   marker.className = 'tab-highlight'
   marker.setAttribute('aria-hidden', 'true')
   group.prepend(marker)
-  const position = () => highlight(group, group.querySelector('[aria-pressed=true], [aria-current=true]'), false)
+  const position = () => highlight(group, group.querySelector('[aria-pressed=true]'), false)
   position()
   const observer = new ResizeObserver(position)
   observer.observe(group)
@@ -447,75 +445,93 @@ for (const button of chapters) button.onclick = () => {
   if (video.readyState) playChapter()
   else video.play().catch(() => video.focus())
 }
+// Each chapter fills while its part of the video plays.
 video?.addEventListener('timeupdate', () => {
-  const active = chapters.filter(b => video.currentTime >= Number(b.dataset.time)).pop()
-  if (chapters.find(b => b.getAttribute('aria-current') === 'true') === active) return
-  for (const b of chapters) b.setAttribute('aria-current', b === active)
-  highlight(video.parentElement.querySelector('.chapters'), active)
+  const now = video.currentTime
+  chapters.forEach((chapter, i) => {
+    const start = i ? Number(chapter.dataset.time) : 0
+    const end = Number(chapters[i + 1]?.dataset.time ?? video.duration)
+    chapter.style.setProperty('--played', Math.min(1, Math.max(0, (now - start) / (end - start))))
+    chapter.setAttribute('aria-current', now >= start && now < end)
+  })
 })
+// The poster has one large button. The browser's controls follow once it plays.
+if (video) {
+  const play = document.querySelector('.play')
+  video.controls = false
+  play.onclick = () => {
+    video.play().catch(() => { video.controls = true })
+    video.focus()
+  }
+  video.addEventListener('play', () => {
+    video.controls = true
+    play.hidden = true
+  })
+}
 
 function forms() {
-  document.querySelectorAll('form.form').forEach(form => {
-    form.noValidate = true;
-    const status = form.querySelector('[data-form-status]');
-    if (status && !status.hasAttribute('role') && !status.hasAttribute('aria-live')) status.setAttribute('role', 'status');
-    let message = ''
-    let invalid = 0
-    function say(key, count = 0) {
-      message = key
-      invalid = count
-      if (status) status.textContent = (form.dataset[key] || '').replace('{n}', count)
+  const form = document.querySelector('form.form')
+  if (!form) return
+  form.noValidate = true
+  const status = form.querySelector('[data-form-status]')
+  let message = ''
+  let invalid = 0
+  function say(key, count = 0) {
+    message = key
+    invalid = count
+    status.textContent = (form.dataset[key] || '').replace('{n}', count)
+  }
+  document.addEventListener('orbit-language', () => say(message, invalid))
+  const fields = [...form.querySelectorAll('.field')]
+  const inputs = field => [...field.querySelectorAll('input')]
+  function check(field) {
+    const list = inputs(field)
+    // A group of checkboxes needs one choice. Everything else uses native validation.
+    const ok = list[0].type === 'checkbox' ? list.some(i => i.checked) : list.every(i => i.checkValidity())
+    field.toggleAttribute('data-invalid', !ok)
+    if (list.length === 1) list[0].setAttribute('aria-invalid', !ok)
+    field.querySelector('.field__error').hidden = ok
+    return ok
+  }
+  for (const field of fields) field.addEventListener('input', ({target}) => {
+    // "None yet" and a CLI exclude each other.
+    if (target.type === 'checkbox' && target.checked) {
+      for (const other of inputs(field)) {
+        if ('only' in other.dataset !== 'only' in target.dataset) other.checked = false
+      }
     }
-    document.addEventListener('orbit-language', () => say(message, invalid))
-    const fields = [...form.elements].filter(el => el.matches('input, select, textarea') && !/^(hidden|submit|button|reset|image)$/.test(el.type));
-    const errOf = el => {
-      const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
-      let err = ids.map(id => document.getElementById(id)).find(e => e && e.classList.contains('field__error'));
-      if (!err) {
-        err = document.createElement('p');
-        err.className = 'field__error'; err.hidden = true;
-        err.id = `${el.id || el.name || 'field'}-err-${Math.random().toString(36).slice(2, 7)}`;
-        (el.closest('.field') || el.parentElement).append(err);
-        el.setAttribute('aria-describedby', [...ids, err.id].join(' '));
-      }
-      return err;
-    };
-    const check = el => {
-      const ok = el.checkValidity();
-      const err = errOf(el);
-      if (ok) { el.removeAttribute('aria-invalid'); err.hidden = true; return true; }
-      el.setAttribute('aria-invalid', 'true');
-      if (!err.textContent) err.textContent = el.dataset.error || el.validationMessage;
-      err.hidden = false;
-      return false;
-    };
-    fields.forEach(el => el.addEventListener(el.matches('select') ? 'change' : 'input', () => { if (el.getAttribute('aria-invalid') === 'true') check(el); }));
-    form.addEventListener('submit', async e => {
-      const bad = fields.filter(el => !check(el));
-      if (bad.length) {
-        e.preventDefault();
-        say('fix', bad.length);
-        bad[0].focus();
-        return;
-      }
-      say('');
-      const endpoint = (form.dataset.endpoint || '').trim();
-      if (!/^https?:\/\//.test(endpoint) && !endpoint.startsWith('/')) return;
-      e.preventDefault();
-      const button = form.querySelector('[type="submit"]');
-      const wait = setTimeout(() => say('sending'), 300);
-      if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
-      try {
-        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(String(res.status));
-        clearTimeout(wait); form.reset(); say('sent');
-      } catch {
-        clearTimeout(wait); say('failed');
-      } finally {
-        if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
-      }
-    });
-  });
+    if (field.hasAttribute('data-invalid')) check(field)
+  })
+  form.addEventListener('submit', async e => {
+    const bad = fields.filter(field => !check(field))
+    if (bad.length) {
+      e.preventDefault()
+      say('fix', bad.length)
+      inputs(bad[0])[0].focus()
+      return
+    }
+    say('')
+    const endpoint = form.dataset.endpoint.trim()
+    if (!/^https?:\/\//.test(endpoint) && !endpoint.startsWith('/')) return
+    e.preventDefault()
+    const button = form.querySelector('[type="submit"]')
+    const wait = setTimeout(() => say('sending'), 300)
+    button.disabled = true
+    button.setAttribute('aria-busy', 'true')
+    try {
+      const res = await fetch(endpoint, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}})
+      if (!res.ok) throw new Error(String(res.status))
+      clearTimeout(wait)
+      form.reset()
+      say('sent')
+    } catch {
+      clearTimeout(wait)
+      say('failed')
+    } finally {
+      button.disabled = false
+      button.removeAttribute('aria-busy')
+    }
+  })
 }
 forms()
 
