@@ -99,13 +99,18 @@ async function check() {
     assert.equal(await page.locator('html').getAttribute('lang'), 'vi')
     await page.goto(base)
     for (const suffix of ['-light', '']) {
-      for (const name of ['workspace', 'review', 'chat']) {
+      for (const name of ['workspace', 'review', 'chat', 'split']) {
         await page.click('[data-view=' + name + ']')
         const expected = 'assets/screens/' + name + suffix + '.png'
         assert.equal(await page.locator('.display .shot').getAttribute('href'), expected)
         assert.equal(await page.locator('.display img').getAttribute('src'), expected)
       }
       await page.evaluate(async suffix => {
+        for (const crop of document.querySelectorAll('.crop')) {
+          // A close-up fills its frame on every side.
+          const [frame, img] = [crop, crop.querySelector('img')].map(el => el.getBoundingClientRect())
+          if (img.left > frame.left + 1 || img.top > frame.top + 1 || img.right < frame.right - 1 || img.bottom < frame.bottom - 1) throw Error('Gap in ' + crop.href)
+        }
         for (const shot of document.querySelectorAll('.shot')) {
           const img = shot.querySelector('img')
           if (img.src.endsWith('-light.png') !== Boolean(suffix) || img.src !== shot.href) throw Error(img.src)
@@ -120,6 +125,12 @@ async function check() {
     await page.click('.display .shot')
     await page.waitForSelector('dialog[open]')
     await page.click('dialog img')
+    await page.keyboard.press('Escape')
+    assert.equal(await page.locator('.card').count(), 7)
+    assert.equal(await page.locator('.clis li').count(), 4)
+    // A close-up opens the full screenshot.
+    await page.click('.card .shot[href*=secrets]')
+    assert.equal(await page.locator('dialog img').getAttribute('src'), await page.locator('.card .shot[href*=secrets]').evaluate(el => el.href))
     await page.keyboard.press('Escape')
     for (const tour of await page.locator('.tour').all()) {
       for (const step of await tour.locator('.step button').all()) {
@@ -145,8 +156,8 @@ async function check() {
       return shot.top >= body.querySelector('p').getBoundingClientRect().bottom && shot.bottom <= body.getBoundingClientRect().bottom
     })))
     await page.click('#toggle')
-    await page.click('nav a[href="#demo"]')
-    assert.equal(await page.locator('nav').isVisible(), false)
+    await page.click('#menu a[href="#demo"]')
+    assert.equal(await page.locator('#menu').isVisible(), false)
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 800 })
       await page.reload()
@@ -185,7 +196,7 @@ async function check() {
     assert.equal(await page.locator('.beam').first().evaluate(el => el.getAnimations()[0].effect.getTiming().direction), 'reverse')
     // The latest choice must win even with unfinished image decodes.
     await page.evaluate(() => {
-      for (const name of ['workspace','chat','review','workspace']) document.querySelector('[data-view=' + name + ']').click()
+      for (const name of ['workspace','chat','split','review','workspace']) document.querySelector('[data-view=' + name + ']').click()
     })
     await page.waitForFunction(() => document.querySelector('.display img').src.includes('/workspace') &&
       !document.querySelector('.previous') && !document.querySelector('.switch').getAnimations({subtree:true}).length)
@@ -265,7 +276,7 @@ async function check() {
       }, {selector, name})
     }
     for (const suffix of ['-light', '']) {
-      for (const name of ['workspace','chat','review']) {
+      for (const name of ['split','workspace','chat','review']) {
         await page.click('[data-view=' + name + ']')
         await expectClip('.display .shot', name + suffix)
       }
@@ -277,12 +288,12 @@ async function check() {
         await expectClip('#' + name + ' .shot', (name === 'chat' ? 'tests' : name) + suffix)
         assert.equal(await page.locator('[inert] video').evaluateAll(list => list.every(v => v.paused)), true)
       }
-      // Feature screenshots are stills, so no clip may be requested for them.
-      await page.click('[aria-controls=feature-git]')
-      await page.locator('#feature-git .shot').evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}))
-      assert.equal(await page.locator('#features video').count(), 0)
-      await expectClip('#providers .shot', 'terminal' + suffix)
-      await expectClip('#privacy .shot', 'privacy' + suffix)
+      // Close-ups are stills, so no clip may be requested for them.
+      for (const selector of ['.card .shot', '#providers .shot', '#privacy .shot']) {
+        await page.locator(selector).first().evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}))
+        await page.waitForTimeout(120)
+      }
+      assert.equal(await page.locator('.crop video').count(), 0)
       await page.click('#theme')
     }
     // A wheel notch should produce a smaller, gradual movement, even after
@@ -317,7 +328,7 @@ async function check() {
     await page.mouse.wheel(0, 120)
     await page.waitForFunction(y => scrollY >= y + 115, start)
     assert.deepEqual(errors, [])
-    console.log('Passed VI/EN, section styling, metadata, previews, layout, theme, images, form validation, menu, chapters, ScrollTrigger, Motion Mini, FAQ, stars, motion controls and all 18 clips')
+    console.log('Passed VI/EN, section styling, metadata, previews, layout, theme, images, form validation, menu, chapters, ScrollTrigger, Motion Mini, FAQ, stars, motion controls and all 16 clips')
   } finally {
     await browser.close()
   }

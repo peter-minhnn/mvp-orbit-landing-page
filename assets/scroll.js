@@ -91,19 +91,17 @@ if (window.gsap && window.ScrollTrigger) {
     reveal('.display', '.display', {scale: desktop ? .98 : .99}, 'top 35%')
 
     for (const section of document.querySelectorAll('.block')) {
-      const copy = section.matches('.pair') ? section.firstElementChild : section
+      const copy = section.matches('.pair') ? section.firstElementChild : section.querySelector(':scope > .lead') ?? section
       const intro = copy.querySelectorAll(':scope > h2, :scope > p')
       reveal(copy, intro, {opacity: .7, y: lift, stagger: .05})
 
-      const panel = section.querySelector(':scope > .tour, :scope > video, :scope > .shot')
+      const panel = section.querySelector(':scope > .tour, :scope > .cards, :scope > video, :scope > .shot')
       if (panel) {
-        // The two CLI and privacy screenshots approach from opposite sides.
-        const side = section.id === 'privacy' ? -1 : 1
         const demo = panel.matches('video')
         reveal(panel, panel, {
           opacity: .72,
           y: lift,
-          x: desktop && panel.matches('.shot') ? side * 8 : 0,
+          x: desktop && section.matches('.pair') ? -8 : 0,
           scale: demo && desktop ? .975 : 1
         }, demo ? 'top 40%' : 'top 50%')
       } else {

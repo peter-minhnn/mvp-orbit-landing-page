@@ -1,6 +1,6 @@
 # MVP Orbit
 
-Website tĩnh tiếng Việt và tiếng Anh giới thiệu ứng dụng desktop MVP Orbit với hai kho Git độc lập. Trang chủ có ảnh giao diện theo từng bước, phần Tính năng, video 60 giây, thông tin về Codex, Claude Code, Antigravity CLI và Grok, đăng ký beta và hỏi đáp. Hai trang riêng trình bày quyền riêng tư và điều khoản thử nghiệm.
+Website tĩnh tiếng Việt và tiếng Anh giới thiệu ứng dụng desktop MVP Orbit với hai kho Git độc lập. Trang chủ có ảnh giao diện theo từng bước, lưới Tính năng, video 60 giây, thông tin về Codex, Claude Code, Antigravity CLI và Grok, đăng ký beta và hỏi đáp. Hai trang riêng trình bày quyền riêng tư và điều khoản thử nghiệm.
 
 ## Xem và kiểm tra
 
@@ -50,7 +50,7 @@ node tools/theme.cjs ../mvptech-coding-agents
 - Các hiệu ứng chuyển phần dùng `scrub: true` để bám sát vị trí trang. ResizeObserver cập nhật mốc cuộn sau khi nội dung đổi chiều cao.
 - `assets/site.js` dùng Motion Mini 15.0.3 cho nền tab, mốc video, chú thích và ảnh phóng to. Chỉ trang chủ tải các thư viện trong `assets/vendor/`. Hai tệp GSAP lấy từ `gsap/dist`. Bản Motion Mini chỉ đóng gói hàm `animate` từ `motion/mini` dưới tên `OrbitMotion` (esbuild, IIFE). Giữ các ghi chú giấy phép và `motion-LICENSE.txt` khi cập nhật.
 
-Khi chọn Workspace, hai đường dẫn nối orbit-api và orbit-web với workspace. Chat gửi yêu cầu tới hai repo. Git diff tập hợp các tệp đã sửa. Tia sáng lặp theo chiều mũi tên khi phần này nằm trong khung nhìn. Nút cạnh Git diff bật hoặc tắt hiệu ứng cuộn, tương tác Motion Mini, tia sáng và các đoạn minh họa. Có thể đổi tab Workspace, Chat và Git diff bằng chuột hoặc phím ← và → khi đang ở trong nhóm nút.
+Trang mở bằng tab Hai Chat. Hai Chat và Chat gửi việc tới hai repo. Khi chọn Workspace, hai đường dẫn nối orbit-api và orbit-web với workspace. Git diff tập hợp các tệp đã sửa. Tia sáng lặp theo chiều mũi tên khi phần này nằm trong khung nhìn. Nút cuối nhóm tab bật hoặc tắt hiệu ứng cuộn, tương tác Motion Mini, tia sáng và các đoạn minh họa. Có thể đổi tab bằng chuột hoặc phím ← và → khi đang ở trong nhóm nút.
 
 Chỉnh thời gian chuyển ảnh và thu mở nội dung ở `--panel-time` (420 ms), nhịp chuyển ở `--panel-ease` và chu kỳ của tia sáng ở `--flow-time` (2100 ms) trong `assets/theme.css`. Chỉnh tên kho và đường nối trong `.flow` ở trang chủ, mô tả từng tab ở `views` trong `assets/site.js`.
 
@@ -60,9 +60,10 @@ Nút GitHub trên ba trang đọc số sao từ GitHub API theo liên kết `.gi
 
 ## Ảnh và video
 
-- `assets/clips/` có 9 cặp MP4 không âm thanh, 24 fps. Tên clip tương ứng tên ảnh, riêng bước kiểm thử dùng `tests` qua thuộc tính `data-clip`. Ảnh có thuộc tính `data-still` không có clip. Chỉ những phần đang hiển thị mới phát. Ảnh PNG vẫn dùng khi phóng to, khi bật giảm chuyển động, tiết kiệm dữ liệu hoặc trình duyệt chặn tự phát.
+- `assets/clips/` có 8 cặp MP4 không âm thanh, 24 fps. Tên clip tương ứng tên ảnh, riêng bước kiểm thử dùng `tests` qua thuộc tính `data-clip`. Ảnh có thuộc tính `data-still` không có clip. Chỉ những phần đang hiển thị mới phát. Ảnh PNG vẫn dùng khi phóng to, khi bật giảm chuyển động, tiết kiệm dữ liệu hoặc trình duyệt chặn tự phát.
+- Ảnh cận cảnh dùng lớp `.crop` trên ảnh đầy đủ, nên khi bấm vào vẫn mở toàn màn hình. Trong `style`, `--zoom` là độ phóng, `--x` và `--y` là góc trên bên trái của vùng cắt theo phần trăm ảnh, `--shape` là tỷ lệ khung.
 
-- `assets/screens/` có 14 cặp ảnh chụp giao diện MVP Orbit với dữ liệu mẫu. Sáu cặp `split`, `editor`, `git`, `database`, `http` và `browser` dùng cho phần Tính năng, chụp từ app `946e2b0`. App vẽ trang web bằng khung nhìn riêng của hệ điều hành, nên ảnh `browser` đặt một trang mẫu vào đúng vị trí đó. Tệp `*.png` dùng cho Dark, `*-light.png` dùng cho Light. Ảnh Terminal và Privacy lấy từ bộ kiểm tra giao diện của ứng dụng.
+- `assets/screens/` có 16 cặp ảnh chụp giao diện MVP Orbit với dữ liệu mẫu, chụp từ app `a28b5a5`. App vẽ trang web bằng khung nhìn riêng của hệ điều hành, nên ảnh `browser` đặt một trang mẫu vào đúng vị trí đó. Tệp `*.png` dùng cho Dark, `*-light.png` dùng cho Light.
 - `tools/previews.cjs` dùng bảng màu chung, logo và ảnh app để xuất ba ảnh chia sẻ JPEG 1200 × 630 cùng bìa Full HD của video. Chạy `node tools/previews.cjs` sau khi đổi theme hoặc ảnh nguồn.
 - `tools/stage.html` dựng phần mở đầu, bố cục, phụ đề, thanh thời gian và phần kết của video. Video MP4 1920 × 1080, 30 fps, nhạc nền stereo, chú thích tiếng Việt. `tools/score.py` tạo nhạc và âm thanh tương tác gốc, cần Python 3 với NumPy. Nên bật hỗ trợ HTTP byte ranges trên host để chuyển mốc mà không cần tải cả tệp.
 - Phần điều khiển app và dữ liệu mẫu nằm ở `tools/demo-video/` trên máy dựng. Thư mục này nằm trong `.gitignore` vì chứa tên lệnh nội bộ. Giao diện dùng mã frontend trong thư mục làm việc của app, với backend giả lập. Video không ghi lại một phiên agent trực tiếp.
@@ -72,17 +73,18 @@ Máy dựng cần repo app có sẵn phụ thuộc frontend, bộ kiểm tra gia
 ```sh
 zsh tools/demo-video/orbit.sh ../mvptech-coding-agents screens
 node tools/demo-video/features.mjs shots/orbit/features
+CLIP=1 node tools/demo-video/features.mjs shots/orbit/features split
 zsh tools/demo-video/orbit.sh ../mvptech-coding-agents video
 node tools/demo-video/clips.mjs dark
 node tools/demo-video/clips.mjs light
 node tools/demo-video/audit-clips.cjs ../mvptech-coding-agents
 ```
 
-Ba lệnh cuối ghi các đoạn minh họa vào `assets/clips/` từ bản mẫu cục bộ. Lệnh `features.mjs` dùng bản dựng frontend của lệnh `screens` ngay trước đó. Kiểm tra ảnh trong `shots/orbit/screens/`, `shots/orbit/features/` và video `shots/orbit/final.mp4` trước khi thay bản công khai tương ứng trong `assets/screens/` và `assets/client/orbit-demo-60s.mp4`. Sau đó dựng lại ảnh chia sẻ, kiểm tra và đóng gói.
+Lệnh có `CLIP=1` quay clip Hai Chat, chép kết quả vào `assets/clips/`. Ba lệnh cuối ghi các đoạn minh họa vào `assets/clips/` từ bản mẫu cục bộ. Lệnh `features.mjs` dùng bản dựng frontend của lệnh `screens` ngay trước đó. Kiểm tra ảnh trong `shots/orbit/screens/`, `shots/orbit/features/` và video `shots/orbit/final.mp4` trước khi thay bản công khai tương ứng trong `assets/screens/` và `assets/client/orbit-demo-60s.mp4`. Sau đó dựng lại ảnh chia sẻ, kiểm tra và đóng gói.
 
 ## Nội dung phần Tính năng
 
-Trước khi thêm hoặc đổi mô tả, đối chiếu `docs/HANDOFF.md` và `docs/PROGRESS.md` ở repo desktop. Ngày 23/12/2026, SSH/SFTP, Google Drive và S3 chưa được thử với máy chủ thật nên trang ghi là đang hoàn thiện. Cửa sổ đăng nhập và tải tệp trong Orbit browser chỉ có trên macOS. Video 60 giây và ảnh Terminal, Privacy vẫn là bản ngày 20/12.
+Trước khi thêm hoặc đổi mô tả, đối chiếu `docs/HANDOFF.md` và `docs/PROGRESS.md` ở repo desktop. Ngày 23/12/2026, SSH/SFTP, Google Drive và S3 chưa được thử với máy chủ thật nên trang ghi là đang hoàn thiện. Cửa sổ đăng nhập và tải tệp trong Orbit browser chỉ có trên macOS. Secrets và truy vấn database của agent chưa được thử với agent thật, Touch ID hay Windows Hello, nên trang ghi nhãn Đang thử nghiệm. Video 60 giây vẫn là bản ngày 20/12.
 
 ## Số liệu trong video
 

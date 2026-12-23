@@ -57,6 +57,7 @@
     <nav id="menu" aria-label="Điều hướng chính" data-label="navigation">
       <a href="./#workspace">Workspace</a>
       <a href="./#workflow" data-i18n="workflow">Quy trình</a>
+      <a href="./#features" data-i18n="featuresNav">Tính năng</a>
       <a href="./#demo">Demo</a>
       <a href="./#providers">CLI</a>
       <a href="./#privacy" data-i18n="privacy">Quyền riêng tư</a>
@@ -93,7 +94,8 @@
       <div>
         <h2 data-i18n="access">2. Quyền của từng agent và cơ sở dữ liệu</h2>
         <p data-i18n="auto">Auto-approve bật mặc định và ghi lại các thao tác tự duyệt. Công cụ đọc có thể mở cả tệp chứa thông tin xác thực trong thư mục của tác vụ. Với Auto-approve, ứng dụng vẫn hỏi trước khi commit, push, triển khai hoặc xóa dữ liệu quan trọng.</p>
-        <p data-i18n="full">Full access mặc định tắt. Nếu bạn bật cho một agent, Orbit tự duyệt cả yêu cầu commit và push của agent đó. Orbit vẫn hỏi trước mỗi lần ghi tệp ra ngoài các thư mục được phép. Grok dùng thiết lập phê duyệt riêng. Kết nối và mật khẩu trong Database view chỉ dành cho bạn, không bao giờ cấp cho agent hay terminal.</p>
+        <p data-i18n="full">Full access mặc định tắt. Nếu bạn bật cho một agent, Orbit tự duyệt cả yêu cầu commit và push của agent đó. Orbit vẫn hỏi trước mỗi lần ghi tệp ra ngoài các thư mục được phép. Grok dùng thiết lập phê duyệt riêng. Kết nối và mật khẩu trong Database view chỉ dành cho bạn, không bao giờ cấp cho agent hay terminal. Secrets có quy tắc riêng dưới đây.</p>
+        <p data-i18n="secretsAccess">Secrets đang thử nghiệm. Agent chỉ dùng được bộ khóa database mà bạn cho phép. Quyền này bật sẵn cho bộ khóa Dev và Staging mới tạo, tắt với Production và bộ khóa nhập từ tệp chia sẻ. Orbit tự kết nối và không đưa giá trị của khóa cho agent. SELECT chạy ngay. Các lệnh SQL khác chờ bạn duyệt trên thẻ của Orbit, kể cả khi bật Auto-approve hoặc Full access. Kết quả truy vấn được gửi tới nhà cung cấp của agent và không được che, nên hãy tránh dùng với dữ liệu cá nhân thật.</p>
         <p data-i18n="browserAccess">Trong một tác vụ, agent có thể mở và thao tác trên trang web trong Orbit browser mà không hỏi từng bước. Bạn tự nhập mật khẩu và thông tin thanh toán. Dữ liệu duyệt web của agent tách riêng với của bạn. Nội dung trang web vẫn có thể chứa chỉ dẫn tác động đến agent.</p>
       </div>
 
@@ -115,12 +117,33 @@
       <p><a class="link" href="./" data-i18n="back">Quay lại trang giới thiệu MVP Orbit</a></p>
     </article>
 </main>
-<footer class="wrap" id="contact">
-  <a class="brand" href="./"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
-  <a href="privacy.html" aria-current="page" data-i18n="privacy">Quyền riêng tư</a>
-  <a href="terms.html" data-i18n="terms">Điều khoản</a>
-  <a href="https://github.com/peter-minhnn/mvp-orbit-landing-page">GitHub</a>
-  <a href="#top" data-i18n="top">Lên đầu trang ↑</a>
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
+      <p data-i18n="tagline">Workspace desktop cho nhiều kho Git và coding agent.</p>
+    </div>
+    <nav aria-labelledby="foot-product">
+      <h2 id="foot-product" data-i18n="footProduct">Sản phẩm</h2>
+      <a href="./#workflow" data-i18n="workflow">Quy trình</a>
+      <a href="./#features" data-i18n="featuresNav">Tính năng</a>
+      <a href="./#demo">Demo</a>
+      <a href="./#providers">CLI</a>
+    </nav>
+    <nav aria-labelledby="foot-docs">
+      <h2 id="foot-docs" data-i18n="footDocs">Thông tin</h2>
+      <a href="privacy.html" aria-current="page" data-i18n="privacy">Quyền riêng tư</a>
+      <a href="terms.html" data-i18n="terms">Điều khoản</a>
+      <a href="./#faq" data-i18n="faq">Hỏi đáp</a>
+    </nav>
+    <nav aria-labelledby="foot-contact">
+      <h2 id="foot-contact" data-i18n="footContact">Liên hệ</h2>
+      <a href="./#beta" data-i18n="signup">Đăng ký dùng thử beta</a>
+      <a href="https://github.com/peter-minhnn/mvp-orbit-landing-page">GitHub</a>
+      <a href="mailto:nnminh742@gmail.com">Email</a>
+      <a href="#top" data-i18n="top">Lên đầu trang ↑</a>
+    </nav>
+  </div>
 </footer>
 </body>
 </html>

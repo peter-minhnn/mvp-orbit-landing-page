@@ -138,7 +138,7 @@ for (const item of document.querySelectorAll('details')) {
   reduce.addEventListener('change', () => animation?.finish())
 }
 
-// Chat sends one task out. Workspace and Git diff bring both repos together.
+// Chats send work out. Workspace and Git diff bring both repos together.
 const flow = document.querySelector('.flow')
 const motionButton = document.querySelector('#motion')
 const inView = new Set()
@@ -154,7 +154,7 @@ function traceRepos(view) {
       {opacity: 1, offset: .18},
       {opacity: 1, offset: .82},
       {strokeDashoffset: '-1', opacity: 0}
-    ], {duration, iterations: Infinity, easing: 'ease-in-out', direction: view === 'chat' ? 'reverse' : 'normal'})
+    ], {duration, iterations: Infinity, easing: 'ease-in-out', direction: ['split', 'chat'].includes(view) ? 'reverse' : 'normal'})
   }
   syncMotion()
 }
@@ -257,11 +257,13 @@ for (const group of document.querySelectorAll('.switch, .chapters')) {
 
 const views = {
   vi: {
+    split: ['Codex và Claude Code trong hai Chat cạnh nhau', 'Codex sửa API trong khi Claude Code cập nhật trang web.', 'Codex', 'Claude Code'],
     workspace: ['Hai repo trong workspace demo-shop', 'Hai kho trong một workspace, mỗi kho giữ nguyên lịch sử Git.', 'Kho API', 'Kho web'],
     chat: ['Chat với Codex trong MVP Orbit', 'Gửi một yêu cầu để Codex sửa cả API và web.', 'Trả về locale', 'Hiển thị locale'],
     review: ['Diff của hai repo trong MVP Orbit', 'Xem lại bốn tệp thay đổi theo từng kho trước khi commit.', '2 tệp đã sửa', '2 tệp đã sửa']
   },
   en: {
+    split: ['Codex and Claude Code in two Chats side by side', 'Codex edits the API while Claude Code updates the web page.', 'Codex', 'Claude Code'],
     workspace: ['Two repos in the demo-shop workspace', 'Two repos in one workspace, each with its own Git history.', 'API repo', 'Web repo'],
     chat: ['Chat with Codex in MVP Orbit', 'Ask Codex to update the API and web repos in one request.', 'Return locale', 'Show locale'],
     review: ['Diffs for both repos in MVP Orbit', 'Review four changed files by repo before committing.', '2 files edited', '2 files edited']
@@ -521,6 +523,6 @@ document.addEventListener('orbit-language', () => {
   theme.setAttribute('aria-label', localized('Dùng giao diện sáng', 'Use light theme'))
   if (video) video.querySelector('track').track.mode = localized('disabled', 'showing')
   if (flow) describeView(flow.dataset.stage)
-  for (const shot of document.querySelectorAll('.step .shot, .pair .shot')) labelShot(shot)
+  for (const shot of document.querySelectorAll('.block .shot')) labelShot(shot)
 })
 setupLanguage()

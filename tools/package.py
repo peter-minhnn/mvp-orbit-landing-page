@@ -15,9 +15,10 @@ files = [
     "assets/client/orbit-demo-poster.jpg", "assets/client/orbit-demo-60s.mp4",
     "assets/client/orbit-demo-en.vtt",
 ]
-screens = ["workspace", "chat", "review", "context", "approval", "resume", "terminal", "privacy"]
-features = ["split", "editor", "git", "database", "http", "browser"]
-files.extend(f"assets/screens/{name}{suffix}.png" for name in screens + features for suffix in ("", "-light"))
+files.extend(f"assets/icons/{name}.svg" for name in ("codex", "claude", "gemini", "grok"))
+screens = ["split", "workspace", "chat", "review", "context", "approval", "resume"]
+stills = ["editor", "git", "http", "browser", "secrets", "database", "sql-approval", "terminal", "privacy"]
+files.extend(f"assets/screens/{name}{suffix}.png" for name in screens + stills for suffix in ("", "-light"))
 
 files.extend(f"assets/clips/{name}{suffix}.mp4" for name in screens + ["tests"] for suffix in ("", "-light"))
 

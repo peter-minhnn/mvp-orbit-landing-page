@@ -1,5 +1,6 @@
 * { box-sizing: border-box }
 html {
+  --band: color-mix(in srgb, var(--color-bg-app), var(--color-bg-panel));
   background: var(--color-bg-app);
   color: var(--color-text-primary);
   font: 450 16px/1.65 var(--font-ui);
@@ -8,6 +9,7 @@ html {
   scroll-padding-top: 86px;
   scroll-behavior: smooth;
 }
+[data-theme=light] { --band: color-mix(in srgb, var(--color-bg-app), var(--color-border) 30%) }
 body, h1, h2, h3, p { margin: 0 }
 a { text-decoration: none; color: inherit }
 button, input { border: 0; font: inherit; background: none; color: inherit }
@@ -26,7 +28,7 @@ header {
   backdrop-filter: blur(16px);
   z-index: 5;
 }
-.bar, nav, .brand, footer, .btn, .actions, .switch, .chapters {
+.bar, #menu, .brand, .btn, .actions, .switch, .chapters {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -35,8 +37,8 @@ header {
 .bar { min-height: 68px }
 .brand { font-weight: 650; font-size: 20px; letter-spacing: -.023em; gap: 8px; white-space: nowrap }
 .brand img { width: 34px; border-radius: 8px }
-nav, footer { font-size: 14px; color: var(--color-text-secondary); gap: clamp(16px, 2.1vw, 32px) }
-nav { margin: auto; font-weight: 500; white-space: nowrap }
+nav, footer { font-size: 14px; color: var(--color-text-secondary) }
+#menu { gap: clamp(16px, 2.1vw, 32px); margin: auto; font-weight: 500; white-space: nowrap }
 nav [aria-current=location] { color: var(--color-nav-label) }
 .language {
   display: flex;
@@ -167,13 +169,13 @@ code { font: .9em var(--font-mono); color: var(--color-nav-label) }
 }
 .wire::before { left: 0; top: 2px; transform: translate(-50%,-50%) }
 .wire::after { right: 0; bottom: 2px; transform: translate(50%,50%) }
-.flow:not([data-stage=chat]) .wire::after, .flow[data-stage=chat] .wire::before {
+.flow:not([data-stage=split], [data-stage=chat]) .wire::after, .flow:is([data-stage=split], [data-stage=chat]) .wire::before {
   border-radius: 0;
   border-width: 2px 2px 0 0;
   background: transparent;
 }
-.flow:not([data-stage=chat]) .wire::after { transform: translate(50%,50%) rotate(45deg) }
-.flow[data-stage=chat] .wire::before { transform: translate(-50%,-50%) rotate(225deg) }
+.flow:not([data-stage=split], [data-stage=chat]) .wire::after { transform: translate(50%,50%) rotate(45deg) }
+.flow:is([data-stage=split], [data-stage=chat]) .wire::before { transform: translate(-50%,-50%) rotate(225deg) }
 .wire .beam { stroke-dasharray: .23 1.3; stroke-width: 3px; filter: drop-shadow(0 0 4px currentColor); opacity: 0 }
 .switch { gap: 4px; width: fit-content; padding: 4px; background: var(--color-bg-panel); border-radius: 9px }
 .switch button, .chapters button {
@@ -218,21 +220,78 @@ code { font: .9em var(--font-mono); color: var(--color-nav-label) }
 }
 @keyframes dissolve { to { opacity: 0 } }
 .display {
-  box-shadow: 0 24px 64px #0003;
-  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 32px 80px -20px #0006;
+  border-radius: 14px;
+  background: var(--color-bg-panel);
 }
+.display .shot { border-radius: 0; box-shadow: none }
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  position: relative;
+  border-bottom: 1px solid var(--color-border);
+}
+.titlebar i { width: 11px; height: 11px; border-radius: 50%; background: var(--color-border-strong) }
+.titlebar span { position: absolute; inset: 0; line-height: 33px; font-size: 13px; color: var(--color-text-secondary) }
 .shot, #demo video {
   display: block;
   overflow: hidden;
   background: var(--color-bg-panel);
   border-radius: 12px;
-  box-shadow: 0 14px 40px -12px #0003;
+  box-shadow: 0 0 0 1px var(--color-border), 0 14px 40px -12px #0003;
 }
 .shot { cursor: zoom-in }
+/* A close-up of the full screenshot. --x and --y are its top left corner. */
+.crop { aspect-ratio: var(--shape, 16 / 10) }
+.crop img { width: calc(100% * var(--zoom)); max-width: none; translate: calc(-1 * var(--x)) calc(-1 * var(--y)) }
 #statement { font-size: 15px; margin: 14px auto 22px; text-wrap: balance }
 .measurement { margin: 22px auto 0; max-width: 840px }
 .measurement summary { font-size: 16px; color: var(--color-nav-label) }
-.block { padding-block: clamp(54px, 5.5vw, 88px) }
+.block { padding-block: clamp(48px, 4.8vw, 76px) }
+.band {
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
+.lead { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: end }
+.lead p { margin: 0 }
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 44px }
+.card, .clis li {
+  grid-column: span 2;
+  overflow: hidden;
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  transition: border-color .22s;
+}
+.card:hover { border-color: var(--color-border-strong) }
+.card.half { grid-column: span 3 }
+.card.half .shot { --shape: 16 / 9 }
+.card .shot { border-radius: 0; box-shadow: 0 1px var(--color-border); background: var(--color-bg-app) }
+.card h3, .card p { margin-inline: 22px }
+.card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 22px; font-size: 19px; letter-spacing: -.02em }
+.card p { margin-block: 8px 24px; font-size: 15px }
+.tag {
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--color-git-modified);
+  background: color-mix(in srgb, var(--color-git-modified) 13%, transparent);
+}
+.clis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 40px 0 20px; padding: 0; list-style: none }
+.clis li { grid-column: auto; padding: 20px }
+.clis img { width: 28px; height: 28px; object-fit: contain }
+:root:not([data-theme=light]) .ink { filter: invert(1) }
+.clis h3 { margin-top: 16px; font-size: 17px; letter-spacing: -.016em }
+.clis p { margin-top: 4px; font-size: 14px; line-height: 1.55 }
 .pair, .tour { display: grid; gap: 7%; grid-template-columns: 39% 54%; align-items: center }
 .pair p:last-of-type { margin-bottom: 22px }
 #privacy { grid-template-columns: 54% 39% }
@@ -285,9 +344,7 @@ details { overflow-anchor: none }
 .step p, details p { font-size: 16px }
 .step p, details > p { margin-bottom: 24px }
 .step .shot { position: absolute; width: 62%; right: 0; top: 50%; translate: 0 -50% }
-.tour.mirror { justify-content: end }
-.mirror .step .shot { right: auto; left: 0 }
-.more { font-size: 15px; max-width: 740px; margin-top: 32px }
+.more { font-size: 15px; max-width: 740px; margin-top: 28px }
 .step > div { display: grid; grid-template-rows: 1fr }
 .step > div[inert] { grid-template-rows: 0fr }
 .step-body { min-height: 0; overflow: hidden }
@@ -304,7 +361,13 @@ details { overflow-anchor: none }
 dl { margin: 32px 0 }
 dt { font-weight: 550; margin-top: 16px }
 dd { margin: 2px 0 0 }
-.form { background: var(--color-bg-panel); padding: clamp(20px,3vw,40px); border-radius: 12px }
+.invite {
+  padding: clamp(22px, 4.4vw, 60px);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: radial-gradient(90% 90% at 0 0, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent) var(--color-bg-panel);
+}
+.form { background: var(--color-bg-app); padding: clamp(20px,2.6vw,34px); border-radius: 12px }
 .field { margin-bottom: 20px }
 label, .form p { font-size: 15px }
 input {
@@ -313,15 +376,19 @@ input {
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius);
   margin-top: 6px;
-  background: var(--color-bg-app);
+  background: var(--color-bg-panel);
 }
 input[aria-invalid=true] { border-color: var(--color-danger) }
 .field__error, .form__status { margin-top: 5px; color: var(--color-danger) }
 .form__note { overflow-wrap: anywhere }
 .form__note a { color: var(--color-nav-label) }
-#beta, #faq { align-items: start }
-footer { padding-block: 40px; flex-wrap: wrap }
-footer .brand { margin-right: auto }
+.invite, #faq { align-items: start }
+footer { padding-block: 56px; background: var(--band) }
+footer .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px }
+footer .brand { justify-content: start; width: fit-content }
+footer p { max-width: 270px; margin-top: 12px; font-size: 14px }
+footer h2 { margin-bottom: 8px; font-size: 14px; letter-spacing: 0; color: var(--color-text-primary) }
+footer nav a { display: block; width: fit-content; padding-block: 4px }
 .legal-body { width: min(90%, 760px); margin: 76px auto }
 .legal-body h1 { font-size: clamp(38px,5vw,60px) }
 .legal-body h2 { margin-top: 48px; font-size: 26px; line-height: 1.3 }
@@ -337,9 +404,13 @@ html:has(dialog[open]) { overflow: hidden }
 @media (max-width: 1100px) {
   #toggle { display: grid }
   .github { margin-left: auto }
-  nav { display: none; position: absolute; inset: 100% 0 auto; padding: 20px 5%; background: var(--color-bg-panel) }
-  nav.open { display: grid; justify-content: stretch; gap: 0 }
-  nav a { padding-block: 10px; font-size: 16px }
+  #menu { display: none; position: absolute; inset: 100% 0 auto; padding: 20px 5%; background: var(--color-bg-panel) }
+  #menu.open { display: grid; justify-content: stretch; gap: 0 }
+  #menu a { padding-block: 10px; font-size: 16px }
+  .card { grid-column: span 3 }
+  .card:nth-child(5) { grid-column: span 6 }
+  .card:nth-child(5) .shot { --shape: 5 / 2; --zoom: 1.5 !important }
+  .clis { grid-template-columns: 1fr 1fr }
   .tour { grid-template-columns: 38% }
   .step .shot { width: 58% }
   .step button { font-size: 17px }
@@ -366,7 +437,12 @@ html:has(dialog[open]) { overflow: hidden }
   .hero { padding-block: 42px }
   .hero h1 { width: 92%; margin-inline: auto; line-height: 1.2 }
   .hero > p { font-size: 17px }
-  .pair, #privacy, .tour { display: flex; flex-direction: column; align-items: stretch; gap: 24px }
+  .pair, #privacy, .tour, .lead { display: flex; flex-direction: column; align-items: stretch; gap: 24px }
+  .lead { gap: 14px }
+  .cards { grid-template-columns: 1fr; gap: 16px; margin-top: 28px }
+  .cards .card { grid-column: auto }
+  .card:nth-child(5) .shot { --shape: 16 / 10; --zoom: 2.35 !important }
+  #providers .shot { --shape: 16 / 11 !important; --zoom: 2 !important; --x: 22.8% !important; --y: 9.6% !important }
   .tour { gap: 0; margin-top: 26px }
   .step .shot { width: 100%; position: relative; top: 0; translate: none; margin-bottom: 24px }
   .step button { padding: 20px 0 }
@@ -378,14 +454,20 @@ html:has(dialog[open]) { overflow: hidden }
   #demo > h2, #demo > p { text-align: left; text-wrap: pretty }
   .legal-body { margin-block: 48px }
   p { font-size: 16px }
-  footer { justify-content: start }
-  footer .brand { width: 100%; justify-content: start }
+  footer { padding-block: 40px }
+  footer .wrap { grid-template-columns: 1fr 1fr }
+  footer .wrap > div { grid-column: 1 / -1 }
 }
 @media (max-width: 500px) {
   .actions { flex-direction: column; gap: 9px }
   .actions .btn { width: min(90%, 290px); padding-inline: 14px }
   h1 { font-size: clamp(38px, 11vw, 48px) }
-  .switch button { padding: 5px 9px }
+  .switch button { padding: 5px 8px }
+  .titlebar { height: 26px }
+  .titlebar i { width: 8px; height: 8px }
+  .titlebar span { line-height: 25px; font-size: 12px }
+  .clis { gap: 12px }
+  .clis li { padding: 16px }
   html:lang(en) .hero h1 { font-size: clamp(35px, 10.6vw, 48px) }
   .github { min-width: 28px }
   .github span, .github svg { display: none }
@@ -400,6 +482,9 @@ html:has(dialog[open]) { overflow: hidden }
   .bar .btn { text-transform: capitalize }
 }
 @media (max-width: 365px) {
+  .switch { gap: 2px }
+  .switch button { padding-inline: 6px; font-size: 13px }
+  .clis { grid-template-columns: 1fr }
   .bar .brand img { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
