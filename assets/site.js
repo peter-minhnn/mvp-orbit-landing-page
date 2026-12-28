@@ -8,7 +8,9 @@ function screenPath(view) {
 }
 function syncTheme() {
   document.querySelector('.display .previous')?.remove()
-  theme.setAttribute('aria-pressed', root.dataset.theme === 'light')
+  const isLight = root.dataset.theme === 'light'
+  theme.setAttribute('aria-pressed', isLight)
+  theme.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme')
   for (const shot of document.querySelectorAll('.shot')) {
     const img = shot.querySelector('img')
     const view = img.getAttribute('src').split('/').pop().replace(/(-light)?\.png.*$/, '')
@@ -16,7 +18,7 @@ function syncTheme() {
     if (src !== img.getAttribute('src')) shot.href = img.src = src
   }
   const movie = document.querySelector('#demo video')
-  if (movie) movie.poster = 'assets/client/orbit-demo-poster' + (root.dataset.theme === 'light' ? '-light' : '') + '.jpg' + version
+  if (movie) movie.poster = 'assets/client/orbit-demo-poster' + (isLight ? '-light' : '') + '.jpg' + version
   document.querySelector('meta[name="theme-color"]').content =
     getComputedStyle(root).getPropertyValue('--color-bg-app').trim()
 }
@@ -69,15 +71,14 @@ async function showStars(link) {
   let count
   const render = () => {
     if (count == null) {
-      link.setAttribute('aria-label', localized('GitHub của trang giới thiệu MVP Orbit', 'MVP Orbit landing page on GitHub'))
+      link.setAttribute('aria-label', 'MVP Orbit landing page on GitHub')
       return
     }
     link.querySelector('span').textContent = count < 1000 ? count :
       new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count)
-    link.title = 'mvp-orbit-landing-page · ' + count.toLocaleString(root.lang) + localized(' sao trên GitHub', count === 1 ? ' GitHub star' : ' GitHub stars')
+    link.title = 'mvp-orbit-landing-page · ' + count.toLocaleString('en') + (count === 1 ? ' GitHub star' : ' GitHub stars')
     link.setAttribute('aria-label', link.title)
   }
-  document.addEventListener('orbit-language', render)
   try {
     const saved = JSON.parse(localStorage.getItem(key))
     if (Number.isSafeInteger(saved?.count) && saved.count >= 0) {
@@ -254,26 +255,18 @@ for (const group of document.querySelectorAll('.switch')) {
 }
 
 const views = {
-  vi: {
-    split: ['Codex và Claude Code trong hai Chat cạnh nhau', 'Codex sửa API trong khi Claude Code cập nhật trang web.', 'Codex', 'Claude Code'],
-    workspace: ['Hai repo trong workspace demo-shop', 'Hai kho trong một workspace, mỗi kho giữ nguyên lịch sử Git.', 'Kho API', 'Kho web'],
-    chat: ['Chat với Codex trong MVP Orbit', 'Gửi một yêu cầu để Codex sửa cả API và web.', 'Trả về locale', 'Hiển thị locale'],
-    review: ['Diff của hai repo trong MVP Orbit', 'Xem lại bốn tệp thay đổi theo từng kho trước khi commit.', '2 tệp đã sửa', '2 tệp đã sửa']
-  },
-  en: {
-    split: ['Codex and Claude Code in two Chats side by side', 'Codex edits the API while Claude Code updates the web page.', 'Codex', 'Claude Code'],
-    workspace: ['Two repos in the demo-shop workspace', 'Two repos in one workspace, each with its own Git history.', 'API repo', 'Web repo'],
-    chat: ['Chat with Codex in MVP Orbit', 'Ask Codex to update the API and web repos in one request.', 'Return locale', 'Show locale'],
-    review: ['Diffs for both repos in MVP Orbit', 'Review four changed files by repo before committing.', '2 files edited', '2 files edited']
-  }
+  split: ['Codex and Claude Code in two Chats side by side', 'Codex edits the API while Claude Code updates the web page.', 'Codex', 'Claude Code'],
+  workspace: ['Two repos in the demo-shop workspace', 'Two repos in one workspace, each with its own Git history.', 'API repo', 'Web repo'],
+  chat: ['Chat with Codex in MVP Orbit', 'Ask Codex to update the API and web repos in one request.', 'Return locale', 'Show locale'],
+  review: ['Diffs for both repos in MVP Orbit', 'Review four changed files by repo before committing.', '2 files edited', '2 files edited']
 }
 const buttons = [...document.querySelectorAll('[data-view]')]
 const display = document.querySelector('.display .shot')
 function labelShot(shot) {
-  shot.setAttribute('aria-label', localized('Phóng to ảnh. ', 'Enlarge screenshot. ') + shot.querySelector('img').alt)
+  shot.setAttribute('aria-label', 'Enlarge screenshot. ' + shot.querySelector('img').alt)
 }
 function describeView(view) {
-  const [alt, caption, api, web] = views[root.lang][view]
+  const [alt, caption, api, web] = views[view]
   flow.querySelector('.api span').textContent = api
   flow.querySelector('.web span').textContent = web
   document.querySelector('#statement').textContent = caption
@@ -379,6 +372,9 @@ if (dialog?.showModal) {
   }
 }
 
+const PAUSE_PATH = 'M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z'
+const PLAY_PATH = 'M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z'
+
 if (flow) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -389,16 +385,12 @@ if (flow) {
   })
   for (const target of document.querySelectorAll('.flow, .shot')) observer.observe(target)
   traceRepos(flow.dataset.stage)
-  function labelMotion() {
-    motionButton.title = paused ? localized('Tiếp tục chuyển động', 'Resume motion') : localized('Tạm dừng chuyển động', 'Pause motion')
-    motionButton.setAttribute('aria-label', motionButton.title)
-  }
-  document.addEventListener('orbit-language', labelMotion)
   motionButton.onclick = () => {
     paused = !paused
     if (paused) finishInteractions()
-    labelMotion()
-    motionButton.querySelector('path').setAttribute('d', paused ? 'M6 4l9 6-9 6Z' : 'M7 5v10m6-10v10')
+    motionButton.title = paused ? 'Resume motion' : 'Pause motion'
+    motionButton.setAttribute('aria-label', motionButton.title)
+    motionButton.querySelector('path').setAttribute('d', paused ? PLAY_PATH : PAUSE_PATH)
     syncMotion()
   }
   reduce.addEventListener('change', () => {
@@ -474,14 +466,9 @@ function forms() {
   if (!form) return
   form.noValidate = true
   const status = form.querySelector('[data-form-status]')
-  let message = ''
-  let invalid = 0
   function say(key, count = 0) {
-    message = key
-    invalid = count
     status.textContent = (form.dataset[key] || '').replace('{n}', count)
   }
-  document.addEventListener('orbit-language', () => say(message, invalid))
   const fields = [...form.querySelectorAll('.field')]
   const inputs = field => [...field.querySelectorAll('input')]
   function check(field) {
@@ -539,51 +526,29 @@ forms()
 const secTabs = [...document.querySelectorAll('[data-sec]')]
 const trustPanel = document.querySelector('#sec-panel-trust')
 const trustCopy = {
-  vi: {
-    restricted: {
-      badge: 'Restricted',
-      gitRead: 'Tắt hook & filter của repo',
-      gitWrite: 'Liệt kê .husky/pre-commit và hỏi trước',
-      codex: 'read-only sandbox · hỏi mọi lệnh',
-      claude: 'Ép hỏi lệnh ghi/chạy · tắt project hooks',
-      otherAgents: 'Chặn khởi chạy ở repo Restricted',
-      note: 'Mọi repo mới gắn vào hoặc bị thay thư mục tại cùng đường dẫn đều tự động trở về Restricted.'
-    },
-    trusted: {
-      badge: 'Trusted',
-      gitRead: 'Vẫn tắt hook & filter khi đọc trạng thái',
-      gitWrite: 'Chạy theo cấu hình Git của bạn',
-      codex: 'Theo mức quyền bạn chọn trong Chat',
-      claude: 'Chặn project settings rủi ro khi cần',
-      otherAgents: 'Được phép mở theo thiết lập từng agent',
-      note: 'Trusted chỉ xác nhận nguồn gốc dự án, không đảm bảo mã nguồn an toàn. Bấm Thu hồi tin cậy sẽ dừng phiên đang chạy ngay lập tức.'
-    }
+  restricted: {
+    badge: 'Restricted',
+    gitRead: 'Project hooks & filters disabled',
+    gitWrite: 'Lists .husky/pre-commit and asks once',
+    codex: 'read-only sandbox · asks before every command',
+    claude: 'Ask rules on acting tools · project hooks off',
+    otherAgents: 'Blocked from starting in Restricted repos',
+    note: 'Every newly attached repo — or a different folder swapped into the same path — starts Restricted.'
   },
-  en: {
-    restricted: {
-      badge: 'Restricted',
-      gitRead: 'Project hooks & filters disabled',
-      gitWrite: 'Lists .husky/pre-commit and asks once',
-      codex: 'read-only sandbox · asks before every command',
-      claude: 'Ask rules on acting tools · project hooks off',
-      otherAgents: 'Blocked from starting in Restricted repos',
-      note: 'Every newly attached repo — or a different folder swapped into the same path — starts Restricted.'
-    },
-    trusted: {
-      badge: 'Trusted',
-      gitRead: 'Still disables repo hooks & filters on read',
-      gitWrite: 'Runs with your normal Git configuration',
-      codex: 'Follows the access mode chosen in Chat',
-      claude: 'Still guards risky project settings when needed',
-      otherAgents: 'Available under each agent’s own settings',
-      note: 'Trusted confirms origin only and never guarantees code is safe. Revoking trust ends active sessions immediately.'
-    }
+  trusted: {
+    badge: 'Trusted',
+    gitRead: 'Still disables repo hooks & filters on read',
+    gitWrite: 'Runs with your normal Git configuration',
+    codex: 'Follows the access mode chosen in Chat',
+    claude: 'Still guards risky project settings when needed',
+    otherAgents: 'Available under each agent’s own settings',
+    note: 'Trusted confirms origin only and never guarantees code is safe. Revoking trust ends active sessions immediately.'
   }
 }
 function renderTrustMode(mode) {
   if (!trustPanel) return
   trustPanel.dataset.trustState = mode
-  const copy = trustCopy[root.lang][mode]
+  const copy = trustCopy[mode]
   trustPanel.querySelector('[data-trust-badge]').textContent = copy.badge
   for (const el of trustPanel.querySelectorAll('[data-trust-text]')) {
     el.textContent = copy[el.dataset.trustText]
@@ -622,12 +587,3 @@ if (secTabs.length) {
     }
   }
 }
-
-document.addEventListener('orbit-language', () => {
-  theme.setAttribute('aria-label', localized('Dùng giao diện sáng', 'Use light theme'))
-  if (video) video.querySelector('track').track.mode = localized('disabled', 'showing')
-  if (flow) describeView(flow.dataset.stage)
-  if (trustPanel) renderTrustMode(trustPanel.dataset.trustState || 'restricted')
-  for (const shot of document.querySelectorAll('.block .shot')) labelShot(shot)
-})
-setupLanguage()

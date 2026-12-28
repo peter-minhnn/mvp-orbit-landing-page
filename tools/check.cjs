@@ -15,7 +15,6 @@ async function check() {
     const errors = []
     page.on('pageerror', e => errors.push(e.message))
     page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
-    // Python's test server can refuse a connection in a burst. Name the file instead of failing later.
     page.on('requestfailed', r => {
       if (/\.(js|css)$/.test(new URL(r.url()).pathname)) console.error('Not loaded:', r.url(), r.failure().errorText)
     })
@@ -29,10 +28,14 @@ async function check() {
       await page.goto(base + path)
       await page.waitForFunction(() => document.querySelector('.github span').textContent === '0')
       assert.equal(starRequests, 1)
+      assert.equal(await page.locator('html').getAttribute('lang'), 'en')
+      assert.equal(await page.locator('[data-lang]').count(), 0)
       const info = await page.evaluate(() => {
         const meta = name => document.querySelector(`[property="${name}"],[name="${name}"]`).content
         const schema = JSON.parse(document.querySelector('[type="application/ld+json"]').textContent)
         return {
+          lang: schema.inLanguage,
+          locale: meta('og:locale'),
           urls: [schema.url, document.querySelector('[rel="canonical"]').href, meta('og:url')],
           titles: [document.title, meta('og:title'), meta('twitter:title')],
           descriptions: [meta('description'), meta('og:description'), meta('twitter:description')],
@@ -40,6 +43,8 @@ async function check() {
           broken: [...document.links].filter(a => a.hash && a.pathname === location.pathname && !document.getElementById(a.hash.slice(1))).map(a => a.href)
         }
       })
+      assert.equal(info.lang, 'en')
+      assert.equal(info.locale, 'en_US')
       assert.deepEqual(info.broken, [])
       assert.equal(await page.locator('h1').count(), 1)
       for (const group of [info.urls, info.titles, info.descriptions, info.images]) {
@@ -64,56 +69,35 @@ async function check() {
     assert.equal(cards.size, 3)
     assert(await page.evaluate(async () => {
       await document.fonts.ready
-      return [...document.fonts].filter(face => face.family.includes('Plus Jakarta Sans') && face.status === 'loaded').length === 2
+      return [...document.fonts].filter(face => face.family.includes('Plus Jakarta Sans') && face.status === 'loaded').length === 1
     }))
-    await page.click('[data-lang=en]')
-    for (const path of ['terms.html', 'privacy.html', '']) {
-      await page.goto(base + path)
-      await page.evaluate(() => document.fonts.ready)
-      assert.equal(await page.locator('html').getAttribute('lang'), 'en')
-      assert(await page.evaluate(async () => {
-        // WebKit loads the Vietnamese part of the font only once a page needs it.
-        const [font, text] = ['450 16px "Plus Jakarta Sans"', 'Orbit tiếng Việt']
-        return (await document.fonts.load(font, text)).length > 0 && document.fonts.check(font, text)
-      }))
-      assert.equal(await page.locator('[data-lang=en]').getAttribute('aria-pressed'), 'true')
-      assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), await page.title())
-      assert.equal(await page.evaluate(() => JSON.parse(document.querySelector('[type="application/ld+json"]').textContent).inLanguage), 'en')
-      assert(await page.evaluate(() => {
-        const translated = (selector, prop, key) => [...document.querySelectorAll(selector)].every(el =>
-          el[prop] && el[prop] === english[el.dataset[key]])
-        return translated('[data-i18n]', 'textContent', 'i18n') &&
-          translated('[data-label]', 'ariaLabel', 'label') && translated('[data-alt]', 'alt', 'alt')
-      }))
-      for (const width of [320, 390, 768, 1101, 1440]) {
-        await page.setViewportSize({width, height: 800})
-        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ' EN ' + width)
-      }
-    }
+
+    await page.goto(base)
     assert(await page.evaluate(() => [...document.querySelectorAll('.block, header, footer, .step, details')].every(el => {
       const css = getComputedStyle(el)
       return css.borderTopWidth === '0px' && css.borderBottomWidth === '0px' && css.animationName === 'none'
     })))
+    // Feature icons must have no boxed background or inset border wrapper.
+    assert(await page.evaluate(() => [...document.querySelectorAll('.edge-icon')].every(el => {
+      const css = getComputedStyle(el)
+      return css.backgroundColor === 'rgba(0, 0, 0, 0)' && css.boxShadow === 'none'
+    })))
     assert.equal(await page.evaluate(() => ScrollTrigger.getAll().length), 0)
-    await page.waitForFunction(() => document.querySelector('#demo track').readyState === 2)
-    assert.equal(await page.locator('#demo track').evaluate(el => el.track.mode), 'showing')
-    assert.equal(await page.locator('#demo track').evaluate(el => el.track.cues.length), 15)
+
     await page.click('[data-view=chat]')
     await page.check('[name=cli][value=Codex]')
     await page.click('button[type=submit]')
     assert.match(await page.textContent('#f-email-err'), /valid email/)
-    await page.click('[data-lang=vi]')
-    assert.equal(await page.locator('#demo track').evaluate(el => el.track.mode), 'disabled')
     assert(await page.isChecked('[name=cli][value=Codex]'))
     // "None yet" and a CLI exclude each other.
     await page.check('[name=cli][value=None]')
     assert.equal(await page.locator('[name=cli]:checked').count(), 1)
     await page.check('[name=cli][value=Grok]')
     assert.equal(await page.isChecked('[name=cli][value=None]'), false)
-    assert.match(await page.textContent('.form__status'), /Còn 3/)
-    assert.match(await page.textContent('#statement'), /Gửi một yêu cầu/)
-    assert.equal(await page.locator('.display img').getAttribute('alt'), 'Chat với Codex trong MVP Orbit')
-    assert.equal(await page.locator('html').getAttribute('lang'), 'vi')
+    assert.match(await page.textContent('.form__status'), /\(3\)/)
+    assert.match(await page.textContent('#statement'), /Ask Codex to update/)
+    assert.equal(await page.locator('.display img').getAttribute('alt'), 'Chat with Codex in MVP Orbit')
+
     await page.goto(base)
     for (const suffix of ['-light', '']) {
       for (const name of ['workspace', 'review', 'chat', 'split']) {
@@ -124,12 +108,10 @@ async function check() {
       }
       await page.evaluate(async suffix => {
         for (const crop of document.querySelectorAll('.crop')) {
-          // A close-up fills its frame on every side.
           const [frame, img] = [crop, crop.querySelector('img')].map(el => el.getBoundingClientRect())
           if (img.left > frame.left + 1 || img.top > frame.top + 1 || img.right < frame.right - 1 || img.bottom < frame.bottom - 1) throw Error('Gap in ' + crop.href)
         }
         for (const crop of document.querySelectorAll('.crop')) {
-          // The frame keeps its own shape, whatever the height of the picture.
           const [w, h] = getComputedStyle(crop).aspectRatio.split('/').map(Number)
           if (crop.offsetWidth && Math.abs(crop.offsetHeight - crop.offsetWidth * h / w) > 2) throw Error('Stretched ' + crop.href)
         }
@@ -150,7 +132,7 @@ async function check() {
     await page.click('dialog img')
     await page.keyboard.press('Escape')
     assert.equal(await page.locator('.edge-card').count(), 4)
-    assert.equal(await page.locator('.card').count(), 7)
+    assert.equal(await page.locator('.card').count(), 9)
     assert.equal(await page.locator('.clis li').count(), 4)
     // Interactive security tabs and Restricted/Trusted preview switch.
     await page.click('[data-trust-mode=trusted]')
@@ -166,14 +148,13 @@ async function check() {
     await page.click('[data-sec=trust]')
     assert.equal(await page.locator('#sec-panel-trust').isVisible(), true)
     // A close-up opens the full screenshot.
-    await page.click('.card .shot[href*=secrets]')
-    assert.equal(await page.locator('dialog img').getAttribute('src'), await page.locator('.card .shot[href*=secrets]').evaluate(el => el.href))
+    await page.click('.card .shot[href*=security]')
+    assert.equal(await page.locator('dialog img').getAttribute('src'), await page.locator('.card .shot[href*=security]').evaluate(el => el.href))
     await page.keyboard.press('Escape')
     for (const tour of await page.locator('.tour').all()) {
       for (const step of await tour.locator('.step button').all()) {
         await step.click()
         assert.equal(await tour.locator('img:visible').count(), 1)
-        // The open step and its screenshot stay inside the section.
         assert(await tour.evaluate(el => {
           const box = el.getBoundingClientRect()
           const shot = [...el.querySelectorAll('.shot')].find(s => !s.closest('[inert]')).getBoundingClientRect()
@@ -182,13 +163,11 @@ async function check() {
       }
     }
     await page.evaluate(() => Promise.all([...document.images].filter(i => i.getAttribute('src')).map(i => {
-      // In WebKit, decode() waits forever for a lazy image that is off screen.
       i.loading = 'eager'
       return i.decode()
     })))
     await page.click('button[type=submit]')
     assert.equal(await page.locator('.field[data-invalid] .field__error:visible').count(), 4)
-    // A complete form passes the check and hands over to the email app.
     await page.fill('#f-email', 'beta@example.test')
     await page.check('[name=os][value="Windows x64"]')
     await page.check('[name=cli][value=Codex]')
@@ -204,8 +183,19 @@ async function check() {
     }), [true, 'email', 'beta@example.test', 'os', 'Windows x64', 'cli', 'Codex', 'cli', 'Grok', 'repos', '2-3'])
     await page.click('#faq details:first-of-type summary')
     assert.equal(await page.locator('details[open]').count(), 1)
+
+    // Mobile checks: full uncropped screenshots & clips on narrow screens.
     await page.setViewportSize({ width: 390, height: 844 })
-    // Stacked screenshots follow the copy and are not clipped by the panel.
+    assert(await page.evaluate(() => {
+      const displayShot = document.querySelector('.display .shot')
+      const displayImg = displayShot.querySelector('img')
+      const [f, i] = [displayShot.getBoundingClientRect(), displayImg.getBoundingClientRect()]
+      return Math.abs(i.width - f.width) < 2 && Math.abs(i.height - f.height) < 2
+    }), 'Hero display image was cropped on mobile')
+    assert(await page.evaluate(() => [...document.querySelectorAll('.card .shot, .step > div:not([inert]) .shot')].every(shot => {
+      const [f, i] = [shot.getBoundingClientRect(), shot.querySelector('img').getBoundingClientRect()]
+      return Math.abs(i.width - f.width) < 2 && Math.abs(i.height - f.height) < 2
+    })), 'Keyshot or step image was cropped on mobile')
     assert(await page.evaluate(() => [...document.querySelectorAll('.step > div:not([inert]) .step-body')].every(body => {
       const shot = body.querySelector('.shot').getBoundingClientRect()
       return shot.top >= body.querySelector('p').getBoundingClientRect().bottom && shot.bottom <= body.getBoundingClientRect().bottom
@@ -216,7 +206,6 @@ async function check() {
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 800 })
       await page.reload()
-      // The large button starts the video, then gives way to the browser's controls.
       assert.equal(await page.locator('#demo video').evaluate(v => v.controls), false)
       await page.click('.play')
       await page.waitForFunction(() => {
@@ -259,7 +248,6 @@ async function check() {
     await page.waitForFunction(() => document.querySelector('.display img').src.includes('/chat'))
     assert.equal(await page.locator('.flow').getAttribute('data-stage'), 'chat')
     assert.equal(await page.locator('.beam').first().evaluate(el => el.getAnimations()[0].effect.getTiming().direction), 'reverse')
-    // The latest choice must win even with unfinished image decodes.
     await page.evaluate(() => {
       for (const name of ['workspace','chat','split','review','workspace']) document.querySelector('[data-view=' + name + ']').click()
     })
@@ -287,13 +275,10 @@ async function check() {
     await page.emulateMedia({reducedMotion:'no-preference'})
     for (const width of [390, 1280]) {
       await page.setViewportSize({width, height:800})
-      // Follow a reveal in both directions and wait for the scrub to settle.
-      // The previous width can leave a start within the tolerance below, so time it afresh.
       await page.evaluate(() => { window.lastStart = null })
       await page.waitForFunction(() => {
         const shot = document.querySelector('#providers .shot')
         const trigger = ScrollTrigger.getAll().find(t => t.trigger === shot)
-        // A refresh follows each layout change by 100 ms. Read the start once it holds.
         const last = window.lastStart
         if (!last || last.start !== trigger?.start) window.lastStart = {start: trigger?.start, time: performance.now()}
         return trigger && Math.abs(trigger.start - (shot.offsetTop - innerHeight)) < 32 &&
@@ -331,13 +316,11 @@ async function check() {
       await question.press('Enter')
       await page.waitForFunction(() => !document.querySelector('#faq details').open)
     }
-    // Each visible panel has its own silent clip, in both themes.
     async function expectClip(selector, name) {
       await page.locator(selector).evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}))
       await page.waitForFunction(({selector, name}) => {
         const clip = document.querySelector(selector + ' video:not(.previous)')
         const [a, b] = [clip, clip?.parentElement.querySelector('img')].map(el => el?.getBoundingClientRect())
-        // The clip covers its still exactly, also in a close-up.
         return clip && new URL(clip.src).pathname.endsWith('/' + name + '.mp4') && clip.currentTime > 0 && Math.abs(a.left - b.left) < 1 &&
           Math.abs(a.top - b.top) < 1 && Math.abs(a.width - b.width) < 1 && Math.abs(a.height - b.height) < 2 &&
           clip.muted && clip.playsInline && clip.loop && !clip.paused
@@ -356,7 +339,6 @@ async function check() {
         await expectClip('#' + name + ' .shot', (name === 'chat' ? 'tests' : name) + suffix)
         assert.equal(await page.locator('[inert] video').evaluateAll(list => list.every(v => v.paused)), true)
       }
-      // Close-ups are stills, so no clip may be requested for them.
       for (const selector of ['.card .shot', '#providers .shot', '#privacy .shot']) {
         await page.locator(selector).first().evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}))
         await page.waitForTimeout(120)
@@ -364,8 +346,6 @@ async function check() {
       assert.equal(await page.locator('[data-still] video').count(), 0)
       await page.click('#theme')
     }
-    // A wheel notch should produce a smaller, gradual movement, even after
-    // toggling motion and crossing the mobile breakpoint several times.
     await page.evaluate(() => scrollTo({top:0,behavior:'instant'}))
     await page.mouse.move(40, 110)
     await page.evaluate(() => {
@@ -381,7 +361,6 @@ async function check() {
     })
     assert(positions.length > 3 && positions[0] < 50)
     assert(positions.every((y, i) => y <= 83 && (!i || y >= positions[i - 1])))
-    // Reverse while the page still has forward momentum.
     await page.mouse.wheel(0, 600)
     await page.waitForFunction(() => scrollY > 140)
     const reversal = await page.evaluate(() => {
@@ -395,7 +374,6 @@ async function check() {
     const start = await page.evaluate(() => scrollY)
     await page.mouse.wheel(0, 120)
     await page.waitForFunction(y => scrollY >= y + 115, start)
-    // Styles that arrive after the scripts must not stop the page's setup.
     await page.emulateMedia({reducedMotion: 'no-preference'})
     await page.route(/\.css/, async route => {
       await new Promise(resolve => setTimeout(resolve, 600))
@@ -403,11 +381,11 @@ async function check() {
     })
     for (const path of ['', 'privacy.html', 'terms.html']) {
       await page.goto(base + path)
-      assert.equal(await page.locator('[data-lang=vi]').getAttribute('aria-pressed'), 'true')
+      assert.equal(await page.locator('html').getAttribute('lang'), 'en')
       assert.match(await page.locator('meta[name=theme-color]').getAttribute('content'), /^#/)
     }
     assert.deepEqual(errors, [])
-    console.log('Passed ' + engine + ': VI/EN, section styling, metadata, previews, layout, theme, images, form validation, menu, chapters, ScrollTrigger, Motion Mini, FAQ, stars, motion controls and all 16 clips')
+    console.log('Passed ' + engine + ': English-only, unboxed Phosphor icons, mobile full-frame shots, metadata, previews, layout, theme, 9 keyshots, form validation, menu, chapters, ScrollTrigger, Motion Mini, FAQ, stars, motion controls and all 16 clips')
   } finally {
     await browser.close()
   }

@@ -3,9 +3,9 @@ const { chromium } = require('playwright')
 const { pathToFileURL } = require('node:url')
 const { resolve } = require('node:path')
 const cards = [
-  ['share.jpg', 'Nhiều kho Git.<br>Một quyền kiểm soát.', 'review'],
-  ['share-privacy.jpg', 'Quyền riêng tư<br>và dữ liệu', 'privacy'],
-  ['share-terms.jpg', 'Điều khoản<br>dùng thử beta', 'workspace'],
+  ['share.jpg', 'Many Git repos.<br>Full control.', 'review'],
+  ['share-privacy.jpg', 'Privacy &amp;<br>data boundaries', 'privacy'],
+  ['share-terms.jpg', 'Beta terms &amp;<br>support', 'workspace'],
   ['assets/client/orbit-demo-poster.jpg', '', 'review'],
   ['assets/client/orbit-demo-poster-light.jpg', '', 'review-light']
 ]
@@ -22,7 +22,7 @@ async function generate() {
       })
       const base = pathToFileURL(resolve('.')).href + '/'
       await page.goto(base + 'privacy.html')
-      await page.setContent(`<!doctype html><html lang="vi" data-theme="${shot.endsWith('-light') ? 'light' : 'dark'}"><base href="${base}">
+      await page.setContent(`<!doctype html><html lang="en" data-theme="${shot.endsWith('-light') ? 'light' : 'dark'}"><base href="${base}">
         <link rel="stylesheet" href="assets/theme.css">
         <style>
           body { margin:0; background:var(--color-bg-app); color:var(--color-text-primary); font: 600 35px var(--font-ui); letter-spacing:-.022em }

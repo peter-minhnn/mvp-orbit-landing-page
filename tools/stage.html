@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/theme.css">
@@ -50,39 +50,39 @@ small{color:var(--color-text-secondary);font:32px var(--font-mono)}
 <body>
 <section class="scene" id="intro">
   <div class="wordmark"><img src="/favicon.svg">MVP Orbit</div>
-  <h1>Một thay đổi, hai kho Git.</h1>
-  <div id="prompt">“Hiển thị ngôn ngữ của người dùng trên trang hồ sơ.”</div>
+  <h1>One change, two Git repos.</h1>
+  <div id="prompt">“Show the user’s language on the profile page.”</div>
   <div id="flow">
-    <article><small>orbit-api</small><h2>API trả về</h2><code>+ locale: "vi"</code></article>
+    <article><small>orbit-api</small><h2>API returns</h2><code>+ locale: "en"</code></article>
     <svg id="route" width="276" height="50" fill="none" stroke="currentColor" stroke-width="6"><path pathLength="1" d="M0 25H270m-20-20 20 20-20 20"/><circle cy="25" r="10" fill="currentColor"/></svg>
-    <article><small>orbit-web</small><h2>Web hiển thị</h2><code>+ user.locale</code></article>
+    <article><small>orbit-web</small><h2>Web renders</h2><code>+ user.locale</code></article>
   </div>
 </section>
 <img id="reopen" src="/favicon.svg" width="164" style="left:878px;top:330px;opacity:0">
-<div id="win"><div id="bar">MVP Orbit · Dữ liệu mẫu</div><iframe id="app" src="/app.html"></iframe></div>
+<div id="win"><div id="bar">MVP Orbit · Sample data</div><iframe id="app" src="/app.html"></iframe></div>
 <svg id="cur" width="34" height="34" viewBox="0 0 34 34"><path d="M4 3v23.5l6.2-5.8 4 9.2 4.6-2-4-9H23z" fill="#111" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg>
 <div id="rip"></div>
 <div id="lower"><div id="progress"></div><div id="caption"><h2></h2><p></p></div><div id="chapter"></div></div>
 <section id="proof" class="scene">
-  <div class="kicker">Hiệu năng Chat</div>
-  <h1>Chat xử lý ít việc hơn khi bạn gõ</h1>
-  <p>Thu gọn 1.000 lệnh, Orbit chỉ hiển thị dòng tổng kết.<br>Bạn vẫn có thể mở lại toàn bộ lịch sử.</p>
+  <div class="kicker">Chat performance</div>
+  <h1>Less work per keystroke in long chats</h1>
+  <p>Collapse 1,000 completed commands into one summary row.<br>Expand the full history anytime you need it.</p>
   <div id="chart">
-    <span>Trước tối ưu</span><i><b class="before"></b></i><strong>23–36 ms</strong>
-    <span>Sau tối ưu</span><i><b class="after"></b></i><strong>10–15 ms</strong>
+    <span>Before</span><i><b class="before"></b></i><strong>23–36 ms</strong>
+    <span>After</span><i><b class="after"></b></i><strong>10–15 ms</strong>
   </div>
-  <footer>Tổng thời gian xử lý đồng bộ 50 lần nhập văn bản với nhóm 1.000 lệnh đã thu gọn.<br>4 cấu hình WKWebView trên macOS · Dữ liệu mẫu · Không đo thời gian vẽ hay tốc độ AI.</footer>
+  <footer>Total synchronous processing for 50 text inputs with a collapsed group of 1,000 commands.<br>4 macOS WKWebView configurations · Sample data · Excludes paint and AI latency.</footer>
 </section>
 <section id="economy" class="scene">
   <div class="kicker">Settings → General → Resource usage</div>
-  <h1>Giảm hoạt động nền với Economy</h1>
+  <h1>Lower background load with Economy</h1>
   <div id="crop"><img src="/economy.png"><div id="focus"></div></div>
-  <p>Orbit làm mới dữ liệu nền thưa hơn. Tác vụ và lượt truyền tệp vẫn chạy.</p>
+  <p>Orbit refreshes background state less often while tasks and transfers keep running.</p>
 </section>
 <section id="close" class="scene">
   <div class="wordmark"><img src="/favicon.svg">MVP Orbit</div>
-  <h1>Một tác vụ, nhiều kho Git.</h1>
-  <p>Đăng ký beta · Thử với hai repo mẫu</p>
+  <h1>Many Git repos. Full control.</h1>
+  <p>Join the beta · Try with two sample repos</p>
 </section>
 <script>
 const $=id=>document.getElementById(id)
@@ -97,15 +97,15 @@ const CAM=[[0,{x:680,y:421,s:.97,fy:446}]]
 const cur={}
 // App actions use the source timeline. Titles and audio follow the 60-second film.
 const caps=[
-  [6, 'Workspace', 'Mở API và web trong cùng cửa sổ', 'Mỗi repo giữ nguyên thư mục, nhánh và lịch sử Git.'],
-  [10.6, 'Tác vụ', 'Giao việc một lần cho cả hai repo', 'Codex sẽ thêm locale vào API rồi cập nhật trang hồ sơ.'],
-  [15.4, 'Ngữ cảnh', 'Chọn thông tin gửi cho agent', 'Bạn có thể tắt ngữ cảnh chung cho riêng tác vụ này.'],
-  [19.2, 'Ngữ cảnh', 'Kiểm tra trước khi gửi', 'Preview context cho thấy hai repo và đường dẫn được chọn.'],
-  [21.9, 'API', 'Theo dõi thay đổi ngay trong Chat', 'Codex thêm trường locale vào dữ liệu trả về từ API.'],
-  [25.4, 'Phê duyệt', 'Bạn quyết định có sửa tệp hay không', 'Phiên mẫu đã tắt Auto-approve. Chọn Accept once để duyệt một lần.'],
-  [29.3, 'Web', 'Web đã đọc được ngôn ngữ từ API', 'Xem kết quả kiểm thử của cả hai repo trong cùng phiên.'],
-  [32.2, 'Git diff', 'Đọc lại bốn tệp trước khi commit', 'Orbit nhóm các dòng thêm và xóa theo từng kho Git.'],
-  [38, 'Lịch sử', 'Mở lại Chat để làm tiếp', 'Yêu cầu viết thêm test ngay trong phiên vừa sửa hồ sơ.']
+  [6, 'Workspace', 'Open API and web in one window', 'Each repo keeps its own folder, branch and Git history.'],
+  [10.6, 'Task', 'Assign one request across both repos', 'Codex adds locale to the API, then updates the profile page.'],
+  [15.4, 'Context', 'Control what gets sent to the agent', 'Turn off shared context for just this task.'],
+  [19.2, 'Context', 'Preview context before starting', 'See the exact repos and paths included in the prompt.'],
+  [21.9, 'API', 'Follow edits directly in Chat', 'Codex adds the locale field to the API response.'],
+  [25.4, 'Approval', 'Decide before any file is edited', 'Auto-approve is off here. Click Accept once to allow one edit.'],
+  [29.3, 'Web', 'Web reads the new API field', 'Verify passing test output for both repos in one session.'],
+  [32.2, 'Git diff', 'Review four files before committing', 'Orbit groups additions and deletions by repository.'],
+  [38, 'History', 'Reopen Chat and keep going', 'Ask for more unit tests right inside the same session.']
 ]
 function scene(id,sec,start,stop){
   const el=$(id)

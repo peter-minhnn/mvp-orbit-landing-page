@@ -117,5 +117,16 @@
   "url": "https://github.com/gilbarbara/logos",
   "trademark": true,
   "markUrl": "https://www.microsoft.com/windows"
+ },
+ {
+  "file": "phosphor/*.svg",
+  "icon": "ph:*",
+  "name": "Phosphor Icons (UI icons: shield-check, database, git-fork, terminal-window, git-branch, arrow-right, arrows-out-simple, sun, moon, star-fill, play-fill, pause, list, x)",
+  "kind": "duotone/regular/fill",
+  "source": "@phosphor-icons/core@2.1.1",
+  "author": "Phosphor Icons (Helena Zhang & Tobias Fried)",
+  "licence": "MIT",
+  "url": "https://github.com/phosphor-icons/core",
+  "trademark": false
  }
 ]

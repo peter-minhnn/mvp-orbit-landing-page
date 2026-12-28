@@ -17,7 +17,8 @@ button, summary { cursor: pointer }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px }
 img, video { display: block; width: 100%; height: auto }
 svg { stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round }
-button svg, .btn svg { width: 20px; height: 20px }
+svg.ph { fill: currentColor; stroke: none }
+button svg, .btn svg { width: 19px; height: 19px; flex: none }
 .wrap { width: min(1152px, 90%); margin-inline: auto }
 .skip { position: fixed; top: -100px; z-index: 9; padding: 10px; background: var(--color-bg-app) }
 .skip:focus { top: 4px }
@@ -40,28 +41,11 @@ header {
 nav, footer { font-size: 14px; color: var(--color-text-secondary) }
 #menu { gap: clamp(16px, 2.1vw, 32px); margin: auto; font-weight: 500; white-space: nowrap }
 nav [aria-current=location] { color: var(--color-nav-label) }
-.language {
-  display: flex;
-  padding: 3px;
-  border-radius: var(--radius);
-  background: var(--color-bg-panel);
-}
-.language button {
-  min-width: 34px;
-  min-height: 30px;
-  border-radius: 6px;
-  color: var(--color-text-secondary);
-  font-size: 13px;
-  font-weight: 650;
-  transition: background .22s, color .22s;
-}
-.language button:hover { color: var(--color-text-primary) }
-.language [aria-pressed=true] { background: var(--color-nav-selected); color: var(--color-nav-label) }
 .github {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   min-height: var(--bar-button-height);
   min-width: 66px;
   font: 550 13px var(--font-mono);
@@ -70,9 +54,9 @@ nav [aria-current=location] { color: var(--color-nav-label) }
   transition: background .2s;
 }
 .github:hover { background: var(--color-bg-hover) }
-.github img { width: 18px; margin-right: 3px; filter: invert(1) }
+.github img { width: 18px; margin-right: 2px; filter: invert(1) }
 [data-theme=light] .github img { filter: none }
-.github svg { color: var(--color-git-modified); fill: currentColor; stroke-width: 1 }
+.github svg { color: var(--color-git-modified); width: 14px; height: 14px }
 nav a:hover, footer a:hover, footer .brand, [aria-current] { color: var(--color-text-primary) }
 #theme, #toggle {
   display: grid;
@@ -82,6 +66,9 @@ nav a:hover, footer a:hover, footer .brand, [aria-current] { color: var(--color-
   border-radius: var(--radius);
   color: var(--color-text-secondary);
 }
+#theme .theme-moon { display: none }
+[data-theme=light] #theme .theme-sun { display: none }
+[data-theme=light] #theme .theme-moon { display: block }
 #toggle { display: none }
 .btn {
   width: fit-content;
@@ -111,7 +98,7 @@ nav a:hover, footer a:hover, footer .brand, [aria-current] { color: var(--color-
   .actions .primary:hover { box-shadow: 0 5px 24px color-mix(in srgb, var(--color-accent) 24%, transparent) }
   .actions .primary:hover::before { transform: translateX(100%); transition: transform .72s var(--ease) }
   .actions .primary:hover svg { transform: translateX(3px) }
-  .actions .btn:not(.primary):hover svg { transform: scale(1.14); color: var(--color-accent) }
+  .actions .btn:not(.primary):hover svg { transform: scale(1.12); color: var(--color-accent) }
 }
 .btn:active { transform: scale(.966); transition-duration: .1s }
 .bar .btn { display: block; white-space: nowrap; line-height: var(--bar-button-height); min-height: var(--bar-button-height); padding: 0 14px; font-size: 14px }
@@ -220,7 +207,7 @@ code { font: .9em var(--font-mono); color: var(--color-nav-label) }
 .switch button:hover { color: var(--color-text-primary); background: color-mix(in srgb, var(--color-bg-hover) 50%, transparent) }
 .switch [aria-pressed=true] { color: var(--color-nav-label); background: transparent }
 #motion { display: grid; place-items: center; padding: 0; width: 32px; height: 32px }
-#motion svg { width: 17px; height: 17px }
+#motion svg { width: 15px; height: 15px }
 .shot { position: relative }
 .shot video {
   position: absolute;
@@ -230,6 +217,33 @@ code { font: .9em var(--font-mono); color: var(--color-nav-label) }
   transition: opacity .32s ease;
 }
 .shot video.playing { opacity: 1 }
+.zoom-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 580;
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-bg-app) 84%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border-strong);
+  opacity: 0;
+  transition: opacity .22s var(--ease);
+  pointer-events: none;
+}
+.zoom-hint svg { width: 13px; height: 13px }
+@media (hover: hover) {
+  .shot:hover .zoom-hint, .shot:focus-visible .zoom-hint { opacity: 1 }
+}
+@media (hover: none) {
+  .zoom-hint { opacity: .92 }
+}
 .display .previous {
   opacity: 1;
   z-index: 1;
@@ -315,27 +329,18 @@ code { font: .9em var(--font-mono); color: var(--color-nav-label) }
   gap: 12px;
   margin-bottom: 18px;
 }
+/* Clean standalone duotone icon — no background box or border wrapper. */
 .edge-icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--color-accent);
-  background: color-mix(in srgb, var(--color-accent) 13%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 26%, transparent);
+  background: none;
+  box-shadow: none;
 }
-.edge-icon.accent-amber {
-  color: var(--color-git-modified);
-  background: color-mix(in srgb, var(--color-git-modified) 13%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-git-modified) 26%, transparent);
-}
-.edge-icon.accent-green {
-  color: var(--color-git-added);
-  background: color-mix(in srgb, var(--color-git-added) 13%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-git-added) 26%, transparent);
-}
-.edge-icon svg { width: 21px; height: 21px }
+.edge-icon.accent-amber { color: var(--color-git-modified) }
+.edge-icon.accent-green { color: var(--color-git-added) }
+.edge-icon svg { width: 28px; height: 28px }
 .edge-meta {
   font: 550 12.5px var(--font-mono);
   color: var(--color-text-secondary);
@@ -750,9 +755,9 @@ details { overflow-anchor: none }
 .play[hidden] { display: none }
 .play svg {
   box-sizing: content-box;
-  width: 34px;
-  height: 34px;
-  padding: 25px 23px 25px 27px;
+  width: 32px;
+  height: 32px;
+  padding: 26px 24px 26px 28px;
   border-radius: 50%;
   color: var(--color-on-accent);
   background: var(--color-accent);
@@ -831,10 +836,12 @@ footer nav a { display: block; width: fit-content; padding-block: 4px }
 .legal-body p { line-height: 1.8 }
 dialog { border: none; background: transparent; padding: 0; max-width: 96vw; max-height: 96dvh; overflow: visible }
 dialog::backdrop { background: #000d }
-dialog div { max-height: 83dvh; overflow: auto }
-dialog img { width: auto; max-height: 82dvh; max-width: 95vw; cursor: zoom-in }
+.dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px }
+.dialog-tip { font-size: 13px; color: #c7ccd6; background: #141517cc; padding: 6px 12px; border-radius: 99px; border: 1px solid #3c4048 }
+.dialog-stage { max-height: 82dvh; overflow: auto; -webkit-overflow-scrolling: touch; border-radius: 10px }
+dialog img { width: auto; max-height: 81dvh; max-width: 95vw; cursor: zoom-in; border-radius: 10px }
 dialog img.zoom { max-height: none; max-width: none; min-width: 1300px; cursor: zoom-out }
-dialog button { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 0 10px auto; padding: 0; border-radius: 50%; background: var(--color-bg-surface) }
+dialog button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; background: var(--color-bg-surface); color: var(--color-text-primary) }
 dialog button svg { width: 18px; height: 18px }
 html:has(dialog[open]) { overflow: hidden }
 
@@ -845,8 +852,8 @@ html:has(dialog[open]) { overflow: hidden }
   #menu.open { display: grid; justify-content: stretch; gap: 0 }
   #menu a { padding-block: 10px; font-size: 16px }
   .card { grid-column: span 3 }
-  .card:nth-child(5) { grid-column: span 6 }
-  .card:nth-child(5) .shot { --shape: 5 / 2; --zoom: 1.5 !important }
+  .card:nth-child(7) { grid-column: span 6 }
+  .card:nth-child(7) .shot { --shape: 5 / 2; --zoom: 1.5 !important }
   .sec-grid { grid-template-columns: 1fr; gap: 28px }
   .clis { grid-template-columns: 1fr 1fr }
   .tour { grid-template-columns: 38% }
@@ -857,24 +864,24 @@ html:has(dialog[open]) { overflow: hidden }
   .flow { grid-template-columns: 1fr 1fr; max-width: 480px; row-gap: 10px }
   .switch { grid-area: 2 / 1 / 3 / 3; margin: auto }
   .flow .repo { flex-direction: column; align-items: center; gap: 4px }
-  .repo-info { min-width: 0; padding: 0; gap: 0 4px }
+  .repo-info { min-width: 0; padding: 0; gap: 0 6px }
   .repo-info strong { font-size: 14px }
   .repo-info span { font-size: 13px; grid-column: 1/-1; text-align: center }
-  .repo-info svg { width: 18px }
+  .repo-info svg { width: 17px; height: 17px }
   .flow .wire { flex: none; width: 25px; height: 36px; transform: rotate(90deg); margin: 0 }
   /* Flatten the curve. WebKit has no CSS d property. */
   .flow .wire svg { height: .1px; margin-top: 18px }
   .wire::before { top: 50% }
   .wire::after { bottom: 50% }
-  #statement { min-height: 3.2em; max-width: 370px; font-size: 14px; margin-block: 12px }
+  #statement { min-height: 3em; max-width: 370px; font-size: 14px; margin-block: 12px }
 }
 @media (max-width: 800px) {
-  .bar { min-height: 60px; gap: 5px }
-  .bar .btn { padding-inline: 10px; font-size: 13px }
-  .brand { font-size: 17px; gap: 5px }
+  .bar { min-height: 60px; gap: 6px }
+  .bar .btn { padding-inline: 12px; font-size: 13px }
+  .brand { font-size: 17px; gap: 6px }
   .brand img { width: 28px }
   .hero { padding-block: 42px }
-  .hero h1 { width: 92%; margin-inline: auto; line-height: 1.2 }
+  .hero h1 { width: 92%; margin-inline: auto; line-height: 1.18 }
   .hero > p { font-size: 17px }
   .pair, #privacy, .tour, .lead { display: flex; flex-direction: column; align-items: stretch; gap: 24px }
   .lead { gap: 14px }
@@ -885,11 +892,21 @@ html:has(dialog[open]) { overflow: hidden }
   .rule-val { text-align: left }
   .cards { grid-template-columns: 1fr; gap: 16px; margin-top: 28px }
   .cards .card { grid-column: auto }
-  .card:nth-child(5) .shot { --shape: 16 / 10; --zoom: 1.85 !important }
-  #providers .shot { --shape: 16 / 11 !important; --zoom: 2 !important; --x: 22.8% !important; --y: 9.6% !important }
+  /* On mobile, show the full uncropped app frame for every screenshot and animated clip so no content is ever cut off. */
+  .shot.crop,
+  .card.half .shot,
+  .card:nth-child(7) .shot,
+  #providers .shot,
+  #privacy .shot,
+  .step .shot {
+    --shape: 2720 / 1616 !important;
+    --zoom: 1 !important;
+    --x: 0% !important;
+    --y: 0% !important;
+  }
   .tour { gap: 0; margin-top: 26px }
   .step { padding-left: 42px }
-  .step .shot { width: 100%; position: relative; top: 0; translate: none; margin-bottom: 24px; --shape: 4 / 3; --zoom: 2.15 !important; box-shadow: none }
+  .step .shot { width: 100%; position: relative; top: 0; translate: none; margin-bottom: 24px; box-shadow: none }
   /* The panel clips shadows, so the frame is drawn on top of the picture. */
   .step .shot::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--color-border-strong); border-radius: inherit; pointer-events: none }
   .step h3::before { left: -42px; top: 19px }
@@ -910,33 +927,31 @@ html:has(dialog[open]) { overflow: hidden }
 @media (max-width: 500px) {
   .actions { flex-direction: column; gap: 9px }
   .actions .btn { width: min(90%, 290px); padding-inline: 14px }
-  h1 { font-size: clamp(38px, 11vw, 48px) }
-  .switch button { padding: 5px 8px }
-  /* The whole app is unreadable at this width, so show the main pane. */
-  .display .shot { aspect-ratio: 1 / 1; --zoom: 2.35; --x: 22.7%; --y: 23% }
-  .flow[data-stage=workspace] ~ .display .shot { --x: 3.4%; --y: 5% }
-  .display img, .display video { position: absolute; inset: 0 auto auto 0; width: calc(100% * var(--zoom)); max-width: none; translate: calc(-1 * var(--x)) calc(-1 * var(--y)) }
-  .titlebar { height: 26px }
+  h1 { font-size: clamp(35px, 10.6vw, 48px) }
+  .switch button { padding: 5px 10px; font-size: 13.5px }
+  #workspace { max-width: 96% }
+  /* Keep full 16:9.5 frame on phones so both Chats, sidebars and animated clips stay 100% visible. */
+  .display { border-radius: 12px }
+  .titlebar { height: 26px; padding: 0 10px }
   .titlebar i { width: 8px; height: 8px }
   .titlebar span { line-height: 25px; font-size: 12px }
+  .zoom-hint { right: 8px; bottom: 8px; padding: 4px 8px; font-size: 11px }
   .clis { gap: 12px }
   .clis li { padding: 16px }
-  html:lang(en) .hero h1 { font-size: clamp(35px, 10.6vw, 48px) }
-  .github { min-width: 28px }
+  .github { min-width: 32px }
   .github span, .github svg { display: none }
-  .language button { min-width: 30px; padding-inline: 4px }
-  .bar { gap: 3px }
+  .bar { gap: 4px }
   .github img { margin: 0; width: 17px }
-  header .wrap { width: 96% }
-  #theme, #toggle { width: 30px; padding: 0 }
+  header .wrap { width: 94% }
+  #theme, #toggle { width: 32px; padding: 0 }
 }
-@media (max-width: 455px) {
+@media (max-width: 400px) {
   .bar .btn span { display: none }
   .bar .btn { text-transform: capitalize }
 }
 @media (max-width: 365px) {
   .switch { gap: 2px }
-  .switch button { padding-inline: 6px; font-size: 13px }
+  .switch button { padding-inline: 7px; font-size: 12.5px }
   .clis { grid-template-columns: 1fr }
   .bar .brand img { display: none }
 }
@@ -947,7 +962,7 @@ html:has(dialog[open]) { overflow: hidden }
 }
 
 @media (scripting: none) {
-  .language, .flow, .chapters, .play, #theme, #toggle, .trust-toggle { display: none }
+  .flow, .chapters, .play, #theme, #toggle, .trust-toggle { display: none }
   .sec-panel[hidden] { display: block; margin-top: 18px }
   .tour { display: block }
   .step .shot { width: 100%; position: static; translate: none; margin-bottom: 24px }

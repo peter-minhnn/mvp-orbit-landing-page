@@ -6,7 +6,7 @@ const {join} = require('node:path')
 const root = join(__dirname, '..')
 const list = (dir, type) => readdirSync(join(root, dir)).filter(name => type.test(name)).sort().map(name => dir + '/' + name)
 const files = [
-  'assets/theme.css', 'assets/site.css', 'assets/i18n.js', 'assets/site.js', 'assets/scroll.js',
+  'assets/theme.css', 'assets/site.css', 'assets/site.js', 'assets/scroll.js',
   ...list('assets/screens', /\.png$/), ...list('assets/clips', /\.mp4$/), ...list('assets/client', /\.jpg$/)
 ]
 const hash = createHash('sha256')
