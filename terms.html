@@ -39,16 +39,16 @@
   }
 }</script>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/theme.css?v=a1d3c8c8">
-  <link rel="stylesheet" href="assets/site.css?v=a1d3c8c8">
+  <link rel="stylesheet" href="assets/theme.css?v=cb7e54a7">
+  <link rel="stylesheet" href="assets/site.css?v=cb7e54a7">
   <!-- After the styles, so the browser finishes them before any deferred script reads them. -->
   <script>
     try {
       if (localStorage.getItem('orbit.theme') === 'light') document.documentElement.dataset.theme = 'light'
     } catch {}
   </script>
-  <script defer src="assets/i18n.js?v=a1d3c8c8"></script>
-  <script defer src="assets/site.js?v=a1d3c8c8"></script>
+  <script defer src="assets/i18n.js?v=cb7e54a7"></script>
+  <script defer src="assets/site.js?v=cb7e54a7"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-i18n="skip">Tới nội dung</a>
@@ -57,11 +57,11 @@
     <a class="brand" href="./"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
     <nav id="menu" aria-label="Điều hướng chính" data-label="navigation">
       <a href="./#workspace">Workspace</a>
+      <a href="./#unique" data-i18n="uniqueNav">Khác biệt</a>
+      <a href="./#security" data-i18n="securityNav">Bảo mật</a>
       <a href="./#workflow" data-i18n="workflow">Quy trình</a>
       <a href="./#features" data-i18n="featuresNav">Tính năng</a>
       <a href="./#demo">Demo</a>
-      <a href="./#providers">CLI</a>
-      <a href="./#privacy" data-i18n="privacy">Quyền riêng tư</a>
       <a href="./#faq" data-i18n="faq">Hỏi đáp</a>
     </nav>
     <a class="github" href="https://github.com/peter-minhnn/mvp-orbit-landing-page" aria-label="GitHub của trang giới thiệu MVP Orbit" title="GitHub · mvp-orbit-landing-page">
@@ -109,10 +109,12 @@
   <div class="wrap">
     <div>
       <a class="brand" href="./"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
-      <p data-i18n="tagline">Workspace desktop cho nhiều kho Git và coding agent.</p>
+      <p data-i18n="tagline">Workspace desktop đa kho Git và bảo mật cục bộ cho coding agent.</p>
     </div>
     <nav aria-labelledby="foot-product">
       <h2 id="foot-product" data-i18n="footProduct">Sản phẩm</h2>
+      <a href="./#unique" data-i18n="uniqueNav">Khác biệt</a>
+      <a href="./#security" data-i18n="securityNav">Bảo mật</a>
       <a href="./#workflow" data-i18n="workflow">Quy trình</a>
       <a href="./#features" data-i18n="featuresNav">Tính năng</a>
       <a href="./#demo">Demo</a>

@@ -95,7 +95,7 @@ if (window.gsap && window.ScrollTrigger) {
       const intro = copy.querySelectorAll(':scope > h2, :scope > p')
       if (intro.length) reveal(copy, intro, {opacity: .7, y: lift, stagger: .05})
 
-      const panel = section.querySelector(':scope > .tour, :scope > .cards, :scope > .player, :scope > .shot')
+      const panel = section.querySelector(':scope > .edge-grid, :scope > .sec-grid, :scope > .tour, :scope > .cards, :scope > .player, :scope > .shot')
       if (panel) {
         const demo = panel.matches('.player')
         reveal(panel, panel, {

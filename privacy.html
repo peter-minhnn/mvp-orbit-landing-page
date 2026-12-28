@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="privacyTitle">Quyền riêng tư và dữ liệu gửi cho AI | MVP Orbit</title>
-  <meta name="description" content="Tìm hiểu dữ liệu MVP Orbit gửi cho coding agent, cách tắt shared context, quyền truy cập của từng agent và giới hạn của Privacy khi chia sẻ màn hình.">
+  <meta name="description" content="Tìm hiểu Project Trust, Orbit Security Scanner, dữ liệu MVP Orbit gửi cho coding agent, Agent SQL Log và giới hạn của chế độ Privacy khi chia sẻ màn hình.">
   <meta name="theme-color" content="#141517">
   <link rel="canonical" href="https://mvporbit.dev/privacy.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="MVP Orbit">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:title" content="Quyền riêng tư và dữ liệu gửi cho AI | MVP Orbit">
-  <meta property="og:description" content="Tìm hiểu dữ liệu MVP Orbit gửi cho coding agent, cách tắt shared context, quyền truy cập của từng agent và giới hạn của Privacy khi chia sẻ màn hình.">
+  <meta property="og:description" content="Tìm hiểu Project Trust, Orbit Security Scanner, dữ liệu MVP Orbit gửi cho coding agent, Agent SQL Log và giới hạn của chế độ Privacy khi chia sẻ màn hình.">
   <meta property="og:url" content="https://mvporbit.dev/privacy.html">
   <meta property="og:image" content="https://mvporbit.dev/share-privacy.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Chế độ Privacy trong trình đọc tệp MVP Orbit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Quyền riêng tư và dữ liệu gửi cho AI | MVP Orbit">
-  <meta name="twitter:description" content="Tìm hiểu dữ liệu MVP Orbit gửi cho coding agent, cách tắt shared context, quyền truy cập của từng agent và giới hạn của Privacy khi chia sẻ màn hình.">
+  <meta name="twitter:description" content="Tìm hiểu Project Trust, Orbit Security Scanner, dữ liệu MVP Orbit gửi cho coding agent, Agent SQL Log và giới hạn của chế độ Privacy khi chia sẻ màn hình.">
   <meta name="twitter:image" content="https://mvporbit.dev/share-privacy.jpg">
   <meta name="twitter:image:alt" content="Chế độ Privacy trong trình đọc tệp MVP Orbit">
   <script type="application/ld+json">{
@@ -29,7 +29,7 @@
   "@type": "WebPage",
   "url": "https://mvporbit.dev/privacy.html",
   "name": "Quyền riêng tư và dữ liệu gửi cho AI | MVP Orbit",
-  "description": "Tìm hiểu dữ liệu MVP Orbit gửi cho coding agent, cách tắt shared context, quyền truy cập của từng agent và giới hạn của Privacy khi chia sẻ màn hình.",
+  "description": "Tìm hiểu Project Trust, Orbit Security Scanner, dữ liệu MVP Orbit gửi cho coding agent, Agent SQL Log và giới hạn của chế độ Privacy khi chia sẻ màn hình.",
   "inLanguage": "vi",
   "primaryImageOfPage": "https://mvporbit.dev/share-privacy.jpg",
   "isPartOf": {
@@ -39,16 +39,16 @@
   }
 }</script>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/theme.css?v=a1d3c8c8">
-  <link rel="stylesheet" href="assets/site.css?v=a1d3c8c8">
+  <link rel="stylesheet" href="assets/theme.css?v=cb7e54a7">
+  <link rel="stylesheet" href="assets/site.css?v=cb7e54a7">
   <!-- After the styles, so the browser finishes them before any deferred script reads them. -->
   <script>
     try {
       if (localStorage.getItem('orbit.theme') === 'light') document.documentElement.dataset.theme = 'light'
     } catch {}
   </script>
-  <script defer src="assets/i18n.js?v=a1d3c8c8"></script>
-  <script defer src="assets/site.js?v=a1d3c8c8"></script>
+  <script defer src="assets/i18n.js?v=cb7e54a7"></script>
+  <script defer src="assets/site.js?v=cb7e54a7"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-i18n="skip">Tới nội dung</a>
@@ -57,11 +57,11 @@
     <a class="brand" href="./"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
     <nav id="menu" aria-label="Điều hướng chính" data-label="navigation">
       <a href="./#workspace">Workspace</a>
+      <a href="./#unique" data-i18n="uniqueNav">Khác biệt</a>
+      <a href="./#security" data-i18n="securityNav">Bảo mật</a>
       <a href="./#workflow" data-i18n="workflow">Quy trình</a>
       <a href="./#features" data-i18n="featuresNav">Tính năng</a>
       <a href="./#demo">Demo</a>
-      <a href="./#providers">CLI</a>
-      <a href="./#privacy" data-i18n="privacy">Quyền riêng tư</a>
       <a href="./#faq" data-i18n="faq">Hỏi đáp</a>
     </nav>
     <a class="github" href="https://github.com/peter-minhnn/mvp-orbit-landing-page" aria-label="GitHub của trang giới thiệu MVP Orbit" title="GitHub · mvp-orbit-landing-page">
@@ -85,7 +85,7 @@
 <main id="main">
 <article class="legal-body">
       <h1 data-i18n="privacyHeading">Quyền riêng tư và ranh giới dữ liệu</h1>
-      <p data-i18n="privacyIntro">Trang này ghi nhận cách MVP Orbit xử lý dữ liệu cục bộ, dữ liệu gửi tới các coding agent CLI và giới hạn của chế độ Privacy khi chia sẻ màn hình.</p>
+      <p data-i18n="privacyIntro">Trang này ghi nhận cách MVP Orbit xử lý dữ liệu cục bộ, cơ chế Project Trust và Security Scanner, dữ liệu gửi tới coding agent CLI và giới hạn của chế độ Privacy khi chia sẻ màn hình.</p>
 
       <div>
         <h2 data-i18n="agentData">1. Dữ liệu gửi cho coding agent</h2>
@@ -93,25 +93,31 @@
       </div>
 
       <div>
-        <h2 data-i18n="access">2. Quyền của từng agent và cơ sở dữ liệu</h2>
-        <p data-i18n="auto">Auto-approve bật mặc định và ghi lại các thao tác tự duyệt. Công cụ đọc có thể mở cả tệp chứa thông tin xác thực trong thư mục của tác vụ. Với Auto-approve, ứng dụng vẫn hỏi trước khi commit, push, triển khai hoặc xóa dữ liệu quan trọng.</p>
-        <p data-i18n="full">Full access mặc định tắt. Nếu bạn bật cho một agent, Orbit tự duyệt cả yêu cầu commit và push của agent đó. Orbit vẫn hỏi trước mỗi lần ghi tệp ra ngoài các thư mục được phép. Grok dùng thiết lập phê duyệt riêng. Kết nối và mật khẩu trong Database view chỉ dành cho bạn, không bao giờ cấp cho agent hay terminal. Secrets có quy tắc riêng dưới đây.</p>
-        <p data-i18n="secretsAccess">Secrets đang thử nghiệm. Agent chỉ dùng được bộ khóa database mà bạn cho phép. Quyền này bật sẵn cho bộ khóa Dev và Staging mới tạo, tắt với Production và bộ khóa nhập từ tệp chia sẻ. Orbit tự kết nối và không đưa giá trị của khóa cho agent. SELECT chạy ngay. Các lệnh SQL khác chờ bạn duyệt trên thẻ của Orbit, kể cả khi bật Auto-approve hoặc Full access. Kết quả truy vấn được gửi tới nhà cung cấp của agent và không được che, nên hãy tránh dùng với dữ liệu cá nhân thật.</p>
+        <h2 data-i18n="projectTrustHeading">2. Project Trust và Orbit Security Scanner</h2>
+        <p data-i18n="projectTrustBody">Mọi dự án mới gắn vào đều ở trạng thái Restricted cho tới khi bạn xác nhận tin cậy. Khi đọc Git, Orbit tắt hook và filter của repo; trước khi commit, push, fetch hay pull trong dự án Restricted, ứng dụng liệt kê chương trình Git có thể gọi và hỏi lại một lần. Codex nhận sandbox chỉ đọc và phải hỏi mọi lệnh; Claude Code tắt project hooks và hỏi công cụ hành động; Grok và Antigravity không khởi chạy ở dự án Restricted. Thu hồi tin cậy sẽ dừng phiên đang chạy. Trusted chỉ xác nhận nguồn gốc dự án và không đảm bảo mã nguồn an toàn.</p>
+        <p data-i18n="scannerPrivacyBody">Security Scanner quét tĩnh script cài đặt trong package.json và so sánh thay đổi hook, cấu hình MCP hay agent sau Orbit Pull/Sync hoàn toàn trên máy, không thực thi mã và không gửi dữ liệu ra ngoài. Runtime Security, Security timeline 10 phút, Security center và Approval insights 30 ngày chỉ lưu mã phân loại cục bộ, không sao chép nội dung lệnh hay mật khẩu và không có telemetry. Bạn có thể xem trước và xóa từng nhóm dữ liệu lịch sử trong Security center → Local data.</p>
+      </div>
+
+      <div>
+        <h2 data-i18n="access">3. Quyền của từng agent và cơ sở dữ liệu</h2>
+        <p data-i18n="auto">Bạn chọn chế độ quyền ngay trong cuộc trò chuyện: Ask for approval, Accept edits, Approve for me hoặc Full access. Approve for me bật mặc định, ghi lại thao tác tự duyệt và vẫn hỏi trước khi commit, push, chạy lệnh ra mạng, sửa tệp cấu hình nhạy cảm hoặc xóa mã nguồn. Ứng dụng tự từ chối bắt đầu nếu cài đặt vừa tăng quyền cao hơn mức hiển thị.</p>
+        <p data-i18n="full">Full access mặc định tắt và chỉ bật được trong dự án Trusted sau khi xác nhận riêng cho agent. Orbit vẫn hỏi trước khi ghi tệp ngoài thư mục được phép. Grok dùng thiết lập phê duyệt riêng. Kết nối và mật khẩu trong Database view chỉ dành cho bạn, không bao giờ cấp cho agent hay terminal. Secrets có quy tắc riêng dưới đây.</p>
+        <p data-i18n="secretsAccess">Secrets đang thử nghiệm. Agent chỉ dùng được bộ khóa database mà bạn cho phép theo từng bộ khóa hoặc từng môi trường (mặc định bật cho Dev và Staging mới tạo, tắt với Production và bộ khóa nhập từ tệp chia sẻ). Orbit tự kết nối và không đưa giá trị khóa cho agent. SELECT chạy ngay; mọi lệnh SQL khác luôn chờ bạn duyệt trên thẻ của Orbit kèm xem trước dòng bị sửa, kể cả khi bật Full access. Agent SQL Log lưu lịch sử 30 ngày với giá trị, số và chú thích đã che thành dấu ?. Kết quả truy vấn gửi tới nhà cung cấp của agent không được che, nên hãy tránh dùng với dữ liệu cá nhân thật.</p>
         <p data-i18n="browserAccess">Trong một tác vụ, agent có thể mở và thao tác trên trang web trong Orbit browser mà không hỏi từng bước. Bạn tự nhập mật khẩu và thông tin thanh toán. Dữ liệu duyệt web của agent tách riêng với của bạn. Nội dung trang web vẫn có thể chứa chỉ dẫn tác động đến agent.</p>
       </div>
 
       <div>
-        <h2 data-i18n="limits">3. Giới hạn của chế độ Privacy khi chia sẻ màn hình</h2>
+        <h2 data-i18n="limits">4. Giới hạn của chế độ Privacy khi chia sẻ màn hình</h2>
         <p data-i18n="limitsBody">Privacy trong File reader mặc định tắt. Khi bật, ứng dụng ẩn đường dẫn và bản xem trước. Với định dạng được hỗ trợ, chọn Show masked preview để xem bản đã che giá trị. Hãy kiểm tra lại nội dung trước khi chia sẻ. Chế độ này không che nội dung bạn đã mở sẵn trong cửa sổ terminal ngoài Orbit hoặc nội dung đã hiển thị trước khi bật Privacy.</p>
       </div>
 
       <div>
-        <h2 data-i18n="privateReports">4. Báo lỗi riêng tư</h2>
+        <h2 data-i18n="privateReports">5. Báo lỗi riêng tư</h2>
         <p data-i18n="privateReportsBody">Không gửi khóa API, đường dẫn cá nhân, tên khách hàng hay ảnh chụp màn hình chứa dữ liệu thật lên issue công khai. Khi cần báo cáo lỗi bảo mật hoặc sự cố có dữ liệu nhạy cảm, gửi trực tiếp qua kênh báo lỗi riêng trước khi công khai thông tin.</p>
       </div>
 
       <div>
-        <h2 data-i18n="stars">5. Số sao GitHub trên website</h2>
+        <h2 data-i18n="stars">6. Số sao GitHub trên website</h2>
         <p data-i18n="starsBody">Để hiển thị số sao của kho mã trang giới thiệu, trình duyệt gửi yêu cầu đến api.github.com. GitHub nhận địa chỉ IP của kết nối. Website không gửi cookie, địa chỉ trang đang xem hay dữ liệu từ ứng dụng trong yêu cầu này. Trình duyệt lưu số sao và thời điểm cập nhật để dùng lại trong một giờ.</p>
       </div>
 
@@ -122,10 +128,12 @@
   <div class="wrap">
     <div>
       <a class="brand" href="./"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
-      <p data-i18n="tagline">Workspace desktop cho nhiều kho Git và coding agent.</p>
+      <p data-i18n="tagline">Workspace desktop đa kho Git và bảo mật cục bộ cho coding agent.</p>
     </div>
     <nav aria-labelledby="foot-product">
       <h2 id="foot-product" data-i18n="footProduct">Sản phẩm</h2>
+      <a href="./#unique" data-i18n="uniqueNav">Khác biệt</a>
+      <a href="./#security" data-i18n="securityNav">Bảo mật</a>
       <a href="./#workflow" data-i18n="workflow">Quy trình</a>
       <a href="./#features" data-i18n="featuresNav">Tính năng</a>
       <a href="./#demo">Demo</a>

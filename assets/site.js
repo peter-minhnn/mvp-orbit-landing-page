@@ -535,10 +535,99 @@ function forms() {
 }
 forms()
 
+// Interactive Security Showcase tabs and Restricted/Trusted preview toggle.
+const secTabs = [...document.querySelectorAll('[data-sec]')]
+const trustPanel = document.querySelector('#sec-panel-trust')
+const trustCopy = {
+  vi: {
+    restricted: {
+      badge: 'Restricted',
+      gitRead: 'Tắt hook & filter của repo',
+      gitWrite: 'Liệt kê .husky/pre-commit và hỏi trước',
+      codex: 'read-only sandbox · hỏi mọi lệnh',
+      claude: 'Ép hỏi lệnh ghi/chạy · tắt project hooks',
+      otherAgents: 'Chặn khởi chạy ở repo Restricted',
+      note: 'Mọi repo mới gắn vào hoặc bị thay thư mục tại cùng đường dẫn đều tự động trở về Restricted.'
+    },
+    trusted: {
+      badge: 'Trusted',
+      gitRead: 'Vẫn tắt hook & filter khi đọc trạng thái',
+      gitWrite: 'Chạy theo cấu hình Git của bạn',
+      codex: 'Theo mức quyền bạn chọn trong Chat',
+      claude: 'Chặn project settings rủi ro khi cần',
+      otherAgents: 'Được phép mở theo thiết lập từng agent',
+      note: 'Trusted chỉ xác nhận nguồn gốc dự án, không đảm bảo mã nguồn an toàn. Bấm Thu hồi tin cậy sẽ dừng phiên đang chạy ngay lập tức.'
+    }
+  },
+  en: {
+    restricted: {
+      badge: 'Restricted',
+      gitRead: 'Project hooks & filters disabled',
+      gitWrite: 'Lists .husky/pre-commit and asks once',
+      codex: 'read-only sandbox · asks before every command',
+      claude: 'Ask rules on acting tools · project hooks off',
+      otherAgents: 'Blocked from starting in Restricted repos',
+      note: 'Every newly attached repo — or a different folder swapped into the same path — starts Restricted.'
+    },
+    trusted: {
+      badge: 'Trusted',
+      gitRead: 'Still disables repo hooks & filters on read',
+      gitWrite: 'Runs with your normal Git configuration',
+      codex: 'Follows the access mode chosen in Chat',
+      claude: 'Still guards risky project settings when needed',
+      otherAgents: 'Available under each agent’s own settings',
+      note: 'Trusted confirms origin only and never guarantees code is safe. Revoking trust ends active sessions immediately.'
+    }
+  }
+}
+function renderTrustMode(mode) {
+  if (!trustPanel) return
+  trustPanel.dataset.trustState = mode
+  const copy = trustCopy[root.lang][mode]
+  trustPanel.querySelector('[data-trust-badge]').textContent = copy.badge
+  for (const el of trustPanel.querySelectorAll('[data-trust-text]')) {
+    el.textContent = copy[el.dataset.trustText]
+  }
+  trustPanel.querySelector('[data-trust-note]').textContent = copy.note
+  for (const btn of trustPanel.querySelectorAll('[data-trust-mode]')) {
+    btn.setAttribute('aria-pressed', btn.dataset.trustMode === mode)
+  }
+}
+if (secTabs.length) {
+  function selectSecTab(tab) {
+    for (const button of secTabs) {
+      const active = button === tab
+      button.setAttribute('aria-selected', active)
+      const panel = document.getElementById(button.getAttribute('aria-controls'))
+      panel.hidden = !active
+      if (active) transition(panel, {opacity: [.45, 1], transform: ['translateY(6px)', 'none']}, .28)
+    }
+  }
+  for (const [i, tab] of secTabs.entries()) {
+    tab.onclick = () => selectSecTab(tab)
+    tab.onkeydown = e => {
+      const delta = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key]
+      if (!delta) return
+      e.preventDefault()
+      const next = secTabs[(i + delta + secTabs.length) % secTabs.length]
+      next.focus()
+      selectSecTab(next)
+    }
+  }
+  for (const btn of trustPanel.querySelectorAll('[data-trust-mode]')) {
+    btn.onclick = () => {
+      if (trustPanel.dataset.trustState === btn.dataset.trustMode) return
+      renderTrustMode(btn.dataset.trustMode)
+      transition(trustPanel.querySelector('.mock-rules'), {opacity: [.55, 1]}, .24)
+    }
+  }
+}
+
 document.addEventListener('orbit-language', () => {
   theme.setAttribute('aria-label', localized('Dùng giao diện sáng', 'Use light theme'))
   if (video) video.querySelector('track').track.mode = localized('disabled', 'showing')
   if (flow) describeView(flow.dataset.stage)
+  if (trustPanel) renderTrustMode(trustPanel.dataset.trustState || 'restricted')
   for (const shot of document.querySelectorAll('.block .shot')) labelShot(shot)
 })
 setupLanguage()

@@ -3,7 +3,7 @@ const { chromium } = require('playwright')
 const { pathToFileURL } = require('node:url')
 const { resolve } = require('node:path')
 const cards = [
-  ['share.jpg', 'Một tác vụ,<br>nhiều kho Git.', 'review'],
+  ['share.jpg', 'Nhiều kho Git.<br>Một quyền kiểm soát.', 'review'],
   ['share-privacy.jpg', 'Quyền riêng tư<br>và dữ liệu', 'privacy'],
   ['share-terms.jpg', 'Điều khoản<br>dùng thử beta', 'workspace'],
   ['assets/client/orbit-demo-poster.jpg', '', 'review'],
@@ -27,7 +27,7 @@ async function generate() {
         <style>
           body { margin:0; background:var(--color-bg-app); color:var(--color-text-primary); font: 600 35px var(--font-ui); letter-spacing:-.022em }
           div { display:flex; align-items:center; gap:15px; position:absolute; top:83px; left:65px }
-          h1 { margin:0; font-size:68px; line-height:1.12; letter-spacing:-.032em; position:absolute; top:214px; left:65px }
+          h1 { margin:0; font-size:44px; line-height:1.18; letter-spacing:-.032em; position:absolute; top:235px; left:65px; max-width:485px }
           section { position:absolute; top:70px; left:560px; width:900px; overflow:hidden; border-radius:16px; box-shadow:0 0 0 2px var(--color-border-strong),0 26px 78px #0005 }
           section img { display:block; width:100% }
           p { position:absolute; left:65px; bottom:80px; font: 26px var(--font-mono); letter-spacing:0; color:var(--color-accent) }

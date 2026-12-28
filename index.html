@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="indexTitle">MVP Orbit – Ứng dụng desktop cho nhiều kho Git</title>
-  <meta name="description" content="Mở nhiều repo Git trong một workspace, giao việc cho coding agent và duyệt diff theo từng repo. Xem demo MVP Orbit trong 60 giây và đăng ký thử beta.">
+  <title data-i18n="indexTitle">MVP Orbit – Workspace desktop đa kho Git và bảo mật cho coding agent</title>
+  <meta name="description" content="Chạy Codex và Claude Code song song trên nhiều kho Git độc lập không cần monorepo. Mọi repo mới mở ở chế độ Restricted, AI truy vấn database không bao giờ thấy mật khẩu.">
   <meta name="theme-color" content="#141517">
   <link rel="canonical" href="https://mvporbit.dev/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MVP Orbit">
   <meta property="og:locale" content="vi_VN">
-  <meta property="og:title" content="MVP Orbit – Ứng dụng desktop cho nhiều kho Git">
-  <meta property="og:description" content="Mở nhiều repo Git trong một workspace, giao việc cho coding agent và duyệt diff theo từng repo. Xem demo MVP Orbit trong 60 giây và đăng ký thử beta.">
+  <meta property="og:title" content="MVP Orbit – Workspace desktop đa kho Git và bảo mật cho coding agent">
+  <meta property="og:description" content="Chạy Codex và Claude Code song song trên nhiều kho Git độc lập không cần monorepo. Mọi repo mới mở ở chế độ Restricted, AI truy vấn database không bao giờ thấy mật khẩu.">
   <meta property="og:url" content="https://mvporbit.dev/">
   <meta property="og:image" content="https://mvporbit.dev/share.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -20,16 +20,16 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="MVP Orbit hiển thị thay đổi ở orbit-api và orbit-web">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MVP Orbit – Ứng dụng desktop cho nhiều kho Git">
-  <meta name="twitter:description" content="Mở nhiều repo Git trong một workspace, giao việc cho coding agent và duyệt diff theo từng repo. Xem demo MVP Orbit trong 60 giây và đăng ký thử beta.">
+  <meta name="twitter:title" content="MVP Orbit – Workspace desktop đa kho Git và bảo mật cho coding agent">
+  <meta name="twitter:description" content="Chạy Codex và Claude Code song song trên nhiều kho Git độc lập không cần monorepo. Mọi repo mới mở ở chế độ Restricted, AI truy vấn database không bao giờ thấy mật khẩu.">
   <meta name="twitter:image" content="https://mvporbit.dev/share.jpg">
   <meta name="twitter:image:alt" content="MVP Orbit hiển thị thay đổi ở orbit-api và orbit-web">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
   "url": "https://mvporbit.dev/",
-  "name": "MVP Orbit – Ứng dụng desktop cho nhiều kho Git",
-  "description": "Mở nhiều repo Git trong một workspace, giao việc cho coding agent và duyệt diff theo từng repo. Xem demo MVP Orbit trong 60 giây và đăng ký thử beta.",
+  "name": "MVP Orbit – Workspace desktop đa kho Git và bảo mật cho coding agent",
+  "description": "Chạy Codex và Claude Code song song trên nhiều kho Git độc lập không cần monorepo. Mọi repo mới mở ở chế độ Restricted, AI truy vấn database không bao giờ thấy mật khẩu.",
   "inLanguage": "vi",
   "primaryImageOfPage": "https://mvporbit.dev/share.jpg",
   "isPartOf": {
@@ -46,25 +46,25 @@
       "Windows"
     ],
     "applicationCategory": "DeveloperApplication",
-    "description": "Mở nhiều repo Git trong một workspace, giao việc cho coding agent và duyệt diff theo từng repo. Xem demo MVP Orbit trong 60 giây và đăng ký thử beta.",
+    "description": "Chạy Codex và Claude Code song song trên nhiều kho Git độc lập không cần monorepo. Mọi repo mới mở ở chế độ Restricted, AI truy vấn database không bao giờ thấy mật khẩu.",
     "screenshot": "https://mvporbit.dev/assets/screens/review.png"
   }
 }</script>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/theme.css?v=a1d3c8c8">
-  <link rel="stylesheet" href="assets/site.css?v=a1d3c8c8">
+  <link rel="stylesheet" href="assets/theme.css?v=cb7e54a7">
+  <link rel="stylesheet" href="assets/site.css?v=cb7e54a7">
   <!-- After the styles, so the browser finishes them before any deferred script reads them. -->
   <script>
     try {
       if (localStorage.getItem('orbit.theme') === 'light') document.documentElement.dataset.theme = 'light'
     } catch {}
   </script>
-  <script defer src="assets/i18n.js?v=a1d3c8c8"></script>
+  <script defer src="assets/i18n.js?v=cb7e54a7"></script>
   <script defer src="assets/vendor/motion-mini.min.js"></script>
-  <script defer src="assets/site.js?v=a1d3c8c8"></script>
+  <script defer src="assets/site.js?v=cb7e54a7"></script>
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/scroll.js?v=a1d3c8c8"></script>
+  <script defer src="assets/scroll.js?v=cb7e54a7"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-i18n="skip">Tới nội dung</a>
@@ -73,11 +73,11 @@
     <a class="brand" href="#top"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
     <nav id="menu" aria-label="Điều hướng chính" data-label="navigation">
       <a href="#workspace">Workspace</a>
+      <a href="#unique" data-i18n="uniqueNav">Khác biệt</a>
+      <a href="#security" data-i18n="securityNav">Bảo mật</a>
       <a href="#workflow" data-i18n="workflow">Quy trình</a>
       <a href="#features" data-i18n="featuresNav">Tính năng</a>
       <a href="#demo">Demo</a>
-      <a href="#providers">CLI</a>
-      <a href="#privacy" data-i18n="privacy">Quyền riêng tư</a>
       <a href="#faq" data-i18n="faq">Hỏi đáp</a>
     </nav>
     <a class="github" href="https://github.com/peter-minhnn/mvp-orbit-landing-page" aria-label="GitHub của trang giới thiệu MVP Orbit" title="GitHub · mvp-orbit-landing-page">
@@ -100,10 +100,11 @@
 </header>
 <main id="main">
   <section class="hero">
-    <h1 data-i18n="hero">Một tác vụ, nhiều kho Git.</h1>
-    <p data-i18n="intro">Mở API và web trong cùng một workspace trên MVP Orbit. Giao việc cho AI và xem thay đổi ở từng repo ngay trên desktop.</p>
+    <h1 data-i18n="hero">Nhiều kho Git. Một quyền kiểm soát.</h1>
+    <p data-i18n="intro">Chạy Codex và Claude Code song song trên nhiều repo độc lập mà không cần monorepo. Mọi repo mới đều mở ở chế độ Restricted, và AI truy vấn database không bao giờ thấy mật khẩu.</p>
     <div class="actions">
       <a class="btn primary" href="#beta"><span data-i18n="signup">Đăng ký dùng thử beta</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke-linejoin="round"/></svg></a>
+      <a class="btn" href="#security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z" stroke-linejoin="round"/></svg><span data-i18n="exploreSecurity">Xem lá chắn Project Trust</span></a>
       <a class="btn" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4l13 8-13 8z"/></svg><span data-i18n="watch">Xem demo 60 giây</span></a>
     </div>
     <div id="workspace">
@@ -147,7 +148,183 @@
       <p id="statement" aria-live="polite">Codex sửa API trong khi Claude Code cập nhật trang web.</p>
       <div class="display">
         <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>demo-shop</span></div>
-        <a class="shot" href="assets/screens/split.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Codex và Claude Code trong hai Chat cạnh nhau"><img src="assets/screens/split.png?v=a1d3c8c8" width="2720" height="1616" fetchpriority="high" alt="Codex và Claude Code trong hai Chat cạnh nhau"></a>
+        <a class="shot" href="assets/screens/split.png?v=cb7e54a7" aria-label="Phóng to ảnh. Codex và Claude Code trong hai Chat cạnh nhau"><img src="assets/screens/split.png?v=cb7e54a7" width="2720" height="1616" fetchpriority="high" alt="Codex và Claude Code trong hai Chat cạnh nhau"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="unique">
+    <div class="lead">
+      <h2 data-i18n="uniqueTitle">Những điều app coding agent khác thường bỏ ngỏ</h2>
+      <p data-i18n="uniqueBody">Orbit không chỉ bọc thêm khung chat cho CLI. Ứng dụng giải quyết bốn điểm nghẽn thực tế khi bạn giao mã nguồn và dữ liệu thật cho nhiều agent mỗi ngày.</p>
+    </div>
+    <div class="edge-grid">
+      <article class="edge-card">
+        <div class="edge-head">
+          <span class="edge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z" stroke-linejoin="round"/><path d="m9.5 12 1.8 1.8L15 10" stroke-linejoin="round"/></svg></span>
+          <span class="edge-meta" data-i18n="edge1Meta">Restricted mặc định</span>
+        </div>
+        <h3 data-i18n="edge1Title">Mở repo lạ mà không sợ chạy lén</h3>
+        <p data-i18n="edge1Body">Mọi repo mới gắn vào đều ở trạng thái Restricted. Git đọc trạng thái không chạy hook hay filter của dự án; mọi lệnh ghi đều liệt kê trước chương trình sắp chạy. Codex tự khóa sandbox chỉ đọc và hỏi mọi lệnh, Claude Code tắt hook, còn Grok và Antigravity bị chặn khởi chạy cho tới khi bạn tin cậy.</p>
+        <div class="edge-fact" data-i18n="edge1Fact">Thu hồi tin cậy lập tức dừng phiên Codex và Claude đang chạy.</div>
+      </article>
+
+      <article class="edge-card">
+        <div class="edge-head">
+          <span class="edge-icon accent-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+          <span class="edge-meta" data-i18n="edge2Meta">Keychain + SQL Log</span>
+        </div>
+        <h3 data-i18n="edge2Title">AI truy vấn database mà không thấy mật khẩu</h3>
+        <p data-i18n="edge2Body">Mật khẩu nằm trong macOS Keychain hoặc Windows Credential Manager, mở bằng Touch ID hay Windows Hello. Orbit tự mở kết nối thay cho agent: SELECT chạy ngay, còn INSERT, UPDATE, DELETE luôn dừng trên thẻ duyệt của Orbit kèm xem trước dòng bị sửa — kể cả khi bật Full access.</p>
+        <div class="edge-fact" data-i18n="edge2Fact">Agent SQL Log lưu 30 ngày toàn bộ câu lệnh đã che sạch giá trị.</div>
+      </article>
+
+      <article class="edge-card">
+        <div class="edge-head">
+          <span class="edge-icon accent-green" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/><path d="M7 9h0M17 9h0M7 13h0M17 13h0"/></svg></span>
+          <span class="edge-meta" data-i18n="edge3Meta">Không cần monorepo</span>
+        </div>
+        <h3 data-i18n="edge3Title">Hai repo, hai agent, một quyền kiểm soát tại chỗ</h3>
+        <p data-i18n="edge3Body">Mỗi kho giữ nguyên thư mục và lịch sử Git riêng. Chạy Codex và Claude Code cạnh nhau, đổi mức quyền ngay trong ô chat (Ask, Accept edits, Approve for me, Full access), bật Fast cho riêng một tác vụ và đổi tài khoản ngay khi chạm hạn mức.</p>
+        <div class="edge-fact" data-i18n="edge3Fact">Backend tự từ chối chạy nếu mức quyền vừa tăng cao hơn mức đang hiển thị.</div>
+      </article>
+
+      <article class="edge-card">
+        <div class="edge-head">
+          <span class="edge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z" stroke-linejoin="round"/><path d="M12 5v14M4 12h8M7 9l1.5 1.5L7 12M15 9h3M15 13h3"/></svg></span>
+          <span class="edge-meta" data-i18n="edge4Meta">8 khung PTY + Hunk stage</span>
+        </div>
+        <h3 data-i18n="edge4Title">Kiểm chứng ngay trong một ứng dụng desktop</h3>
+        <p data-i18n="edge4Body">Chia tối đa 8 khung Terminal trong một tab rồi chuột phải gửi đoạn log vào Chat. Stage từng block diff có đối chiếu chống ghi đè, gộp commit nhiều repo bằng Change sets, thử API từ OpenAPI và xem localhost trong trình duyệt tách riêng dữ liệu với agent.</p>
+        <div class="edge-fact" data-i18n="edge4Fact">Mọi dữ liệu bảo mật và quét dự án đều chạy cục bộ, không gửi telemetry.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap block band" id="security">
+    <div class="sec-grid">
+      <div class="sec-copy">
+        <h2 data-i18n="secHeading">Lá chắn cục bộ cho kỷ nguyên coding agent</h2>
+        <p data-i18n="secIntro">Clone một repo mới về máy và mở AI ngay là rủi ro thật: từ script postinstall, Git hook đến lệnh gửi dữ liệu ra ngoài. Orbit đặt lớp kiểm soát tại chỗ trước khi bạn tin cậy — hoàn toàn trên máy, không telemetry.</p>
+        <div class="sec-tabs" role="tablist" aria-label="Các lớp bảo vệ trong MVP Orbit" data-label="securityTabs">
+          <button role="tab" aria-selected="true" aria-controls="sec-panel-trust" id="sec-tab-trust" data-sec="trust">
+            <strong data-i18n="secTab1Title">1. Project Trust mặc định Restricted</strong>
+            <span data-i18n="secTab1Sub">Khóa Git hook, ép Codex sandbox chỉ đọc, chặn agent không kiểm soát được và thu hồi tin cậy tức thì.</span>
+          </button>
+          <button role="tab" aria-selected="false" aria-controls="sec-panel-scanner" id="sec-tab-scanner" data-sec="scanner">
+            <strong data-i18n="secTab2Title">2. Quét script cài đặt &amp; Review Pull</strong>
+            <span data-i18n="secTab2Sub">Quét tĩnh package.json trước khi tin cậy và báo ngay khi pull làm đổi .husky, .mcp.json hay cấu hình agent.</span>
+          </button>
+          <button role="tab" aria-selected="false" aria-controls="sec-panel-runtime" id="sec-tab-runtime" data-sec="runtime">
+            <strong data-i18n="secTab3Title">3. Timeline 10 phút &amp; Security Center</strong>
+            <span data-i18n="secTab3Sub">Gắn cờ yêu cầu rủi ro, xâu chuỗi tín hiệu phiên chạy, tổng hợp 30 ngày duyệt lệnh và dọn dữ liệu cục bộ theo nhóm.</span>
+          </button>
+        </div>
+        <p class="sec-honest" data-i18n="secHonest">Minh bạch: Trusted chỉ xác nhận bạn biết nguồn gốc repo, không đảm bảo mã nguồn an toàn. Tín hiệu kết nối mạng TCP hiện được lấy mẫu trên macOS và chỉ mang tính cảnh báo để bạn tự kiểm tra.</p>
+      </div>
+
+      <div class="sec-stage">
+        <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>MVP Orbit · Security</span></div>
+        <div class="sec-body">
+          <div id="sec-panel-trust" class="sec-panel" role="tabpanel" aria-labelledby="sec-tab-trust" data-trust-state="restricted">
+            <div class="mock-bar">
+              <div class="mock-repo">
+                <span class="mock-dot"></span>
+                <code>orbit-api</code>
+                <span class="mock-pill" data-trust-badge>Restricted</span>
+              </div>
+              <div class="trust-toggle" role="group" aria-label="Thử chuyển trạng thái tin cậy" data-label="trustSwitch">
+                <button type="button" aria-pressed="true" data-trust-mode="restricted">Restricted</button>
+                <button type="button" aria-pressed="false" data-trust-mode="trusted">Trusted</button>
+              </div>
+            </div>
+            <ul class="mock-rules">
+              <li>
+                <span class="rule-name">Git reads &amp; status</span>
+                <span class="rule-val" data-trust-text="gitRead" data-i18n="trustGitReadRestricted">Tắt hook &amp; filter của repo</span>
+              </li>
+              <li>
+                <span class="rule-name">Git commit / push / pull</span>
+                <span class="rule-val" data-trust-text="gitWrite" data-i18n="trustGitWriteRestricted">Liệt kê .husky/pre-commit và hỏi trước</span>
+              </li>
+              <li>
+                <span class="rule-name">Codex</span>
+                <span class="rule-val" data-trust-text="codex" data-i18n="trustCodexRestricted">read-only sandbox · hỏi mọi lệnh</span>
+              </li>
+              <li>
+                <span class="rule-name">Claude Code</span>
+                <span class="rule-val" data-trust-text="claude" data-i18n="trustClaudeRestricted">Ép hỏi lệnh ghi/chạy · tắt project hooks</span>
+              </li>
+              <li>
+                <span class="rule-name">Grok &amp; Antigravity</span>
+                <span class="rule-val" data-trust-text="otherAgents" data-i18n="trustOtherRestricted">Chặn khởi chạy ở repo Restricted</span>
+              </li>
+            </ul>
+            <div class="mock-note" data-trust-note data-i18n="trustNoteRestricted">Mọi repo mới gắn vào hoặc bị thay thư mục tại cùng đường dẫn đều tự động trở về Restricted.</div>
+          </div>
+
+          <div id="sec-panel-scanner" class="sec-panel" role="tabpanel" aria-labelledby="sec-tab-scanner" hidden>
+            <div class="mock-bar">
+              <div class="mock-repo">
+                <span class="mock-dot warn"></span>
+                <code data-i18n="scanTitle">Source control → Security</code>
+              </div>
+              <span class="mock-pill warn" data-i18n="scanStatic">Quét tĩnh · không chạy mã</span>
+            </div>
+            <div class="mock-card warn">
+              <div class="mock-card-top">
+                <strong>package.json · postinstall</strong>
+                <span class="mock-code" data-i18n="scanRisk">Cần kiểm tra</span>
+              </div>
+              <p data-i18n="scanPkgBody">Phát hiện chuỗi tải từ mạng nối thẳng vào shell trong script cài đặt. Orbit không thực thi script và không gửi nội dung tệp ra ngoài.</p>
+            </div>
+            <div class="mock-card">
+              <div class="mock-card-top">
+                <strong data-i18n="scanPullHead">Review pull · vừa thay đổi sau git pull</strong>
+                <span class="mock-code" data-i18n="scanPullCount">2 mục</span>
+              </div>
+              <div class="mock-chips">
+                <code>.husky/pre-push</code>
+                <code>.mcp.json</code>
+              </div>
+              <p data-i18n="scanPullBody">So sánh trước và sau Orbit Pull hoặc Sync để bạn thấy ngay hook, cấu hình MCP, .envrc hay thiết lập agent mới bị sửa.</p>
+            </div>
+          </div>
+
+          <div id="sec-panel-runtime" class="sec-panel" role="tabpanel" aria-labelledby="sec-tab-runtime" hidden>
+            <div class="mock-bar">
+              <div class="mock-repo">
+                <span class="mock-dot danger"></span>
+                <code data-i18n="rtTitle">Security timeline · cửa sổ 10 phút</code>
+              </div>
+              <span class="mock-pill danger" data-i18n="rtBadge">3 tín hiệu liên kết</span>
+            </div>
+            <ol class="mock-timeline">
+              <li>
+                <time>14:02:11</time>
+                <div>
+                  <strong data-i18n="rtStep1">Đã duyệt đọc tệp nhạy cảm</strong>
+                  <span data-i18n="rtStep1Sub">Yêu cầu đọc tệp cấu hình môi trường trong cùng phiên agent</span>
+                </div>
+              </li>
+              <li>
+                <time>14:04:38</time>
+                <div>
+                  <strong data-i18n="rtStep2">Thay đổi metadata tệp cấu hình được theo dõi</strong>
+                  <span data-i18n="rtStep2Sub">Ghi nhận trên .claude/settings.json mà không cần đọc nội dung tệp</span>
+                </div>
+              </li>
+              <li>
+                <time>14:05:02</time>
+                <div>
+                  <strong data-i18n="rtStep3">Phát hiện kết nối TCP ngoài cổng 443 (macOS)</strong>
+                  <span data-i18n="rtStep3Sub">Lấy mẫu nhóm tiến trình CLI — hiện thông báo không chặn để bạn xem lại</span>
+                </div>
+              </li>
+            </ol>
+            <div class="mock-note" data-i18n="rtFooter">Security center gom cảnh báo toàn workspace, hiển thị Approval insights 30 ngày và cho phép xóa từng loại lịch sử cục bộ.</div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -157,38 +334,38 @@
     <p><span data-i18n="beforeLocale">Thử thêm trường</span> <code>locale</code> <span data-i18n="afterLocale">vào API rồi hiển thị ngôn ngữ trên trang hồ sơ.</span></p>
     <div class="tour">
       <div class="step">
-        <h3><button aria-expanded="true" aria-controls="context" data-i18n="context">Chọn ngữ cảnh gửi đi</button></h3>
+        <h3><button aria-expanded="true" aria-controls="context" data-i18n="context">Chọn ngữ cảnh &amp; mức quyền tại chỗ</button></h3>
         <div id="context">
           <div class="step-body">
-            <p data-i18n="contextBody">Xem trước tên kho và đường dẫn bằng Preview context. Bạn có thể tắt shared context cho riêng tác vụ này.</p>
-            <a class="shot crop" style="--zoom: 1.77; --x: 22.8%; --y: 26%" href="assets/screens/context.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Bản xem trước ngữ cảnh trong New task"><img data-alt="contextImage" src="assets/screens/context.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Bản xem trước ngữ cảnh trong New task"></a>
+            <p data-i18n="contextBody">Xem trước tên kho và đường dẫn bằng Preview context, tắt shared context cho riêng tác vụ này, và chọn ngay chế độ Ask, Accept edits, Approve for me hay Fast ngay trong ô chat.</p>
+            <a class="shot crop" style="--zoom: 1.77; --x: 22.8%; --y: 26%" href="assets/screens/context.png?v=cb7e54a7" aria-label="Phóng to ảnh. Bản xem trước ngữ cảnh trong New task"><img data-alt="contextImage" src="assets/screens/context.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Bản xem trước ngữ cảnh trong New task"></a>
           </div>
         </div>
       </div>
       <div class="step">
-        <h3><button aria-expanded="false" aria-controls="approval" data-i18n="approval">Duyệt yêu cầu sửa tệp</button></h3>
+        <h3><button aria-expanded="false" aria-controls="approval" data-i18n="approval">Duyệt sửa tệp với cảnh báo rủi ro</button></h3>
         <div id="approval">
           <div class="step-body">
-            <p data-i18n="approvalBody">Ở phiên mẫu đã tắt Auto-approve, Codex chờ bạn cho phép sửa profile.ts. Bạn có thể từ chối hoặc dừng riêng repo web.</p>
-            <a class="shot crop" style="--zoom: 1.77; --x: 22.8%; --y: 27%" href="assets/screens/approval.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Yêu cầu sửa tệp trên orbit-web và nút Accept once"><img data-alt="approvalImage" src="assets/screens/approval.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Yêu cầu sửa tệp trên orbit-web và nút Accept once"></a>
+            <p data-i18n="approvalBody">Ở phiên mẫu tắt tự duyệt, Codex chờ bạn cho phép sửa profile.ts. Yêu cầu chạm tệp nhạy cảm hoặc ra mạng được gắn cờ ngay trên thẻ duyệt; bạn có thể từ chối hoặc dừng riêng kho web.</p>
+            <a class="shot crop" style="--zoom: 1.77; --x: 22.8%; --y: 27%" href="assets/screens/approval.png?v=cb7e54a7" aria-label="Phóng to ảnh. Yêu cầu sửa tệp trên orbit-web và nút Accept once"><img data-alt="approvalImage" src="assets/screens/approval.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Yêu cầu sửa tệp trên orbit-web và nút Accept once"></a>
           </div>
         </div>
       </div>
       <div class="step">
-        <h3><button aria-expanded="false" aria-controls="chat" data-i18n="tests">Đọc kết quả kiểm thử</button></h3>
+        <h3><button aria-expanded="false" aria-controls="chat" data-i18n="tests">Đọc kiểm thử &amp; stage từng block diff</button></h3>
         <div id="chat">
           <div class="step-body">
-            <p data-i18n="testsBody">Trong Chat, xem lệnh pnpm test và phần mã vừa sửa. Mở Review changes để đối chiếu diff của từng repo trước khi commit.</p>
-            <a class="shot crop" data-clip="tests" style="--zoom: 1.77; --x: 22.8%; --y: 22%" href="assets/screens/chat.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Kết quả kiểm thử và các dòng mã mới trong Chat"><img data-alt="chatImage" src="assets/screens/chat.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Kết quả kiểm thử và các dòng mã mới trong Chat"></a>
+            <p data-i18n="testsBody">Xem lệnh pnpm test và các dòng mã mới trong Chat. Mở Review changes để đối chiếu diff theo từng kho và stage riêng từng block mã nguồn trước khi commit.</p>
+            <a class="shot crop" data-clip="tests" style="--zoom: 1.77; --x: 22.8%; --y: 22%" href="assets/screens/chat.png?v=cb7e54a7" aria-label="Phóng to ảnh. Kết quả kiểm thử và các dòng mã mới trong Chat"><img data-alt="chatImage" src="assets/screens/chat.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Kết quả kiểm thử và các dòng mã mới trong Chat"></a>
           </div>
         </div>
       </div>
       <div class="step">
-        <h3><button aria-expanded="false" aria-controls="resume" data-i18n="resume">Mở lại Chat và làm tiếp</button></h3>
+        <h3><button aria-expanded="false" aria-controls="resume" data-i18n="resume">Mở lại Chat cũ, hàng đợi an toàn</button></h3>
         <div id="resume">
           <div class="step-body">
-            <p data-i18n="resumeBody">Sau khi mở lại Orbit, bạn có thể yêu cầu viết thêm test cho trường locale ngay trong cuộc trò chuyện cũ.</p>
-            <a class="shot crop" style="--zoom: 1.77; --x: 22.8%; --y: 27%" href="assets/screens/resume.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Yêu cầu viết thêm test trong phiên Chat đã mở lại"><img data-alt="resumeImage" src="assets/screens/resume.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Yêu cầu viết thêm test trong phiên Chat đã mở lại"></a>
+            <p data-i18n="resumeBody">Sau khi khởi động lại Orbit, tiếp tục yêu cầu viết thêm test ngay trong cuộc trò chuyện cũ. Tin nhắn đang xếp hàng được phục hồi ở trạng thái chờ bạn bấm gửi, không bao giờ tự chạy ngầm.</p>
+            <a class="shot crop" style="--zoom: 1.77; --x: 22.8%; --y: 27%" href="assets/screens/resume.png?v=cb7e54a7" aria-label="Phóng to ảnh. Yêu cầu viết thêm test trong phiên Chat đã mở lại"><img data-alt="resumeImage" src="assets/screens/resume.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Yêu cầu viết thêm test trong phiên Chat đã mở lại"></a>
           </div>
         </div>
       </div>
@@ -197,54 +374,54 @@
 
   <section class="wrap block band" id="features">
     <div class="lead">
-      <h2 data-i18n="features">Kiểm tra kết quả ngay trong Orbit</h2>
-      <p data-i18n="featuresBody">Đọc mã nguồn, chạy truy vấn và gọi API mà không cần đổi ứng dụng.</p>
+      <h2 data-i18n="features">Trạm làm việc đầy đủ ngay trong Orbit</h2>
+      <p data-i18n="featuresBody">Từ duyệt SQL của agent, kho khóa Keychain, Git workbench đến API Client và trình duyệt tích hợp — kiểm tra mọi kết quả mà không phải nhảy qua năm cửa sổ khác nhau.</p>
     </div>
     <div class="cards">
       <article class="card half">
-        <a class="shot crop" data-still style="--zoom: 1.6; --x: 3.5%; --y: 10.2%" href="assets/screens/editor.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Editor chia hai nhóm tab với orders.ts và orders.test.ts"><img data-alt="featEditorImage" src="assets/screens/editor.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Editor chia hai nhóm tab với orders.ts và orders.test.ts"></a>
+        <a class="shot crop" data-still style="--zoom: 1.95; --x: 23.4%; --y: 44.4%" href="assets/screens/sql-approval.png?v=cb7e54a7" aria-label="Phóng to ảnh. Claude Code chờ duyệt lệnh UPDATE trên bộ khóa Shop database"><img data-alt="featSqlImage" src="assets/screens/sql-approval.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Claude Code chờ duyệt lệnh UPDATE trên bộ khóa Shop database"></a>
+        <h3><span data-i18n="featSql">Duyệt SQL của agent &amp; Agent SQL Log</span><span class="tag" data-i18n="trial">Đang thử nghiệm</span></h3>
+        <p data-i18n="featSqlBody">Cho agent truy vấn theo tên bộ khóa mà không bao giờ thấy mật khẩu. SELECT chạy ngay, còn lệnh ghi luôn dừng ở thẻ duyệt riêng kèm xem trước dòng bị ảnh hưởng và cảnh báo Production — kể cả khi bật Full access. Nhật ký 30 ngày lưu lại mọi câu lệnh đã che giá trị.</p>
+      </article>
+      <article class="card half">
+        <a class="shot crop" data-still style="--zoom: 1.85; --x: 3.5%; --y: 10.5%" href="assets/screens/secrets.png?v=cb7e54a7" aria-label="Phóng to ảnh. Các bộ khóa của demo-shop trong Secrets, mật khẩu được che"><img data-alt="featSecretsImage" src="assets/screens/secrets.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Các bộ khóa của demo-shop trong Secrets, mật khẩu được che"></a>
+        <h3><span data-i18n="featSecrets">Kho khóa theo dự án &amp; chia sẻ mã hóa</span><span class="tag" data-i18n="trial">Đang thử nghiệm</span></h3>
+        <p data-i18n="featSecretsBody">Gom mật khẩu, API key và tệp khóa theo môi trường Dev, Staging, Production trong macOS Keychain hoặc Windows Credential Manager. Mở xem cần Touch ID hoặc Windows Hello, clipboard tự xóa sau 45 giây và chia sẻ qua tệp mã hóa đóng gói .zip.</p>
+      </article>
+      <article class="card">
+        <a class="shot crop" data-still style="--zoom: 1.85; --x: 20%; --y: 15%" href="assets/screens/git.png?v=cb7e54a7" aria-label="Phóng to ảnh. Lịch sử commit và diff của orbit-api trong Git workbench"><img data-alt="featGitImage" src="assets/screens/git.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Lịch sử commit và diff của orbit-api trong Git workbench"></a>
+        <h3><span data-i18n="featGit">Git workbench, stage từng block &amp; Change sets</span></h3>
+        <p data-i18n="featGitBody">Stage hoặc unstage từng hunk trong diff tab có kiểm tra chống ghi đè. Chọn nhiều commit để sắp thứ tự cherry-pick, xử lý conflict 3 cột, tách worktree theo nhánh và gom bản đẩy nhiều repo bằng Change sets.</p>
+      </article>
+      <article class="card">
+        <a class="shot crop" data-still style="--zoom: 1.75; --x: 3.5%; --y: 10.2%" href="assets/screens/editor.png?v=cb7e54a7" aria-label="Phóng to ảnh. Editor chia hai nhóm tab với orders.ts và orders.test.ts"><img data-alt="featEditorImage" src="assets/screens/editor.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Editor chia hai nhóm tab với orders.ts và orders.test.ts"></a>
         <h3><span data-i18n="featEditor">Mở mã nguồn và test song song</span></h3>
-        <p data-i18n="featEditorBody">Xem route bên trái, test bên phải. Orbit giữ bố cục này khi bạn mở lại workspace. Bạn cũng có thể dán tệp từ máy vào Explorer.</p>
-      </article>
-      <article class="card half">
-        <a class="shot crop" data-still style="--zoom: 1.75; --x: 20%; --y: 15%" href="assets/screens/git.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Lịch sử commit và diff của orbit-api trong Git workbench"><img data-alt="featGitImage" src="assets/screens/git.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Lịch sử commit và diff của orbit-api trong Git workbench"></a>
-        <h3><span data-i18n="featGit">Xem lịch sử Git và cherry-pick</span></h3>
-        <p data-i18n="featGitBody">Chọn nhiều commit, sắp thứ tự rồi cherry-pick sang nhánh đang mở. Xem trước khi merge và xử lý conflict trong ba cột. Mỗi nhánh có thể nằm trong một worktree riêng.</p>
+        <p data-i18n="featEditorBody">Xem route bên trái, test bên phải và giữ nguyên bố cục khi mở lại workspace. Dán trực tiếp tệp từ Finder hoặc File Explorer vào cây thư mục, hỗ trợ tốt bộ gõ tiếng Việt khi lưu.</p>
       </article>
       <article class="card">
-        <a class="shot crop" data-still style="--zoom: 2.6; --x: 61%; --y: 27.3%" href="assets/screens/http.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Phản hồi 200 OK của request Get profile trong API Client"><img data-alt="featHttpImage" src="assets/screens/http.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Phản hồi 200 OK của request Get profile trong API Client"></a>
-        <h3><span data-i18n="featHttp">Gọi thử API</span></h3>
-        <p data-i18n="featHttpBody">Lưu request theo nhóm, đổi môi trường và đặt điều kiện kiểm tra cho phản hồi. Nhập được từ cURL hoặc OpenAPI.</p>
-      </article>
-      <article class="card">
-        <a class="shot crop" data-still style="--zoom: 1.9; --x: 3.6%; --y: 9.7%" href="assets/screens/browser.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Trang hồ sơ chạy ở localhost trong Orbit browser"><img data-alt="featBrowserImage" src="assets/screens/browser.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Trang hồ sơ chạy ở localhost trong Orbit browser"></a>
-        <h3><span data-i18n="featBrowser">Xem trang web trong Orbit</span></h3>
-        <p data-i18n="featBrowserBody">Mở localhost hoặc trang web trong tab riêng, trên Windows hoặc macOS 14 trở lên. Cửa sổ đăng nhập và tải tệp hiện chỉ có trên macOS. Chưa hỗ trợ đăng nhập Google.</p>
-      </article>
-      <article class="card">
-        <a class="shot crop" data-still style="--zoom: 2.35; --x: 3.5%; --y: 10.5%" href="assets/screens/secrets.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Các bộ khóa của demo-shop trong Secrets, mật khẩu được che"><img data-alt="featSecretsImage" src="assets/screens/secrets.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Các bộ khóa của demo-shop trong Secrets, mật khẩu được che"></a>
-        <h3><span data-i18n="featSecrets">Lưu khóa theo dự án</span><span class="tag" data-i18n="trial">Đang thử nghiệm</span></h3>
-        <p data-i18n="featSecretsBody">Gom mật khẩu, API key và tệp khóa theo môi trường. Giá trị nằm trong macOS Keychain hoặc Windows Credential Manager. Xem hoặc sao chép cần Touch ID, mật khẩu máy Mac hoặc Windows Hello.</p>
+        <a class="shot crop" data-still style="--zoom: 1.85; --x: 22.6%; --y: 14.5%" href="assets/screens/database.png?v=cb7e54a7" aria-label="Phóng to ảnh. Câu SQL và bảng kết quả PostgreSQL trong Database"><img data-alt="featDatabaseImage" src="assets/screens/database.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Câu SQL và bảng kết quả PostgreSQL trong Database"></a>
+        <h3><span data-i18n="featDatabase">Truy vấn database chỉ đọc mặc định</span></h3>
+        <p data-i18n="featDatabaseBody">Kết nối PostgreSQL, MySQL hoặc SQL Server, viết SQL có gợi ý và xuất kết quả ra Excel. Kết nối trong Database view mặc định chỉ đọc và tách biệt hoàn toàn, agent không thể chạm tới.</p>
       </article>
       <article class="card half">
-        <a class="shot crop" data-still style="--zoom: 1.75; --x: 22.6%; --y: 14.5%" href="assets/screens/database.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Câu SQL và bảng kết quả PostgreSQL trong Database"><img data-alt="featDatabaseImage" src="assets/screens/database.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Câu SQL và bảng kết quả PostgreSQL trong Database"></a>
-        <h3><span data-i18n="featDatabase">Truy vấn database</span></h3>
-        <p data-i18n="featDatabaseBody">Kết nối SQL Server, PostgreSQL hoặc MySQL, viết SQL có gợi ý và xuất kết quả ra Excel. Kết nối mặc định chỉ đọc và chỉ dành cho bạn, agent không dùng được.</p>
+        <a class="shot crop" data-still style="--zoom: 2.6; --x: 61%; --y: 27.3%" href="assets/screens/http.png?v=cb7e54a7" aria-label="Phóng to ảnh. Phản hồi 200 OK của request Get profile trong API Client"><img data-alt="featHttpImage" src="assets/screens/http.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Phản hồi 200 OK của request Get profile trong API Client"></a>
+        <h3><span data-i18n="featHttp">Gọi thử API từ cURL &amp; OpenAPI</span></h3>
+        <p data-i18n="featHttpBody">Lưu request theo nhóm của từng workspace, chuyển nhanh môi trường và viết điều kiện kiểm tra phản hồi. Nhập trực tiếp từ cURL hoặc Swagger/OpenAPI mà không cần mở công cụ ngoài.</p>
       </article>
       <article class="card half">
-        <a class="shot crop" data-still style="--zoom: 1.95; --x: 23.4%; --y: 44.4%" href="assets/screens/sql-approval.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Claude Code chờ duyệt lệnh UPDATE trên bộ khóa Shop database"><img data-alt="featSqlImage" src="assets/screens/sql-approval.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Claude Code chờ duyệt lệnh UPDATE trên bộ khóa Shop database"></a>
-        <h3><span data-i18n="featSql">Duyệt SQL của agent</span><span class="tag" data-i18n="trial">Đang thử nghiệm</span></h3>
-        <p data-i18n="featSqlBody">Cho agent dùng một bộ khóa trong Secrets mà không thấy mật khẩu. SELECT chạy ngay, các lệnh SQL khác luôn chờ bạn duyệt. Kết quả truy vấn được gửi tới nhà cung cấp AI và không được che.</p>
+        <a class="shot crop" data-still style="--zoom: 1.85; --x: 3.6%; --y: 9.7%" href="assets/screens/browser.png?v=cb7e54a7" aria-label="Phóng to ảnh. Trang hồ sơ chạy ở localhost trong Orbit browser"><img data-alt="featBrowserImage" src="assets/screens/browser.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Trang hồ sơ chạy ở localhost trong Orbit browser"></a>
+        <h3><span data-i18n="featBrowser">Trình duyệt tích hợp tách biệt phiên agent</span></h3>
+        <p data-i18n="featBrowserBody">Mở localhost trong tab riêng trên Windows hoặc macOS 14 trở lên. Tab của agent tách biệt dữ liệu duyệt web với của bạn; mật khẩu và thanh toán luôn chờ chính bạn nhập. Cửa sổ đăng nhập và tải tệp hiện có trên macOS, chưa hỗ trợ đăng nhập Google.</p>
       </article>
     </div>
-    <p class="more" data-i18n="featuresMore">Bản beta còn có Docker để xem log và khởi động lại container. SSH/SFTP và Sync &amp; Shared Files đang hoàn thiện, chưa được thử đầy đủ với máy chủ thật.</p>
+    <p class="more" data-i18n="featuresMore">Bản beta còn có Split Terminal tới 8 khung trong một tab (chuột phải chọn Add to Chat), xem log và khởi động lại container Docker, xem ảnh phóng to thu nhỏ ngay trong tin nhắn. SSH/SFTP và Sync &amp; Shared Files đang hoàn thiện, chưa được thử đầy đủ với máy chủ thật.</p>
   </section>
 
   <section id="demo" class="wrap block">
     <h2 data-i18n="demo">Một phút với MVP Orbit</h2>
     <p data-i18n="demoBody">Theo dõi một yêu cầu từ API đến web, xem cách Orbit xử lý lịch sử Chat dài và khi nào nên bật Economy. Video dùng dữ liệu mẫu, có nhạc nền, chú thích tiếng Việt và phụ đề tiếng Anh.</p>
     <div class="player">
-      <video controls playsinline preload="none" width="1920" height="1080" poster="assets/client/orbit-demo-poster.jpg?v=a1d3c8c8" aria-label="Demo MVP Orbit với hai kho Git" data-label="video" src="assets/client/orbit-demo-60s.mp4">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="assets/client/orbit-demo-poster.jpg?v=cb7e54a7" aria-label="Demo MVP Orbit với hai kho Git" data-label="video" src="assets/client/orbit-demo-60s.mp4">
         <track kind="subtitles" srclang="en" label="English" src="assets/client/orbit-demo-en.vtt">
         <a href="assets/client/orbit-demo-60s.mp4" data-i18n="mp4">Mở video MP4</a>
       </video>
@@ -268,27 +445,27 @@
 
   <section class="wrap block" id="providers">
     <div class="lead">
-      <h2 data-i18n="cli">Dùng CLI quen thuộc</h2>
-      <p data-i18n="cliBody">Chat hoặc mở Terminal riêng cho từng kho bằng tài khoản đã đăng nhập trên máy. Khi hết hạn mức, bạn có thể chuyển sang tài khoản khác của cùng agent.</p>
+      <h2 data-i18n="cli">Bốn CLI quen thuộc, một bộ chọn thống nhất</h2>
+      <p data-i18n="cliBody">Chọn Agent, Model, mức Effort và Fast mode ngay trong một hộp chọn duy nhất. Khi chạm hạn mức 5 giờ, chuyển sang tài khoản khác của cùng agent mà Orbit không bao giờ đọc tệp token đăng nhập. Chia tới 8 khung Terminal trong một tab và chuột phải gửi log vào Chat.</p>
     </div>
     <ul class="clis">
-      <li><img src="assets/icons/codex.svg" width="28" height="28" alt="" class="ink"><h3>Codex</h3><p data-i18n="cliCodex">Yêu cầu cấp quyền hiện ngay trong Chat.</p></li>
-      <li><img src="assets/icons/claude.svg" width="28" height="28" alt=""><h3>Claude Code</h3><p data-i18n="cliClaude">Yêu cầu cấp quyền hiện ngay trong Chat.</p></li>
-      <li><img src="assets/icons/gemini.svg" width="28" height="28" alt=""><h3>Antigravity CLI</h3><p data-i18n="cliGemini">Chạy qua ACP, bạn duyệt yêu cầu trong Orbit.</p></li>
-      <li><img src="assets/icons/grok.svg" width="28" height="28" alt="" class="ink"><h3>Grok</h3><p data-i18n="cliGrok">Chạy qua ACP, dùng thiết lập phê duyệt của Grok.</p></li>
+      <li><img src="assets/icons/codex.svg" width="28" height="28" alt="" class="ink"><h3>Codex</h3><p data-i18n="cliCodex">Duyệt lệnh trong Chat; ở repo Restricted tự khóa sandbox chỉ đọc và hỏi mọi lệnh.</p></li>
+      <li><img src="assets/icons/claude.svg" width="28" height="28" alt=""><h3>Claude Code</h3><p data-i18n="cliClaude">Duyệt lệnh trong Chat; ở repo Restricted tắt hook dự án và hỏi mọi công cụ ghi/chạy.</p></li>
+      <li><img src="assets/icons/gemini.svg" width="28" height="28" alt=""><h3>Antigravity CLI</h3><p data-i18n="cliGemini">Chạy qua ACP và duyệt trong Orbit; tạm chặn ở repo Restricted trong khi xác minh thêm.</p></li>
+      <li><img src="assets/icons/grok.svg" width="28" height="28" alt="" class="ink"><h3>Grok</h3><p data-i18n="cliGrok">Chạy qua ACP với thiết lập duyệt riêng; chỉ khởi chạy trong dự án đã được bạn tin cậy.</p></li>
     </ul>
-    <a class="shot crop" data-still style="--zoom: 1; --x: 0%; --y: 0%; --shape: 1360 / 560" href="assets/screens/terminal.png?v=a1d3c8c8" aria-label="Phóng to ảnh. Kết quả pnpm test và git diff của orbit-api trong Terminal"><img data-alt="terminalImage" src="assets/screens/terminal.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="Kết quả pnpm test và git diff của orbit-api trong Terminal"></a>
-    <p class="more" data-i18n="cliCost">Bạn tự cài CLI và thanh toán chi phí sử dụng trực tiếp với nhà cung cấp.</p>
+    <a class="shot crop" data-still style="--zoom: 1; --x: 0%; --y: 0%; --shape: 1360 / 560" href="assets/screens/terminal.png?v=cb7e54a7" aria-label="Phóng to ảnh. Kết quả pnpm test và git diff của orbit-api trong Terminal"><img data-alt="terminalImage" src="assets/screens/terminal.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="Kết quả pnpm test và git diff của orbit-api trong Terminal"></a>
+    <p class="more" data-i18n="cliCost">Bạn tự cài CLI và thanh toán trực tiếp với nhà cung cấp. Fast mode mặc định tắt cho từng tác vụ để không vô tình làm tăng mức tiêu thụ hạn mức.</p>
   </section>
 
   <section class="wrap block pair" id="privacy">
     <div>
       <h2 data-i18n="mask">Che nội dung khi chia sẻ màn hình</h2>
       <p data-i18n="maskBody">Bật Privacy trong File reader để ẩn đường dẫn và bản xem trước. Với định dạng được hỗ trợ, chọn Show masked preview để xem bản đã che giá trị.</p>
-      <p data-i18n="maskScope">Privacy mặc định tắt và chỉ áp dụng trong trình đọc tệp.</p>
-      <a class="link" href="privacy.html" data-i18n="privacyLink">Tìm hiểu dữ liệu gửi cho agent</a>
+      <p data-i18n="maskScope">Privacy mặc định tắt và chỉ áp dụng trong trình đọc tệp. Toàn bộ lịch sử bảo mật, nhật ký SQL và thống kê duyệt lệnh đều lưu cục bộ và có thể dọn theo từng nhóm.</p>
+      <a class="link" href="privacy.html" data-i18n="privacyLink">Tìm hiểu dữ liệu gửi cho agent &amp; bảo mật cục bộ</a>
     </div>
-    <a class="shot crop" data-still style="--zoom: 1.75; --x: 0.8%; --y: 5.4%" href="assets/screens/privacy.png?v=a1d3c8c8" aria-label="Phóng to ảnh. File reader che giá trị trong service.json khi bật Privacy"><img data-alt="privacyImage" src="assets/screens/privacy.png?v=a1d3c8c8" width="2720" height="1616" loading="lazy" alt="File reader che giá trị trong service.json khi bật Privacy"></a>
+    <a class="shot crop" data-still style="--zoom: 1.75; --x: 0.8%; --y: 5.4%" href="assets/screens/privacy.png?v=cb7e54a7" aria-label="Phóng to ảnh. File reader che giá trị trong service.json khi bật Privacy"><img data-alt="privacyImage" src="assets/screens/privacy.png?v=cb7e54a7" width="2720" height="1616" loading="lazy" alt="File reader che giá trị trong service.json khi bật Privacy"></a>
   </section>
 
   <section class="wrap block band pair" id="faq">
@@ -298,9 +475,11 @@
       <p data-i18n="donations">Kênh ủng hộ tự nguyện cho việc ký ứng dụng và kiểm thử sẽ mở sau.</p>
     </div>
     <div class="questions">
+      <details><summary data-i18n="faqTrust">Mở một repo tải từ mạng về có an toàn hơn không?</summary><p data-i18n="faqTrustBody">Mọi repo mới gắn vào đều ở chế độ Restricted: đọc Git không chạy hook hay filter của repo, package.json được quét tĩnh các script cài đặt rủi ro, Codex chạy sandbox chỉ đọc và hỏi mọi lệnh, còn Claude Code tắt project hooks. Khi bạn thu hồi tin cậy, phiên đang chạy kết thúc ngay. Tuy vậy, Orbit không đảm bảo mọi repo lạ đều an toàn tuyệt đối — hãy luôn tự kiểm tra trước khi chạy lệnh.</p></details>
+      <details><summary data-i18n="faqDb">Agent truy vấn database có đọc được mật khẩu không?</summary><p data-i18n="faqDbBody">Không. Mật khẩu nằm trong macOS Keychain hoặc Windows Credential Manager; Orbit tự mở kết nối thay cho agent. SELECT chạy ngay, mọi câu lệnh thay đổi dữ liệu hoặc cấu trúc bảng luôn dừng ở thẻ duyệt riêng của Orbit ngay cả khi bật Full access, và Agent SQL Log lưu lịch sử 30 ngày đã che giá trị. Lưu ý kết quả truy vấn trả về cho agent không được che.</p></details>
       <details><summary data-i18n="monorepo">Có cần gộp các repo thành monorepo?</summary><p data-i18n="monorepoBody">Không. Khi thêm repo vào workspace, mỗi thư mục vẫn giữ nguyên vị trí và lịch sử Git. Xóa workspace cũng giữ nguyên mã nguồn trên đĩa.</p></details>
       <details><summary data-i18n="mock">Có thể thử trước khi cài CLI?</summary><p data-i18n="mockBody">Có. Chọn Mock demo để thử luồng duyệt yêu cầu và xem diff với hai kho mẫu trên máy.</p></details>
-      <details><summary data-i18n="commit">Khi nào Orbit hỏi trước khi commit hoặc push?</summary><p data-i18n="commitBody">Với Auto-approve, Orbit vẫn hỏi trước khi commit hoặc push. Full access tự duyệt cả hai thao tác. Grok có thiết lập phê duyệt riêng.</p></details>
+      <details><summary data-i18n="commit">Khi nào Orbit hỏi trước khi commit hoặc push?</summary><p data-i18n="commitBody">Bạn có thể đổi chế độ quyền ngay trong ô nhập: Ask for approval hỏi mọi thao tác, Accept edits chỉ tự duyệt sửa tệp an toàn, Approve for me vẫn hỏi trước khi commit, push hay chạy lệnh ra mạng. Full access chỉ bật sau khi xác nhận riêng trên dự án Trusted.</p></details>
       <details><summary data-i18n="updates">Orbit có tự cài bản cập nhật?</summary><p data-i18n="updatesBody">Không. Mặc định bạn kiểm tra thủ công trong About. Tùy chọn kiểm tra hằng ngày chỉ thông báo khi có phiên bản mới.</p></details>
       <details><summary data-i18n="report">Làm sao để báo lỗi riêng tư?</summary><p><span data-i18n="reportBody">Gửi mô tả qua</span> <a class="link" href="mailto:nnminh742@gmail.com" data-i18n="reportLink">email liên hệ</a>. <span data-i18n="redact">Hãy che khóa API, đường dẫn cá nhân và dữ liệu khách hàng.</span> <a class="link" href="privacy.html" data-i18n="guide">Xem hướng dẫn</a>.</p></details>
     </div>
@@ -371,10 +550,12 @@
   <div class="wrap">
     <div>
       <a class="brand" href="#top"><img src="favicon.svg" width="34" height="34" alt="">MVP Orbit</a>
-      <p data-i18n="tagline">Workspace desktop cho nhiều kho Git và coding agent.</p>
+      <p data-i18n="tagline">Workspace desktop đa kho Git và bảo mật cục bộ cho coding agent.</p>
     </div>
     <nav aria-labelledby="foot-product">
       <h2 id="foot-product" data-i18n="footProduct">Sản phẩm</h2>
+      <a href="#unique" data-i18n="uniqueNav">Khác biệt</a>
+      <a href="#security" data-i18n="securityNav">Bảo mật</a>
       <a href="#workflow" data-i18n="workflow">Quy trình</a>
       <a href="#features" data-i18n="featuresNav">Tính năng</a>
       <a href="#demo">Demo</a>
